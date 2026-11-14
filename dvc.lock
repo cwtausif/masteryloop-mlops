@@ -77,8 +77,8 @@ stages:
       size: 401734
     - path: src/models
       hash: md5
-      md5: 6b0df52856055604bd0a1fcc0009caad.dir
-      size: 48731
+      md5: 5bd60a2b3d734bff9097a07ef79be32d.dir
+      size: 48724
       nfiles: 8
     params:
       configs/model_params.yaml:
@@ -100,12 +100,12 @@ stages:
     outs:
     - path: models/production/mastery_model.joblib
       hash: md5
-      md5: 8c05ff651e54884b720753009b89bcdf
+      md5: b6035ad40005c474b5891f5a491a4fe6
       size: 492745
     - path: reports/mastery_evaluation.json
       hash: md5
-      md5: 4fa4746e3cd01f3fc90b798f91cef7e0
-      size: 1209
+      md5: 9e42530a6ae76b485cd9e79cb80ae0a1
+      size: 1261
   mark_data:
     cmd: python -m src.grading.train_marks --make-data
     deps:
@@ -135,8 +135,8 @@ stages:
       size: 533663
     - path: src/grading/train_marks.py
       hash: md5
-      md5: 9117dbf67e2de6cd8a9952927491f032
-      size: 6865
+      md5: e021a82a5f6922a604a437d427367ce9
+      size: 6855
     params:
       configs/model_params.yaml:
         mark_detector:
@@ -146,9 +146,9 @@ stages:
     outs:
     - path: models/production/mark_detector.joblib
       hash: md5
-      md5: e38338e4caf482dc03c698cdaf8e1545
+      md5: dfaa2371754c568d16d230298782f588
       size: 8790
     - path: reports/mark_detector_evaluation.json
       hash: md5
-      md5: acee0ed7109a426874b9414c53674a5a
-      size: 628
+      md5: 1345f2a3611623927428e2390f024686
+      size: 627
