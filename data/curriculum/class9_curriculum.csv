@@ -1,0 +1,56 @@
+curriculum_version,class,unit_id,unit_name,skill_id,skill_name,textbook_page
+PCTB-Math9-NC2023-2025-26,9,U01,Real Numbers,C9-U01-S01,Classify numbers as rational or irrational using decimal representation,1
+PCTB-Math9-NC2023-2025-26,9,U01,Real Numbers,C9-U01-S02,Apply properties of equality and inequality of real numbers,1
+PCTB-Math9-NC2023-2025-26,9,U01,Real Numbers,C9-U01-S03,Apply laws of indices to simplify radical expressions,1
+PCTB-Math9-NC2023-2025-26,9,U01,Real Numbers,C9-U01-S04,Apply real numbers to real-world problems,1
+PCTB-Math9-NC2023-2025-26,9,U02,Logarithms,C9-U02-S01,Express a number in scientific notation and vice versa,21
+PCTB-Math9-NC2023-2025-26,9,U02,Logarithms,C9-U02-S02,Find the logarithm of a number and apply laws of logarithms,21
+PCTB-Math9-NC2023-2025-26,9,U02,Logarithms,C9-U02-S03,Differentiate between common and natural logarithm,21
+PCTB-Math9-NC2023-2025-26,9,U03,Set and Functions,C9-U03-S01,Apply operations on up to three sets using Venn diagrams,37
+PCTB-Math9-NC2023-2025-26,9,U03,Set and Functions,C9-U03-S02,Verify and apply laws of union and intersection,37
+PCTB-Math9-NC2023-2025-26,9,U03,Set and Functions,C9-U03-S03,Solve real-world classification problems using sets,37
+PCTB-Math9-NC2023-2025-26,9,U03,Set and Functions,C9-U03-S04,Find Cartesian products and binary relations with domain and range,37
+PCTB-Math9-NC2023-2025-26,9,U03,Set and Functions,C9-U03-S05,Represent relations and evaluate functions with domain and range,37
+PCTB-Math9-NC2023-2025-26,9,U03,Set and Functions,C9-U03-S06,Identify types of functions (into onto one-one bijective),37
+PCTB-Math9-NC2023-2025-26,9,U04,Factorization and Algebraic Manipulation,C9-U04-S01,Factorize quadratic expressions and complete the square,65
+PCTB-Math9-NC2023-2025-26,9,U04,Factorization and Algebraic Manipulation,C9-U04-S02,Factorize cubic expressions,65
+PCTB-Math9-NC2023-2025-26,9,U04,Factorization and Algebraic Manipulation,C9-U04-S03,Find HCF and LCM of algebraic expressions,65
+PCTB-Math9-NC2023-2025-26,9,U04,Factorization and Algebraic Manipulation,C9-U04-S04,Find the square root of algebraic expressions,65
+PCTB-Math9-NC2023-2025-26,9,U04,Factorization and Algebraic Manipulation,C9-U04-S05,Apply factorization to real-world problems,65
+PCTB-Math9-NC2023-2025-26,9,U05,Linear Equations and Inequalities,C9-U05-S01,Solve linear equations with rational coefficients,82
+PCTB-Math9-NC2023-2025-26,9,U05,Linear Equations and Inequalities,C9-U05-S02,Solve linear inequalities and show the solution on a number line,82
+PCTB-Math9-NC2023-2025-26,9,U05,Linear Equations and Inequalities,C9-U05-S03,Solve two linear inequalities in two unknowns and identify the region,82
+PCTB-Math9-NC2023-2025-26,9,U05,Linear Equations and Inequalities,C9-U05-S04,Find maximum and minimum values at points of the feasible region,82
+PCTB-Math9-NC2023-2025-26,9,U06,Trigonometry,C9-U06-S01,Identify angles in standard position in degrees and radians,97
+PCTB-Math9-NC2023-2025-26,9,U06,Trigonometry,C9-U06-S02,Apply Pythagoras theorem and sine cosine tangent ratios,97
+PCTB-Math9-NC2023-2025-26,9,U06,Trigonometry,C9-U06-S03,Solve problems on angles of elevation and depression,97
+PCTB-Math9-NC2023-2025-26,9,U06,Trigonometry,C9-U06-S04,Prove and apply trigonometric identities,97
+PCTB-Math9-NC2023-2025-26,9,U07,Coordinate Geometry,C9-U07-S01,Apply the distance formula,123
+PCTB-Math9-NC2023-2025-26,9,U07,Coordinate Geometry,C9-U07-S02,Calculate the midpoint of a line segment,123
+PCTB-Math9-NC2023-2025-26,9,U07,Coordinate Geometry,C9-U07-S03,Find the gradient of a line through two points,123
+PCTB-Math9-NC2023-2025-26,9,U07,Coordinate Geometry,C9-U07-S04,Find the equation of a straight line in standard forms,123
+PCTB-Math9-NC2023-2025-26,9,U07,Coordinate Geometry,C9-U07-S05,Find gradients of parallel and perpendicular lines,123
+PCTB-Math9-NC2023-2025-26,9,U07,Coordinate Geometry,C9-U07-S06,Apply coordinate geometry to real-world problems,123
+PCTB-Math9-NC2023-2025-26,9,U07,Coordinate Geometry,C9-U07-S07,Locate points and identify quadrants in the coordinate plane,123
+PCTB-Math9-NC2023-2025-26,9,U08,Logic,C9-U08-S01,Understand mathematical statements and symbols used in proofs,147
+PCTB-Math9-NC2023-2025-26,9,U08,Logic,C9-U08-S02,Differentiate between axiom conjecture and theorem,147
+PCTB-Math9-NC2023-2025-26,9,U08,Logic,C9-U08-S03,Formulate simple deductive algebraic proofs,147
+PCTB-Math9-NC2023-2025-26,9,U09,Similar Figures,C9-U09-S01,Identify similar polygons,161
+PCTB-Math9-NC2023-2025-26,9,U09,Similar Figures,C9-U09-S02,Relate areas and volumes of similar figures,161
+PCTB-Math9-NC2023-2025-26,9,U09,Similar Figures,C9-U09-S03,Solve problems on regular polygons triangles and parallelograms,161
+PCTB-Math9-NC2023-2025-26,9,U10,Graphs of Functions,C9-U10-S01,Sketch graphs of linear functions,185
+PCTB-Math9-NC2023-2025-26,9,U10,Graphs of Functions,C9-U10-S02,Plot and interpret quadratic cubic reciprocal and exponential graphs,185
+PCTB-Math9-NC2023-2025-26,9,U10,Graphs of Functions,C9-U10-S03,Recognize exponential growth and decay from graphs,185
+PCTB-Math9-NC2023-2025-26,9,U10,Graphs of Functions,C9-U10-S04,Determine gradients of curves by drawing tangents,185
+PCTB-Math9-NC2023-2025-26,9,U10,Graphs of Functions,C9-U10-S05,Apply graphs to real-life problems,185
+PCTB-Math9-NC2023-2025-26,9,U11,Loci and Construction,C9-U11-S01,Construct triangles from given sides and angles,200
+PCTB-Math9-NC2023-2025-26,9,U11,Loci and Construction,C9-U11-S02,Draw bisectors medians and altitudes of a triangle and verify concurrency,200
+PCTB-Math9-NC2023-2025-26,9,U11,Loci and Construction,C9-U11-S03,Draw loci and intersections of loci,200
+PCTB-Math9-NC2023-2025-26,9,U11,Loci and Construction,C9-U11-S04,Solve real-life problems using loci,200
+PCTB-Math9-NC2023-2025-26,9,U12,Information Handling,C9-U12-S01,Construct grouped frequency tables histograms and frequency polygons,215
+PCTB-Math9-NC2023-2025-26,9,U12,Information Handling,C9-U12-S02,Calculate mean modal class and median of grouped data,215
+PCTB-Math9-NC2023-2025-26,9,U12,Information Handling,C9-U12-S03,Solve real-life problems with mean weighted mean median and mode,215
+PCTB-Math9-NC2023-2025-26,9,U13,Probability,C9-U13-S01,Calculate the probability of an event and of it not occurring,243
+PCTB-Math9-NC2023-2025-26,9,U13,Probability,C9-U13-S02,Calculate relative frequency as an estimate of probability,243
+PCTB-Math9-NC2023-2025-26,9,U13,Probability,C9-U13-S03,Calculate expected frequencies,243
+PCTB-Math9-NC2023-2025-26,9,U13,Probability,C9-U13-S04,Solve real-life probability problems,243

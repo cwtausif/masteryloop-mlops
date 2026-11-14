@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+
+# MLflow local tracking
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Generated at runtime
+artifacts/
+data/live/
+
+# Large or generated data/models are tracked by DVC, not Git
+/data/raw/
+/data/processed/
+/models/production/*.joblib

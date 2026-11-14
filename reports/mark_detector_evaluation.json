@@ -1,0 +1,26 @@
+{
+  "selected": "logreg",
+  "passed_gate": true,
+  "min_accuracy": 0.97,
+  "ink_threshold": 0.0125,
+  "results": {
+    "ink_threshold": {
+      "bubble_accuracy": 0.9977777777777778,
+      "question_accuracy": 0.99,
+      "false_flags": 0,
+      "train_seconds": 0.011456727981567383
+    },
+    "logreg": {
+      "bubble_accuracy": 0.9986111111111111,
+      "question_accuracy": 0.9944444444444445,
+      "false_flags": 0,
+      "train_seconds": 0.0704197883605957
+    },
+    "mlp": {
+      "bubble_accuracy": 0.9975,
+      "question_accuracy": 0.99,
+      "false_flags": 4,
+      "train_seconds": 0.4007582664489746
+    }
+  }
+}

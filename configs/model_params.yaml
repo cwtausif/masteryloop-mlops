@@ -1,0 +1,31 @@
+# Mastery model hyperparameters and quality gates.
+
+models:
+  baseline: {}
+  bkt:
+    # Bounds keep BKT identifiable (avoid "guess"/"slip" degeneracy).
+    max_guess: 0.30
+    max_slip: 0.30
+  pfa:
+    C: 1.0
+  xgboost:
+    n_estimators: 300
+    max_depth: 4
+    learning_rate: 0.05
+    subsample: 0.9
+
+quality_gate:
+  # A candidate must beat the baseline by this margin and clear the floor.
+  min_auc: 0.65
+  min_gain_over_baseline: 0.01
+
+mastery_bands:
+  # Probability of answering the next question on a skill correctly.
+  weak: 0.55
+  strong: 0.80
+  min_attempts_for_evidence: 3
+
+mark_detector:
+  crop_size: 32
+  min_accuracy: 0.97
+  ink_threshold: 0.06

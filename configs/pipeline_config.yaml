@@ -1,0 +1,47 @@
+# MasteryLoop pipeline configuration.
+# Paths are relative to the repo root.
+
+curriculum:
+  version: "PCTB-Math9-NC2023-2025-26"
+  path: data/curriculum/class9_curriculum.csv
+
+question_bank:
+  path: data/question_bank/questions_class9.json
+  # Which review statuses the paper generator may use.
+  # In production only "approved" should be allowed.
+  allowed_statuses: ["approved", "draft"]
+
+data:
+  # "simulated" works offline. Switch to "assistments" once the CSV is in data/raw/.
+  source: simulated
+  simulated_path: data/raw/attempts_simulated.csv
+  assistments_path: data/raw/skill_builder_data.csv
+  processed_path: data/processed/attempts_features.parquet
+  simulation:
+    n_students: 600
+    attempts_per_student: [30, 90]
+    seed: 42
+
+split:
+  test_size: 0.2
+  seed: 42
+
+tracking:
+  mlflow_tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "masteryloop-mastery-model"
+  mark_experiment_name: "masteryloop-mark-detector"
+
+registry:
+  production_dir: models/production
+  report_path: reports/mastery_evaluation.json
+
+papers:
+  output_dir: artifacts/papers
+  default_blueprint:
+    n_mcq: 15
+    n_short: 4
+    difficulty_mix: {1: 0.4, 2: 0.4, 3: 0.2}
+
+grading:
+  mark_model_path: models/production/mark_detector.joblib
+  render_dpi: 150

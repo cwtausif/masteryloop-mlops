@@ -1,0 +1,6 @@
+# Full environment: training pipeline, tracking, tests. The API image only needs requirements-serve.txt.
+-r requirements-serve.txt
+mlflow==3.18.0
+dvc==3.67.1
+pytest==9.1.1
+ruff

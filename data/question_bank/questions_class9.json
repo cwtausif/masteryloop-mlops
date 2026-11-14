@@ -1,0 +1,3016 @@
+[
+ {
+  "question_id": "PP25-G1-Q01",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": null,
+  "skill_ids": [],
+  "type": "mcq",
+  "stem": "Product of [x  y] and the column matrix [2, 1] is:",
+  "options": {
+   "A": "[2x + y]",
+   "B": "[x − 2y]",
+   "C": "[2x − y]",
+   "D": "[x + 2y]"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "out_of_syllabus",
+  "review_note": "Old syllabus topic (not a unit in the NC-2023 textbook). Do not use in exams."
+ },
+ {
+  "question_id": "PP25-G1-Q02",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C9-U01-S03"
+  ],
+  "type": "mcq",
+  "stem": "(25/16)^(−1/2) = ____",
+  "options": {
+   "A": "5/4",
+   "B": "4/5",
+   "C": "−5/4",
+   "D": "−4/5"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "(25/16)^(−1/2) = (16/25)^(1/2) = 4/5",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q03",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S02"
+  ],
+  "type": "mcq",
+  "stem": "The logarithm of unity to any base is:",
+  "options": {
+   "A": "1",
+   "B": "10",
+   "C": "e",
+   "D": "0"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "a⁰ = 1, so log of 1 is 0",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q04",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S03"
+  ],
+  "type": "mcq",
+  "stem": "1/(a − b) − 1/(a + b) = ____",
+  "options": {
+   "A": "2a/(a² − b²)",
+   "B": "2b/(a² − b²)",
+   "C": "−2a/(a² − b²)",
+   "D": "−2b/(a² − b²)"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "[(a + b) − (a − b)]/(a² − b²) = 2b/(a² − b²)",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q05",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S01"
+  ],
+  "type": "mcq",
+  "stem": "For what value of m is x² + 4x + m a complete square?",
+  "options": {
+   "A": "8",
+   "B": "−8",
+   "C": "4",
+   "D": "−4"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "(x + 2)² = x² + 4x + 4",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q06",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S03"
+  ],
+  "type": "mcq",
+  "stem": "HCF of a³ + b³ and a² − ab + b² is:",
+  "options": {
+   "A": "a³ + b³",
+   "B": "a² − ab + b²",
+   "C": "a + b",
+   "D": "(a − b)²"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "a³ + b³ = (a + b)(a² − ab + b²)",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q07",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S02"
+  ],
+  "type": "mcq",
+  "stem": "Which is the solution of 3 − 4x ≤ 11?",
+  "options": {
+   "A": "x ≥ −2",
+   "B": "x ≥ −4",
+   "C": "x ≥ −8",
+   "D": "x ≥ −14/2"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "−4x ≤ 8, so x ≥ −2",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "needs_review",
+  "review_note": "Options were misprinted in the source paper (marked 'options incomplete'); reconstructed here. Teacher must confirm."
+ },
+ {
+  "question_id": "PP25-G1-Q08",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S07"
+  ],
+  "type": "mcq",
+  "stem": "Point (−4, 3) lies in quadrant:",
+  "options": {
+   "A": "I",
+   "B": "IV",
+   "C": "III",
+   "D": "II"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q09",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S02"
+  ],
+  "type": "mcq",
+  "stem": "The midpoint of the points (2, 2) and (0, 0) is:",
+  "options": {
+   "A": "(0, 1)",
+   "B": "(1, 0)",
+   "C": "(1, 1)",
+   "D": "(−1, −1)"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q10",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S05"
+  ],
+  "type": "mcq",
+  "stem": "'⊥' is the symbol of:",
+  "options": {
+   "A": "Equal",
+   "B": "Perpendicular",
+   "C": "Parallel",
+   "D": "Similar"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q11",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C9-U11-S02"
+  ],
+  "type": "mcq",
+  "stem": "The right bisectors of the sides of a ____ triangle intersect each other inside the triangle.",
+  "options": {
+   "A": "Acute angled",
+   "B": "Right angled",
+   "C": "Obtuse angled",
+   "D": "Equilateral"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "needs_review",
+  "review_note": "Ambiguous: an equilateral triangle is also acute, so option D is also correct. Rewrite before use."
+ },
+ {
+  "question_id": "PP25-G1-Q12",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S04"
+  ],
+  "type": "mcq",
+  "stem": "____ points determine a line.",
+  "options": {
+   "A": "3",
+   "B": "4",
+   "C": "2",
+   "D": "5"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q13",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C9-U09-S03"
+  ],
+  "type": "mcq",
+  "stem": "Diagonals of a parallelogram cut each other in the ratio:",
+  "options": {
+   "A": "1 : 3",
+   "B": "1 : 2",
+   "C": "1 : 4",
+   "D": "1 : 1"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q14",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C9-U09-S03"
+  ],
+  "type": "mcq",
+  "stem": "The unit of area is:",
+  "options": {
+   "A": "m",
+   "B": "m²",
+   "C": "kg",
+   "D": "m³"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G1-Q15",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C9-U11-S02"
+  ],
+  "type": "mcq",
+  "stem": "A median of a triangle divides it into ____ triangles of equal area.",
+  "options": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "6"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-I objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-Q01",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": null,
+  "skill_ids": [],
+  "type": "mcq",
+  "stem": "A square matrix M is called skew-symmetric if:",
+  "options": {
+   "A": "Mᵗ = −M",
+   "B": "Mᵗ = M",
+   "C": "Mᵗ = M̄",
+   "D": "Mᵗ = 1/M"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "out_of_syllabus",
+  "review_note": "Old syllabus topic (not a unit in the NC-2023 textbook). Do not use in exams."
+ },
+ {
+  "question_id": "PP25-G2-Q02",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": null,
+  "skill_ids": [],
+  "type": "mcq",
+  "stem": "The real part of 2ab(i + i²) is:",
+  "options": {
+   "A": "2ab",
+   "B": "2abi",
+   "C": "−2ab",
+   "D": "−2abi"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "out_of_syllabus",
+  "review_note": "Old syllabus topic (not a unit in the NC-2023 textbook). Do not use in exams."
+ },
+ {
+  "question_id": "PP25-G2-Q03",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S02"
+  ],
+  "type": "mcq",
+  "stem": "log(p/q) = ____",
+  "options": {
+   "A": "log p + log q",
+   "B": "log p − log q",
+   "C": "log q + log p²",
+   "D": "log q − log p"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-Q04",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S01"
+  ],
+  "type": "mcq",
+  "stem": "(a² − b²)/(a + b) is equal to:",
+  "options": {
+   "A": "(a − b)²",
+   "B": "(a + b)²",
+   "C": "a + b",
+   "D": "a − b"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-Q05",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S02"
+  ],
+  "type": "mcq",
+  "stem": "Factors of 8x³ + 27y³ are:",
+  "options": {
+   "A": "(2x + 3y)(4x² + 6xy + 9y²)",
+   "B": "(2x + 3y)(4x² + 9y²)",
+   "C": "(2x + 3y)(4x² − 6xy + 9y²)",
+   "D": "(2x − 3y)(4x² − 9y²)"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "needs_review",
+  "review_note": "Source printed 8x³ + 2y³ (misprint, full credit given). Stem corrected to 27y³; teacher must confirm."
+ },
+ {
+  "question_id": "PP25-G2-Q06",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S03"
+  ],
+  "type": "mcq",
+  "stem": "HCF of 5x²y² and 20x³y³ is:",
+  "options": {
+   "A": "5x²y²",
+   "B": "20x³y³",
+   "C": "100x⁵y⁵",
+   "D": "5xy"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-Q07",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S02"
+  ],
+  "type": "mcq",
+  "stem": "Which number belongs to the solution set of −2 < x < 3/2?",
+  "options": {
+   "A": "−2",
+   "B": "0",
+   "C": "−5",
+   "D": "3/2"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "needs_review",
+  "review_note": "Source stem and option A were unclear in the scan (full credit given). Reconstructed; teacher must confirm."
+ },
+ {
+  "question_id": "PP25-G2-Q08",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S07"
+  ],
+  "type": "mcq",
+  "stem": "Point (2, −3) lies in quadrant:",
+  "options": {
+   "A": "I",
+   "B": "II",
+   "C": "III",
+   "D": "IV"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-Q09",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S01"
+  ],
+  "type": "mcq",
+  "stem": "Distance between the points (1, 0) and (0, 1) is:",
+  "options": {
+   "A": "1",
+   "B": "0",
+   "C": "√2",
+   "D": "2"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "√(1² + 1²) = √2",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-Q10",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C9-U08-S01"
+  ],
+  "type": "mcq",
+  "stem": "The symbol used for 'since' is:",
+  "options": {
+   "A": "↔",
+   "B": "∵",
+   "C": "→",
+   "D": "="
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-Q11",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C9-U11-S02"
+  ],
+  "type": "mcq",
+  "stem": "The right bisectors of the three sides of a triangle are:",
+  "options": {
+   "A": "Equal",
+   "B": "Collinear",
+   "C": "Parallel",
+   "D": "Concurrent"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-Q12",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S05"
+  ],
+  "type": "mcq",
+  "stem": "The symbol used for parallel is:",
+  "options": {
+   "A": "≅",
+   "B": "↔",
+   "C": "∥",
+   "D": "⊥"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-Q13",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C9-U09-S03"
+  ],
+  "type": "mcq",
+  "stem": "How many diagonals does a rectangle have?",
+  "options": {
+   "A": "3",
+   "B": "2",
+   "C": "4",
+   "D": "1"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "draft",
+  "review_note": "Stem reworded from 'Diagonals of a rectangle are ____'."
+ },
+ {
+  "question_id": "PP25-G2-Q14",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C9-U09-S03"
+  ],
+  "type": "mcq",
+  "stem": "Area of a rectangle with length 5 cm and width 3 cm is:",
+  "options": {
+   "A": "15 cm²",
+   "B": "10 cm²",
+   "C": "20 cm²",
+   "D": "25 cm²"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-Q15",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C9-U11-S02"
+  ],
+  "type": "mcq",
+  "stem": "Medians of a triangle cut each other in the ratio:",
+  "options": {
+   "A": "1 : 1",
+   "B": "1 : 4",
+   "C": "1 : 3",
+   "D": "1 : 2"
+  },
+  "answer": null,
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II objective",
+  "status": "needs_review",
+  "review_note": "Faulty in source: correct ratio 2 : 1 is not among the options (full credit given). Fix options before use."
+ },
+ {
+  "question_id": "PP25-G2-S01",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S02"
+  ],
+  "type": "short",
+  "stem": "Find the value of x if log₆₄ 8 = x/2.",
+  "options": null,
+  "answer": "x = 1",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "64^(x/2) = 8 ⇒ 8^x = 8 ⇒ x = 1",
+  "rubric": [
+   {
+    "step": "Convert to exponential form 64^(x/2) = 8",
+    "marks": 1
+   },
+   {
+    "step": "Solve x = 1",
+    "marks": 1
+   }
+  ],
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II subjective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-S02",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S02"
+  ],
+  "type": "short",
+  "stem": "Calculate log₃ 2 × log₂ 81.",
+  "options": null,
+  "answer": "4",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Change of base: log₃ 2 × log₂ 81 = log₃ 81 = 4",
+  "rubric": [
+   {
+    "step": "Use change of base to combine",
+    "marks": 1
+   },
+   {
+    "step": "log₃ 81 = 4",
+    "marks": 1
+   }
+  ],
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II subjective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-S03",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S03"
+  ],
+  "type": "short",
+  "stem": "Find the HCF of 39x⁷y³z and 91x⁵y⁶z⁷.",
+  "options": null,
+  "answer": "13x⁵y³z",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "HCF(39, 91) = 13; lowest powers x⁵, y³, z",
+  "rubric": [
+   {
+    "step": "Numerical HCF 13",
+    "marks": 1
+   },
+   {
+    "step": "Variable part x⁵y³z",
+    "marks": 1
+   }
+  ],
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II subjective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-S04",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S02"
+  ],
+  "type": "short",
+  "stem": "Solve 3x − 4 ≤ 6x + 2 and show the solution on a number line.",
+  "options": null,
+  "answer": "x ≥ −2",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "−3x ≤ 6 ⇒ x ≥ −2 (inequality reverses when dividing by −3)",
+  "rubric": [
+   {
+    "step": "Collect terms: −3x ≤ 6",
+    "marks": 1
+   },
+   {
+    "step": "x ≥ −2 with sign reversed and shown on the line",
+    "marks": 1
+   }
+  ],
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II subjective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-S05",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S01"
+  ],
+  "type": "short",
+  "stem": "Solve (x − 3)/3 − (x − 2)/2 = −1.",
+  "options": null,
+  "answer": "x = 6",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Multiply by 6: 2(x − 3) − 3(x − 2) = −6 ⇒ −x = −6 ⇒ x = 6",
+  "rubric": [
+   {
+    "step": "Clear fractions (×6)",
+    "marks": 1
+   },
+   {
+    "step": "x = 6",
+    "marks": 1
+   }
+  ],
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II subjective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-S06",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S02"
+  ],
+  "type": "short",
+  "stem": "Find the midpoint of the line segment joining A(3, −11) and B(3, −4).",
+  "options": null,
+  "answer": "(3, −7.5)",
+  "difficulty": 1,
+  "marks": 2,
+  "worked_solution": "((3 + 3)/2, (−11 − 4)/2) = (3, −15/2)",
+  "rubric": [
+   {
+    "step": "Apply midpoint formula",
+    "marks": 1
+   },
+   {
+    "step": "(3, −7.5)",
+    "marks": 1
+   }
+  ],
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II subjective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-S07",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S04"
+  ],
+  "type": "short",
+  "stem": "Verify whether the point (2, 8) lies on the line x − y = −6.",
+  "options": null,
+  "answer": "Yes",
+  "difficulty": 1,
+  "marks": 2,
+  "worked_solution": "2 − 8 = −6, so the point satisfies the equation",
+  "rubric": [
+   {
+    "step": "Substitute the point",
+    "marks": 1
+   },
+   {
+    "step": "Conclude it lies on the line",
+    "marks": 1
+   }
+  ],
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II subjective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "PP25-G2-S08",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C9-U06-S02"
+  ],
+  "type": "short",
+  "stem": "Verify that a triangle with sides 16 cm, 30 cm and 34 cm is right-angled.",
+  "options": null,
+  "answer": "Right-angled",
+  "difficulty": 1,
+  "marks": 2,
+  "worked_solution": "16² + 30² = 256 + 900 = 1156 = 34²",
+  "rubric": [
+   {
+    "step": "Square the sides",
+    "marks": 1
+   },
+   {
+    "step": "Apply converse of Pythagoras and conclude",
+    "marks": 1
+   }
+  ],
+  "source": "BISE Multan 2025 (1st-A) SSC-I Maths Paper-I Group-II subjective",
+  "status": "draft",
+  "review_note": ""
+ },
+ {
+  "question_id": "ORG-M001",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C9-U01-S01"
+  ],
+  "type": "mcq",
+  "stem": "Which of the following is an irrational number?",
+  "options": {
+   "A": "0.25",
+   "B": "0.333...",
+   "C": "√7",
+   "D": "22/7"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M002",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C9-U01-S01"
+  ],
+  "type": "mcq",
+  "stem": "The recurring decimal 0.444... written as p/q is:",
+  "options": {
+   "A": "4/10",
+   "B": "4/9",
+   "C": "2/5",
+   "D": "44/100"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M003",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C9-U01-S02"
+  ],
+  "type": "mcq",
+  "stem": "If a > b and c < 0, then:",
+  "options": {
+   "A": "ac > bc",
+   "B": "ac < bc",
+   "C": "ac = bc",
+   "D": "a + c < b + c"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M004",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C9-U01-S03"
+  ],
+  "type": "mcq",
+  "stem": "Simplify 27^(2/3).",
+  "options": {
+   "A": "6",
+   "B": "9",
+   "C": "18",
+   "D": "3"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M005",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C9-U01-S03"
+  ],
+  "type": "mcq",
+  "stem": "√50 + √18 = ____",
+  "options": {
+   "A": "√68",
+   "B": "8√2",
+   "C": "5√2 + 3",
+   "D": "15√2"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M006",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C9-U01-S04"
+  ],
+  "type": "mcq",
+  "stem": "The temperature rises from −7°C to 5°C. The rise in temperature is:",
+  "options": {
+   "A": "2°C",
+   "B": "−2°C",
+   "C": "12°C",
+   "D": "−12°C"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M007",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S01"
+  ],
+  "type": "mcq",
+  "stem": "0.00045 in scientific notation is:",
+  "options": {
+   "A": "4.5 × 10⁻⁴",
+   "B": "45 × 10⁻⁵",
+   "C": "4.5 × 10⁴",
+   "D": "0.45 × 10⁻³"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M008",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S01"
+  ],
+  "type": "mcq",
+  "stem": "3.2 × 10⁵ in ordinary notation is:",
+  "options": {
+   "A": "32 000",
+   "B": "320 000",
+   "C": "3 200 000",
+   "D": "0.000032"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M009",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S02"
+  ],
+  "type": "mcq",
+  "stem": "log₂ 32 = ____",
+  "options": {
+   "A": "4",
+   "B": "5",
+   "C": "6",
+   "D": "16"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M010",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S02"
+  ],
+  "type": "mcq",
+  "stem": "log 2 + log 5 = ____ (common logarithm)",
+  "options": {
+   "A": "log 7",
+   "B": "1",
+   "C": "2",
+   "D": "10"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M011",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S02"
+  ],
+  "type": "mcq",
+  "stem": "If log₃ x = 4, then x = ____",
+  "options": {
+   "A": "12",
+   "B": "64",
+   "C": "81",
+   "D": "7"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M012",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S03"
+  ],
+  "type": "mcq",
+  "stem": "The base of the natural logarithm is:",
+  "options": {
+   "A": "10",
+   "B": "2",
+   "C": "e",
+   "D": "π"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M013",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C9-U03-S01"
+  ],
+  "type": "mcq",
+  "stem": "If A = {1, 2, 3, 4} and B = {3, 4, 5}, then A ∩ B = ____",
+  "options": {
+   "A": "{3, 4}",
+   "B": "{1, 2, 3, 4, 5}",
+   "C": "{1, 2}",
+   "D": "{5}"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M014",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C9-U03-S01"
+  ],
+  "type": "mcq",
+  "stem": "If A = {1, 2, 3} and B = {2, 3, 4}, then A − B = ____",
+  "options": {
+   "A": "{1}",
+   "B": "{4}",
+   "C": "{2, 3}",
+   "D": "{1, 4}"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M015",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C9-U03-S02"
+  ],
+  "type": "mcq",
+  "stem": "A ∪ (B ∩ C) is equal to:",
+  "options": {
+   "A": "(A ∪ B) ∩ (A ∪ C)",
+   "B": "(A ∩ B) ∪ (A ∩ C)",
+   "C": "(A ∪ B) ∪ C",
+   "D": "A ∩ (B ∪ C)"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M016",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C9-U03-S03"
+  ],
+  "type": "mcq",
+  "stem": "In a class of 40, 25 students like cricket and 20 like hockey. Every student likes at least one. How many like both?",
+  "options": {
+   "A": "5",
+   "B": "10",
+   "C": "15",
+   "D": "45"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M017",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C9-U03-S04"
+  ],
+  "type": "mcq",
+  "stem": "If A = {1, 2} and B = {a, b, c}, the number of elements in A × B is:",
+  "options": {
+   "A": "5",
+   "B": "6",
+   "C": "8",
+   "D": "9"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M018",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C9-U03-S05"
+  ],
+  "type": "mcq",
+  "stem": "If f(x) = 2x + 3, then f(−2) = ____",
+  "options": {
+   "A": "−1",
+   "B": "7",
+   "C": "1",
+   "D": "−7"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M019",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C9-U03-S06"
+  ],
+  "type": "mcq",
+  "stem": "A function where every element of the co-domain is the image of some element of the domain is:",
+  "options": {
+   "A": "into",
+   "B": "onto",
+   "C": "constant",
+   "D": "identity"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M020",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S01"
+  ],
+  "type": "mcq",
+  "stem": "Factorize x² + 5x + 6.",
+  "options": {
+   "A": "(x + 2)(x + 3)",
+   "B": "(x + 1)(x + 6)",
+   "C": "(x − 2)(x − 3)",
+   "D": "(x + 5)(x + 1)"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M021",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S01"
+  ],
+  "type": "mcq",
+  "stem": "x² − 9 = ____",
+  "options": {
+   "A": "(x − 3)²",
+   "B": "(x + 3)(x − 3)",
+   "C": "(x + 9)(x − 1)",
+   "D": "(x − 9)(x + 1)"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M022",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S02"
+  ],
+  "type": "mcq",
+  "stem": "a³ − b³ = ____",
+  "options": {
+   "A": "(a − b)(a² + ab + b²)",
+   "B": "(a − b)(a² − ab + b²)",
+   "C": "(a + b)(a² − ab + b²)",
+   "D": "(a − b)³"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M023",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S02"
+  ],
+  "type": "mcq",
+  "stem": "Factorize 8x³ + 27.",
+  "options": {
+   "A": "(2x + 3)(4x² − 6x + 9)",
+   "B": "(2x + 3)(4x² + 6x + 9)",
+   "C": "(2x − 3)(4x² + 6x + 9)",
+   "D": "(8x + 27)(x² + 1)"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M024",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S03"
+  ],
+  "type": "mcq",
+  "stem": "LCM of x² − 1 and x + 1 is:",
+  "options": {
+   "A": "x + 1",
+   "B": "x − 1",
+   "C": "x² − 1",
+   "D": "(x² − 1)(x + 1)"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M025",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S04"
+  ],
+  "type": "mcq",
+  "stem": "The square root of 4x² + 12x + 9 is:",
+  "options": {
+   "A": "±(2x + 3)",
+   "B": "±(4x + 3)",
+   "C": "±(2x + 9)",
+   "D": "±(x + 3)"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M026",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S05"
+  ],
+  "type": "mcq",
+  "stem": "A square plot has area x² + 10x + 25 m². The length of one side is:",
+  "options": {
+   "A": "(x + 5) m",
+   "B": "(x + 25) m",
+   "C": "(x + 10) m",
+   "D": "(x − 5) m"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M027",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S01"
+  ],
+  "type": "mcq",
+  "stem": "Solve 2x − 5 = 11.",
+  "options": {
+   "A": "3",
+   "B": "8",
+   "C": "6",
+   "D": "−3"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M028",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S01"
+  ],
+  "type": "mcq",
+  "stem": "Solve x/3 + 2 = 5.",
+  "options": {
+   "A": "9",
+   "B": "1",
+   "C": "21",
+   "D": "3"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M029",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S02"
+  ],
+  "type": "mcq",
+  "stem": "The solution of 2x + 1 > 7 is:",
+  "options": {
+   "A": "x > 3",
+   "B": "x < 3",
+   "C": "x > 4",
+   "D": "x ≥ 3"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M030",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S02"
+  ],
+  "type": "mcq",
+  "stem": "The solution of −3x ≤ 12 is:",
+  "options": {
+   "A": "x ≤ −4",
+   "B": "x ≥ −4",
+   "C": "x ≤ 4",
+   "D": "x ≥ 4"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M031",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S03"
+  ],
+  "type": "mcq",
+  "stem": "Which point satisfies both x + y ≤ 4 and x ≥ 1?",
+  "options": {
+   "A": "(0, 2)",
+   "B": "(2, 3)",
+   "C": "(2, 1)",
+   "D": "(5, 0)"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M032",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S04"
+  ],
+  "type": "mcq",
+  "stem": "The corner points of a feasible region are (0, 0), (4, 0) and (0, 3). The maximum of z = 2x + 3y is:",
+  "options": {
+   "A": "8",
+   "B": "9",
+   "C": "0",
+   "D": "17"
+  },
+  "answer": "B",
+  "difficulty": 3,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M033",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C9-U06-S01"
+  ],
+  "type": "mcq",
+  "stem": "180° in radians is:",
+  "options": {
+   "A": "π/2",
+   "B": "π",
+   "C": "2π",
+   "D": "π/4"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M034",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C9-U06-S01"
+  ],
+  "type": "mcq",
+  "stem": "π/3 radians in degrees is:",
+  "options": {
+   "A": "30°",
+   "B": "45°",
+   "C": "60°",
+   "D": "90°"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M035",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C9-U06-S02"
+  ],
+  "type": "mcq",
+  "stem": "In a right triangle the side opposite θ is 3 and the hypotenuse is 5. sin θ = ____",
+  "options": {
+   "A": "3/4",
+   "B": "4/5",
+   "C": "3/5",
+   "D": "5/3"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M036",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C9-U06-S02"
+  ],
+  "type": "mcq",
+  "stem": "tan 45° = ____",
+  "options": {
+   "A": "0",
+   "B": "1",
+   "C": "√3",
+   "D": "1/√3"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M037",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C9-U06-S03"
+  ],
+  "type": "mcq",
+  "stem": "From a point 20 m from the foot of a tower, the angle of elevation of its top is 45°. The height of the tower is:",
+  "options": {
+   "A": "10 m",
+   "B": "20 m",
+   "C": "20√3 m",
+   "D": "40 m"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M038",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C9-U06-S04"
+  ],
+  "type": "mcq",
+  "stem": "sin²θ + cos²θ = ____",
+  "options": {
+   "A": "0",
+   "B": "1",
+   "C": "tan θ",
+   "D": "2"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M039",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S01"
+  ],
+  "type": "mcq",
+  "stem": "The distance between (0, 0) and (3, 4) is:",
+  "options": {
+   "A": "7",
+   "B": "5",
+   "C": "25",
+   "D": "1"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M040",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S02"
+  ],
+  "type": "mcq",
+  "stem": "The midpoint of (2, 4) and (6, 8) is:",
+  "options": {
+   "A": "(4, 6)",
+   "B": "(8, 12)",
+   "C": "(2, 2)",
+   "D": "(3, 4)"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M041",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S03"
+  ],
+  "type": "mcq",
+  "stem": "The gradient of the line through (1, 2) and (3, 8) is:",
+  "options": {
+   "A": "2",
+   "B": "3",
+   "C": "1/3",
+   "D": "6"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M042",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S04"
+  ],
+  "type": "mcq",
+  "stem": "For y = 2x − 5, the gradient and y-intercept are:",
+  "options": {
+   "A": "2 and −5",
+   "B": "−5 and 2",
+   "C": "2 and 5",
+   "D": "−2 and −5"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M043",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S05"
+  ],
+  "type": "mcq",
+  "stem": "A line has gradient 2. The gradient of a line perpendicular to it is:",
+  "options": {
+   "A": "2",
+   "B": "−2",
+   "C": "1/2",
+   "D": "−1/2"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M044",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S06"
+  ],
+  "type": "mcq",
+  "stem": "Two towns are at (1, 1) and (4, 5) on a map grid in km. The distance between them is:",
+  "options": {
+   "A": "5 km",
+   "B": "7 km",
+   "C": "25 km",
+   "D": "3 km"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M045",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S07"
+  ],
+  "type": "mcq",
+  "stem": "Point (−3, −5) lies in quadrant:",
+  "options": {
+   "A": "I",
+   "B": "II",
+   "C": "III",
+   "D": "IV"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M046",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C9-U08-S01"
+  ],
+  "type": "mcq",
+  "stem": "The symbol ∴ means:",
+  "options": {
+   "A": "since",
+   "B": "therefore",
+   "C": "implies",
+   "D": "for all"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M047",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C9-U08-S02"
+  ],
+  "type": "mcq",
+  "stem": "A statement accepted as true without proof is called:",
+  "options": {
+   "A": "a theorem",
+   "B": "a conjecture",
+   "C": "an axiom",
+   "D": "a corollary"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M048",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C9-U08-S03"
+  ],
+  "type": "mcq",
+  "stem": "(x + 2)² − 4x is equal to:",
+  "options": {
+   "A": "x² + 4",
+   "B": "x² + 4x + 4",
+   "C": "x² − 4",
+   "D": "x²"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M049",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C9-U09-S01"
+  ],
+  "type": "mcq",
+  "stem": "Two polygons are similar if corresponding angles are equal and corresponding sides are:",
+  "options": {
+   "A": "equal",
+   "B": "proportional",
+   "C": "parallel",
+   "D": "perpendicular"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M050",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C9-U09-S02"
+  ],
+  "type": "mcq",
+  "stem": "Two similar triangles have sides in the ratio 1 : 2. The ratio of their areas is:",
+  "options": {
+   "A": "1 : 2",
+   "B": "1 : 4",
+   "C": "1 : 8",
+   "D": "2 : 1"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M051",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C9-U09-S02"
+  ],
+  "type": "mcq",
+  "stem": "Two cubes have sides in the ratio 2 : 3. The ratio of their volumes is:",
+  "options": {
+   "A": "4 : 9",
+   "B": "2 : 3",
+   "C": "8 : 27",
+   "D": "6 : 9"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M052",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C9-U09-S03"
+  ],
+  "type": "mcq",
+  "stem": "The area of a parallelogram with base 8 cm and height 5 cm is:",
+  "options": {
+   "A": "13 cm²",
+   "B": "40 cm²",
+   "C": "20 cm²",
+   "D": "26 cm²"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M053",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C9-U10-S01"
+  ],
+  "type": "mcq",
+  "stem": "The graph of y = 3x + 2 cuts the y-axis at:",
+  "options": {
+   "A": "(0, 2)",
+   "B": "(2, 0)",
+   "C": "(0, 3)",
+   "D": "(3, 2)"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M054",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C9-U10-S02"
+  ],
+  "type": "mcq",
+  "stem": "The graph of y = x² is a:",
+  "options": {
+   "A": "straight line",
+   "B": "parabola",
+   "C": "circle",
+   "D": "hyperbola"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M055",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C9-U10-S02"
+  ],
+  "type": "mcq",
+  "stem": "The graph of y = 1/x is a:",
+  "options": {
+   "A": "parabola",
+   "B": "hyperbola",
+   "C": "straight line",
+   "D": "circle"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M056",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C9-U10-S03"
+  ],
+  "type": "mcq",
+  "stem": "The graph of y = 2ˣ shows:",
+  "options": {
+   "A": "exponential decay",
+   "B": "exponential growth",
+   "C": "linear growth",
+   "D": "no change"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M057",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C9-U11-S01"
+  ],
+  "type": "mcq",
+  "stem": "A triangle cannot be constructed with sides:",
+  "options": {
+   "A": "3, 4, 5 cm",
+   "B": "5, 5, 5 cm",
+   "C": "2, 3, 6 cm",
+   "D": "6, 8, 10 cm"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M058",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C9-U11-S02"
+  ],
+  "type": "mcq",
+  "stem": "The point where the three medians of a triangle meet is the:",
+  "options": {
+   "A": "centroid",
+   "B": "orthocentre",
+   "C": "incentre",
+   "D": "circumcentre"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M059",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C9-U11-S02"
+  ],
+  "type": "mcq",
+  "stem": "The angle bisectors of a triangle meet at the:",
+  "options": {
+   "A": "centroid",
+   "B": "incentre",
+   "C": "orthocentre",
+   "D": "circumcentre"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M060",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C9-U11-S03"
+  ],
+  "type": "mcq",
+  "stem": "The locus of points at a fixed distance from a fixed point is a:",
+  "options": {
+   "A": "line",
+   "B": "circle",
+   "C": "parabola",
+   "D": "square"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M061",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C9-U11-S03"
+  ],
+  "type": "mcq",
+  "stem": "The locus of points equidistant from two fixed points is the:",
+  "options": {
+   "A": "angle bisector",
+   "B": "perpendicular bisector of the segment",
+   "C": "median",
+   "D": "circle"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M062",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C9-U12-S01"
+  ],
+  "type": "mcq",
+  "stem": "In a histogram with unequal class intervals, bar height shows:",
+  "options": {
+   "A": "frequency",
+   "B": "frequency density",
+   "C": "class width",
+   "D": "cumulative frequency"
+  },
+  "answer": "B",
+  "difficulty": 3,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M063",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C9-U12-S02"
+  ],
+  "type": "mcq",
+  "stem": "The mean of 4, 6, 8, 10, 12 is:",
+  "options": {
+   "A": "6",
+   "B": "8",
+   "C": "10",
+   "D": "40"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M064",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C9-U12-S03"
+  ],
+  "type": "mcq",
+  "stem": "The mode of 2, 3, 3, 5, 7, 3, 5 is:",
+  "options": {
+   "A": "3",
+   "B": "5",
+   "C": "2",
+   "D": "7"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M065",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C9-U12-S03"
+  ],
+  "type": "mcq",
+  "stem": "The median of 3, 9, 5, 7, 1 is:",
+  "options": {
+   "A": "5",
+   "B": "7",
+   "C": "9",
+   "D": "3"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M066",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C9-U12-S03"
+  ],
+  "type": "mcq",
+  "stem": "The weighted mean of 80 (weight 2) and 90 (weight 3) is:",
+  "options": {
+   "A": "85",
+   "B": "86",
+   "C": "84",
+   "D": "88"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M067",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U13",
+  "skill_ids": [
+   "C9-U13-S01"
+  ],
+  "type": "mcq",
+  "stem": "The probability of getting a 6 on a fair die is:",
+  "options": {
+   "A": "1/6",
+   "B": "1/2",
+   "C": "5/6",
+   "D": "6"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M068",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U13",
+  "skill_ids": [
+   "C9-U13-S01"
+  ],
+  "type": "mcq",
+  "stem": "If P(A) = 0.3, then P(not A) = ____",
+  "options": {
+   "A": "0.3",
+   "B": "0.7",
+   "C": "1.3",
+   "D": "0"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M069",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U13",
+  "skill_ids": [
+   "C9-U13-S02"
+  ],
+  "type": "mcq",
+  "stem": "A coin shows heads 20 times in 50 tosses. The relative frequency of heads is:",
+  "options": {
+   "A": "0.2",
+   "B": "0.4",
+   "C": "0.5",
+   "D": "0.6"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M070",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U13",
+  "skill_ids": [
+   "C9-U13-S03"
+  ],
+  "type": "mcq",
+  "stem": "The probability that a bulb is defective is 0.02. The expected number of defective bulbs in 500 is:",
+  "options": {
+   "A": "5",
+   "B": "10",
+   "C": "20",
+   "D": "50"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-M071",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U13",
+  "skill_ids": [
+   "C9-U13-S04"
+  ],
+  "type": "mcq",
+  "stem": "A bag has 3 red and 5 blue balls. The probability of drawing a red ball is:",
+  "options": {
+   "A": "3/5",
+   "B": "3/8",
+   "C": "5/8",
+   "D": "1/3"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "",
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S001",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C9-U01-S03"
+  ],
+  "type": "short",
+  "stem": "Simplify 16^(3/4) × 8^(−2/3).",
+  "options": null,
+  "answer": "2",
+  "difficulty": 2,
+  "marks": 3,
+  "worked_solution": "16^(3/4) = 8 and 8^(−2/3) = 1/4, so the product is 2",
+  "rubric": [
+   {
+    "step": "Evaluate 16^(3/4) = 8",
+    "marks": 1
+   },
+   {
+    "step": "Evaluate 8^(−2/3) = 1/4",
+    "marks": 1
+   },
+   {
+    "step": "Product = 2",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S002",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C9-U02-S02"
+  ],
+  "type": "short",
+  "stem": "Evaluate log₂ 8 + log₃ 81.",
+  "options": null,
+  "answer": "7",
+  "difficulty": 1,
+  "marks": 2,
+  "worked_solution": "log₂ 8 = 3 and log₃ 81 = 4, so the sum is 7",
+  "rubric": [
+   {
+    "step": "log₂ 8 = 3",
+    "marks": 1
+   },
+   {
+    "step": "log₃ 81 = 4 and sum 7",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S003",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C9-U03-S01"
+  ],
+  "type": "short",
+  "stem": "If A = {1, 2, 3, 4, 5}, B = {4, 5, 6} and C = {5, 6, 7}, find A ∩ B ∩ C and A ∪ B ∪ C.",
+  "options": null,
+  "answer": "{5}; {1, 2, 3, 4, 5, 6, 7}",
+  "difficulty": 1,
+  "marks": 2,
+  "worked_solution": "Only 5 is in all three sets; the union lists every element once",
+  "rubric": [
+   {
+    "step": "A ∩ B ∩ C = {5}",
+    "marks": 1
+   },
+   {
+    "step": "A ∪ B ∪ C = {1,...,7}",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S004",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S01"
+  ],
+  "type": "short",
+  "stem": "Factorize 6x² + 11x + 3.",
+  "options": null,
+  "answer": "(2x + 3)(3x + 1)",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Split 11x as 9x + 2x: 6x² + 9x + 2x + 3 = 3x(2x + 3) + 1(2x + 3)",
+  "rubric": [
+   {
+    "step": "Split the middle term correctly",
+    "marks": 1
+   },
+   {
+    "step": "Group and factor to (2x + 3)(3x + 1)",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S005",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C9-U04-S03"
+  ],
+  "type": "short",
+  "stem": "Find the HCF of 12x³y² and 18x²y⁴.",
+  "options": null,
+  "answer": "6x²y²",
+  "difficulty": 1,
+  "marks": 2,
+  "worked_solution": "HCF(12, 18) = 6; lowest powers x², y²",
+  "rubric": [
+   {
+    "step": "Numerical HCF 6",
+    "marks": 1
+   },
+   {
+    "step": "Variable part x²y²",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S006",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C9-U05-S01"
+  ],
+  "type": "short",
+  "stem": "Solve (x + 1)/2 − (x − 1)/3 = 2.",
+  "options": null,
+  "answer": "x = 7",
+  "difficulty": 2,
+  "marks": 3,
+  "worked_solution": "Multiply by 6: 3(x + 1) − 2(x − 1) = 12 ⇒ x + 5 = 12 ⇒ x = 7",
+  "rubric": [
+   {
+    "step": "Clear fractions (×6)",
+    "marks": 1
+   },
+   {
+    "step": "Expand and simplify",
+    "marks": 1
+   },
+   {
+    "step": "x = 7",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S007",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C9-U06-S03"
+  ],
+  "type": "short",
+  "stem": "A 10 m ladder leans against a wall making an angle of 60° with the ground. How high up the wall does it reach?",
+  "options": null,
+  "answer": "5√3 m ≈ 8.66 m",
+  "difficulty": 2,
+  "marks": 3,
+  "worked_solution": "height = 10 sin 60° = 10 × √3/2 = 5√3",
+  "rubric": [
+   {
+    "step": "Choose the sine ratio",
+    "marks": 1
+   },
+   {
+    "step": "Substitute sin 60° = √3/2",
+    "marks": 1
+   },
+   {
+    "step": "5√3 m",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S008",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S01"
+  ],
+  "type": "short",
+  "stem": "Show that A(0, 0), B(3, 0) and C(0, 4) are vertices of a right-angled triangle.",
+  "options": null,
+  "answer": "AB = 3, AC = 4, BC = 5 and 3² + 4² = 5²",
+  "difficulty": 2,
+  "marks": 3,
+  "worked_solution": "Use the distance formula for all three sides, then the converse of Pythagoras",
+  "rubric": [
+   {
+    "step": "Find all three lengths",
+    "marks": 2
+   },
+   {
+    "step": "Apply converse of Pythagoras",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S009",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C9-U07-S04"
+  ],
+  "type": "short",
+  "stem": "Find the equation of the line through (1, 2) with gradient 3.",
+  "options": null,
+  "answer": "y = 3x − 1",
+  "difficulty": 1,
+  "marks": 2,
+  "worked_solution": "y − 2 = 3(x − 1) ⇒ y = 3x − 1",
+  "rubric": [
+   {
+    "step": "Point-slope form",
+    "marks": 1
+   },
+   {
+    "step": "Simplify to y = 3x − 1",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S010",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C9-U09-S02"
+  ],
+  "type": "short",
+  "stem": "Two similar triangles have areas 16 cm² and 36 cm². A side of the smaller is 8 cm. Find the corresponding side of the larger.",
+  "options": null,
+  "answer": "12 cm",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Side ratio = √(16/36) = 2/3, so the larger side is 8 × 3/2 = 12 cm",
+  "rubric": [
+   {
+    "step": "Side ratio is the square root of the area ratio",
+    "marks": 1
+   },
+   {
+    "step": "12 cm",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S011",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C9-U12-S02"
+  ],
+  "type": "short",
+  "stem": "Find the mean: class 0-10 (f = 3), 10-20 (f = 5), 20-30 (f = 2).",
+  "options": null,
+  "answer": "14",
+  "difficulty": 2,
+  "marks": 3,
+  "worked_solution": "Midpoints 5, 15, 25; Σfx = 15 + 75 + 50 = 140; Σf = 10; mean = 14",
+  "rubric": [
+   {
+    "step": "Midpoints",
+    "marks": 1
+   },
+   {
+    "step": "Σfx = 140",
+    "marks": 1
+   },
+   {
+    "step": "Mean = 14",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ },
+ {
+  "question_id": "ORG-S012",
+  "curriculum_version": "PCTB-Math9-NC2023-2025-26",
+  "class": 9,
+  "unit_id": "U13",
+  "skill_ids": [
+   "C9-U13-S01"
+  ],
+  "type": "short",
+  "stem": "A card is drawn from a well-shuffled pack of 52. Find the probability that it is not a king.",
+  "options": null,
+  "answer": "12/13",
+  "difficulty": 1,
+  "marks": 2,
+  "worked_solution": "P(king) = 4/52 = 1/13, so P(not king) = 12/13",
+  "rubric": [
+   {
+    "step": "P(king) = 1/13",
+    "marks": 1
+   },
+   {
+    "step": "Complement 12/13",
+    "marks": 1
+   }
+  ],
+  "source": "original-masteryloop",
+  "status": "draft",
+  "review_note": "Original question drafted for MasteryLoop. Needs teacher review before approval."
+ }
+]

@@ -1,0 +1,139 @@
+# MasteryLoop
+
+**Adaptive paper generation and image-based grading for Class 9 and 10 Mathematics.**
+MLOps course term project (FAST-NUCES Lahore), built to become the adaptive engine of the Glowingify app.
+
+```
+ question bank ──► paper generator ──► printed paper (QR + corner markers)
+      ▲                                        │ student marks answers (circle, tick, cross, fill)
+      │                                        ▼
+ personalized paper ◄── mastery profile ◄── photo ──► scan checker ──► graded evidence
+        (weak skills first)    (model #2)              (model #1)
+```
+
+Two trained models sit inside the loop:
+
+| Model | Task | Candidates compared in MLflow | Current result |
+|---|---|---|---|
+| Mark detector | Is this answer bubble marked? Works for circles, ticks, crosses and fills on phone photos | ink threshold, logistic regression, MLP | 99.4% questions read correctly on 900 held-out synthetic questions |
+| Mastery model | P(student answers the next question on skill X correctly) | frequency baseline, BKT, PFA, XGBoost | XGBoost AUC 0.741 vs baseline 0.595 (simulated data) |
+
+Both are promoted only if they pass a quality gate (see `configs/model_params.yaml`).
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+make pipeline        # dvc repro: simulate -> validate -> features -> train both models
+make test            # 36 tests: data, features, models, papers, grading, API
+make serve           # API on http://localhost:5000
+python scripts/demo_loop.py --url http://localhost:5000 --student DEMO-01
+make mlflow-ui       # compare experiments at http://localhost:5001
+```
+
+The demo script runs the whole loop: three papers, synthetic phone photos of filled sheets, grading,
+the student's profile, then a personalized paper. Typical output:
+
+```
+graded P261114-9667B7: 5/15  blank=1  needs_review=0  stored=15
+profile: {'developing': 2, 'insufficient_evidence': 46, 'strong': 1, 'weak': 6}
+     weak  C9-U04-S04  p=0.15  Find the square root of algebraic expressions
+personalized paper P261114-B4862E: {'skill_gap': 11, 'practice': 5, 'retention_check': 2, 'diagnostic': 1}
+```
+
+To grade a real photo of a printed paper: `python scripts/demo_loop.py --photo sheet.jpg --paper-id P...`
+
+## API
+
+| Method | Path | What it does |
+|---|---|---|
+| GET | `/health` | Liveness, models loaded |
+| GET | `/model-info` | Model names, metrics, data version, git commit, curriculum version |
+| POST | `/predict` | `{"history": [{skill_id, correct, timestamp}], "skills": [...]}` → P(correct) per skill |
+| GET | `/students/<id>/profile` | Mastery profile from the student's stored, graded attempts |
+| POST | `/papers` | `{"mode": "standard" or "personalized", "student_id", "units", "n_mcq", "n_short"}` |
+| GET | `/papers/<id>/paper.pdf`, `/answer_key.pdf`, `/layout` | Downloads and bubble positions |
+| POST | `/grade` | Multipart: `image`, `paper_id`, optional `student_id` → marks read, graded, stored |
+| GET | `/metrics` | Prometheus metrics (requests, latency, graded questions, scan failures) |
+
+Set `MASTERYLOOP_API_KEY` to require an `X-API-Key` header on POST requests.
+
+## How the scan checker handles any kind of mark
+
+Because MasteryLoop prints the paper, it knows exactly where every bubble is:
+
+1. Four ArUco corner markers straighten a tilted phone photo (homography).
+2. The QR code identifies the paper.
+3. The blank printed sheet is subtracted, so only the student's ink is left.
+4. A classifier scores the ink around each bubble (marked or not).
+5. One mark gives the answer. None means blank. Two marks, or a weak second mark, are flagged for the teacher instead of guessing.
+
+Training data is synthetic (rendered sheets with drawn marks plus perspective, shadows, blur, noise and
+JPEG artefacts), so ground truth is exact. Real scans from pilot schools should become a separate,
+versioned test set.
+
+## Data
+
+- **Curriculum:** `data/curriculum/class9_curriculum.csv`, 55 skills from the 13 units of the PCTB Class 9
+  textbook (National Curriculum 2023, 2025-26 edition). Every question and attempt carries `curriculum_version`.
+- **Question bank:** `data/question_bank/questions_class9.json`, 121 questions. 113 are drafts that a teacher
+  must approve before real use (set `allowed_statuses: ["approved"]` in production). Board-paper questions
+  from the old syllabus are kept but marked `out_of_syllabus` and never used.
+- **Attempts:** simulated for now (`src/data/simulate.py`) with known per-skill learning parameters, so the
+  pipeline runs end to end and drift can be created on purpose. To use ASSISTments 2009-10, put
+  `skill_builder_data.csv` in `data/raw/` and set `data.source: assistments`.
+- **Live evidence:** every graded scan appends rows to `data/live/attempts_live.csv`. This feeds profiles,
+  monitoring and retraining.
+- The textbook's copyright page restricts using it "for preparation of test papers". Use the book for the
+  skill map and write original questions against the learning outcomes.
+
+## Governance
+
+- Train/test split is **by student**, so test students are never seen in training.
+- Promotion needs: AUC ≥ 0.65, at least +0.01 over baseline, and no worse than the current production model.
+- Every production model stores its data version, git commit and curriculum version (`/model-info`).
+- Promoted models are registered in the MLflow Model Registry with the alias `champion`.
+- `make rollback` restores the previous production model.
+
+## Project structure
+
+```
+configs/            pipeline and model settings, quality gates
+data/               curriculum, question bank (git); raw/processed (DVC)
+src/data/           simulate, ASSISTments loader, validation
+src/features/       causal features (also the Feast offline source)
+src/models/         baseline, BKT, PFA, XGBoost; training, gating, registry, rollback
+src/papers/         question bank, generator (standard + personalized), PDF renderer
+src/grading/        scan checker (OMR), synthetic sheets, mark detector training
+src/serving/        Flask API
+tests/              pytest suite
+docker/             API image
+deploy/aws/         ECS task definition template
+.github/workflows/  CI: lint, pipeline, tests, image build, ECR push, ECS deploy
+dvc.yaml            reproducible pipeline
+```
+
+## Status against the course rubric
+
+| Area | Status |
+|---|---|
+| Git, DVC pipeline, MLflow tracking + registry | Done (connect DagsHub remote next) |
+| Data validation, tests, CI quality gates | Done |
+| Flask API, Docker image, Prometheus metrics endpoint | Done |
+| GitHub Actions: build, smoke test, ECR push, ECS deploy | Written; deploy runs once AWS is set up |
+| AWS: ECR, ECS Fargate, S3, CloudWatch, SSM | Next |
+| Feast feature store | Next (offline table already produced) |
+| Airflow + Kubeflow retraining, drift monitoring (Evidently), Grafana | Next |
+| Kubernetes (Minikube) + BentoML second serving path | Next |
+| Written-answer grading (vision LLM + rubric, teacher review) | Next |
+| Class 10 curriculum and question bank | Waiting for a readable copy of the book |
+
+## Team
+
+| Role | Owner |
+|---|---|
+| Data and ML engineering | _name_ |
+| Model and pipeline (MLflow, orchestration, monitoring) | _name_ |
+| Platform (Docker, CI/CD, AWS, Kubernetes) | _name_ |
+
+Everyone must be able to explain the whole loop at the demo.

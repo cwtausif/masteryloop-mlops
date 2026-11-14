@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "rows": 36359,
+  "students": 600,
+  "skills": 52,
+  "accuracy": 0.5567,
+  "attempts_per_student_median": 61.0
+}

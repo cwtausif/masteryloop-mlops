@@ -1,0 +1,38 @@
+.PHONY: install pipeline pipeline-quick test lint serve docker-build docker-run rollback drift-demo
+
+export MLFLOW_DISABLE_AGENT_HINT=1
+
+install:
+	pip install -r requirements.txt
+
+pipeline:            ## full reproducible pipeline (DVC)
+	dvc repro
+
+pipeline-quick:      ## small, fast version for CI
+	python -m src.data.simulate --n-students 250
+	python -m src.data.validate
+	python -m src.features.build
+	python -m src.models.train
+	python -m src.grading.train_marks --make-data --n-train 40 --n-test 20
+	python -m src.grading.train_marks
+
+test:
+	pytest -q
+
+lint:
+	ruff check src tests
+
+serve:
+	python -m src.serving.app
+
+docker-build:
+	docker build -f docker/Dockerfile -t masteryloop-api:local .
+
+docker-run:
+	docker run --rm -p 5000:5000 masteryloop-api:local
+
+rollback:            ## restore the previous production mastery model
+	python -m src.models.train --rollback
+
+mlflow-ui:
+	mlflow ui --backend-store-uri sqlite:///mlflow.db -p 5001

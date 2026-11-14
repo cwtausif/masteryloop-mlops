@@ -1,0 +1,154 @@
+schema: '2.0'
+stages:
+  simulate:
+    cmd: python -m src.data.simulate
+    deps:
+    - path: data/question_bank/questions_class9.json
+      hash: md5
+      md5: 13be87bad220e55922ccc1ddad36da58
+      size: 71049
+    - path: src/data/simulate.py
+      hash: md5
+      md5: 5eff6259db5eda685193574d3e19f606
+      size: 5855
+    params:
+      configs/pipeline_config.yaml:
+        data.simulation:
+          n_students: 600
+          attempts_per_student:
+          - 30
+          - 90
+          seed: 42
+    outs:
+    - path: data/raw/attempts_simulated.csv
+      hash: md5
+      md5: 662720edfa1f2cc119bf1c42f9685997
+      size: 2574786
+  validate:
+    cmd: python -m src.data.validate
+    deps:
+    - path: data/curriculum/class9_curriculum.csv
+      hash: md5
+      md5: f12dc5cdb44856739beaf3ce7a016f81
+      size: 6571
+    - path: data/raw/attempts_simulated.csv
+      hash: md5
+      md5: 662720edfa1f2cc119bf1c42f9685997
+      size: 2574786
+    - path: src/data/validate.py
+      hash: md5
+      md5: bbc86b2de090954a1b78833b3ab88fa0
+      size: 2897
+    outs:
+    - path: reports/data_validation.json
+      hash: md5
+      md5: cd814ddd0f00f51ff0c58910c4d892b4
+      size: 167
+  features:
+    cmd: python -m src.features.build
+    deps:
+    - path: data/raw/attempts_simulated.csv
+      hash: md5
+      md5: 662720edfa1f2cc119bf1c42f9685997
+      size: 2574786
+    - path: reports/data_validation.json
+      hash: md5
+      md5: cd814ddd0f00f51ff0c58910c4d892b4
+      size: 167
+    - path: src/features/build.py
+      hash: md5
+      md5: b62bd7ed1e2577f44407cb0549b24fb7
+      size: 4141
+    outs:
+    - path: data/processed/attempts_features.parquet
+      hash: md5
+      md5: 650cd8fba09b7a4e4379d4af82b2d9d1
+      size: 401734
+    - path: data/processed/student_skill_features.parquet
+      hash: md5
+      md5: 6ca137f93f73ba6d5c28f3ea9d38b9ea
+      size: 110051
+  train_mastery:
+    cmd: python -m src.models.train
+    deps:
+    - path: data/processed/attempts_features.parquet
+      hash: md5
+      md5: 650cd8fba09b7a4e4379d4af82b2d9d1
+      size: 401734
+    - path: src/models
+      hash: md5
+      md5: 6b0df52856055604bd0a1fcc0009caad.dir
+      size: 48731
+      nfiles: 8
+    params:
+      configs/model_params.yaml:
+        models:
+          baseline: {}
+          bkt:
+            max_guess: 0.3
+            max_slip: 0.3
+          pfa:
+            C: 1.0
+          xgboost:
+            n_estimators: 300
+            max_depth: 4
+            learning_rate: 0.05
+            subsample: 0.9
+        quality_gate:
+          min_auc: 0.65
+          min_gain_over_baseline: 0.01
+    outs:
+    - path: models/production/mastery_model.joblib
+      hash: md5
+      md5: 8c05ff651e54884b720753009b89bcdf
+      size: 492745
+    - path: reports/mastery_evaluation.json
+      hash: md5
+      md5: 4fa4746e3cd01f3fc90b798f91cef7e0
+      size: 1209
+  mark_data:
+    cmd: python -m src.grading.train_marks --make-data
+    deps:
+    - path: src/grading/omr.py
+      hash: md5
+      md5: b2951553d366d39260cab0fa2208c37b
+      size: 10175
+    - path: src/grading/synth.py
+      hash: md5
+      md5: c0d86b2a4d32cf84d55cac1ca1cd0fdc
+      size: 6035
+    - path: src/papers/render.py
+      hash: md5
+      md5: 0bd7181d193f9cb9afb862ea007b10a4
+      size: 10606
+    outs:
+    - path: data/processed/mark_crops.npz
+      hash: md5
+      md5: 639b9b5ff09aa7ab8a1a84b6a5218682
+      size: 533663
+  train_marks:
+    cmd: python -m src.grading.train_marks
+    deps:
+    - path: data/processed/mark_crops.npz
+      hash: md5
+      md5: 639b9b5ff09aa7ab8a1a84b6a5218682
+      size: 533663
+    - path: src/grading/train_marks.py
+      hash: md5
+      md5: 9117dbf67e2de6cd8a9952927491f032
+      size: 6865
+    params:
+      configs/model_params.yaml:
+        mark_detector:
+          crop_size: 32
+          min_accuracy: 0.97
+          ink_threshold: 0.06
+    outs:
+    - path: models/production/mark_detector.joblib
+      hash: md5
+      md5: e38338e4caf482dc03c698cdaf8e1545
+      size: 8790
+    - path: reports/mark_detector_evaluation.json
+      hash: md5
+      md5: acee0ed7109a426874b9414c53674a5a
+      size: 628

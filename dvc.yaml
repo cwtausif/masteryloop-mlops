@@ -1,0 +1,74 @@
+# MasteryLoop reproducible pipeline:  dvc repro
+# Two models are trained: the mastery model (stages simulate -> train_mastery)
+# and the bubble mark detector (stages mark_data -> train_marks).
+stages:
+  simulate:
+    cmd: python -m src.data.simulate
+    deps:
+      - src/data/simulate.py
+      - data/question_bank/questions_class9.json
+    params:
+      - configs/pipeline_config.yaml:
+          - data.simulation
+    outs:
+      - data/raw/attempts_simulated.csv
+
+  validate:
+    cmd: python -m src.data.validate
+    deps:
+      - src/data/validate.py
+      - data/raw/attempts_simulated.csv
+      - data/curriculum/class9_curriculum.csv
+    metrics:
+      - reports/data_validation.json:
+          cache: false
+
+  features:
+    cmd: python -m src.features.build
+    deps:
+      - src/features/build.py
+      - data/raw/attempts_simulated.csv
+      - reports/data_validation.json
+    outs:
+      - data/processed/attempts_features.parquet
+      - data/processed/student_skill_features.parquet
+
+  train_mastery:
+    cmd: python -m src.models.train
+    deps:
+      - src/models
+      - data/processed/attempts_features.parquet
+    params:
+      - configs/model_params.yaml:
+          - models
+          - quality_gate
+    outs:
+      # persist: the previous production model is needed for the "not worse than production" gate and rollback
+      - models/production/mastery_model.joblib:
+          persist: true
+    metrics:
+      - reports/mastery_evaluation.json:
+          cache: false
+
+  mark_data:
+    cmd: python -m src.grading.train_marks --make-data
+    deps:
+      - src/grading/synth.py
+      - src/grading/omr.py
+      - src/papers/render.py
+    outs:
+      - data/processed/mark_crops.npz
+
+  train_marks:
+    cmd: python -m src.grading.train_marks
+    deps:
+      - src/grading/train_marks.py
+      - data/processed/mark_crops.npz
+    params:
+      - configs/model_params.yaml:
+          - mark_detector
+    outs:
+      - models/production/mark_detector.joblib
+    metrics:
+      - reports/mark_detector_evaluation.json:
+          cache: false

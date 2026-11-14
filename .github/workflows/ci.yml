@@ -1,0 +1,105 @@
+name: MasteryLoop CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # OIDC login to AWS (no long-lived keys)
+
+env:
+  MLFLOW_DISABLE_AGENT_HINT: "1"
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  ECR_REPOSITORY: masteryloop-api
+
+jobs:
+  quality-gates:
+    name: Lint, pipeline, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+          pip install -r requirements.txt
+      - name: Lint
+        run: ruff check src tests
+      - name: Run pipeline (data validation + both models + quality gates)
+        run: make pipeline-quick
+      - name: Tests (data, features, models, papers, grading, API)
+        run: pytest -q --junitxml=reports/junit.xml
+      - name: Upload reports and models
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-and-models
+          path: |
+            reports/
+            models/production/
+
+  build-image:
+    name: Build and smoke-test Docker image
+    needs: quality-gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: reports-and-models
+      - name: Build
+        run: docker build -f docker/Dockerfile -t masteryloop-api:${{ github.sha }} .
+      - name: Smoke test
+        run: |
+          docker run -d --name api -p 5000:5000 masteryloop-api:${{ github.sha }}
+          for i in $(seq 1 30); do curl -sf localhost:5000/health && break; sleep 2; done
+          curl -sf localhost:5000/model-info
+          curl -sf -X POST localhost:5000/predict -H 'Content-Type: application/json' \
+            -d '{"history":[{"skill_id":"C9-U05-S01","correct":1}],"skills":["C9-U05-S01"]}'
+          docker logs api
+
+  push-and-deploy:
+    name: Push to ECR and deploy to ECS
+    needs: build-image
+    # Only from main, and only once AWS is configured (repo variable DEPLOY_ENABLED=true).
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production   # add required reviewers here = manual approval gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: reports-and-models
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+        run: |
+          docker build -f docker/Dockerfile -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Render task definition
+        id: taskdef
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: deploy/aws/task-definition.json
+          container-name: masteryloop-api
+          image: ${{ env.IMAGE }}
+      - name: Deploy to ECS (rolls back automatically if the new tasks fail health checks)
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.taskdef.outputs.task-definition }}
+          service: masteryloop-api
+          cluster: masteryloop
+          wait-for-service-stability: true
