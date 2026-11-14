@@ -24,7 +24,7 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from src.common.config import ROOT, model_cfg, path, pipeline_cfg
+from src.common.config import ROOT, model_cfg, path, pipeline_cfg, tracking_uri
 from src.grading.omr import MarkDetector, _template, align, bubble_crops, decide, features, ink_map
 from src.grading.synth import fill_sheet, photograph, render_sheet_bgr
 from src.papers.generator import generate_standard
@@ -87,7 +87,7 @@ def train() -> None:
     cfg, mcfg = pipeline_cfg(), model_cfg()["mark_detector"]
     d = np.load(path(DATA))
     Xtr, ytr, Xte, yte = d["X_train"], d["y_train"], d["X_test"], d["y_test"]
-    mlflow.set_tracking_uri(cfg["tracking"]["mlflow_tracking_uri"])
+    mlflow.set_tracking_uri(tracking_uri())
     mlflow.set_experiment(cfg["tracking"]["mark_experiment_name"])
 
     # baseline: pick the ink-ratio threshold that maximizes training accuracy

@@ -1,6 +1,7 @@
 """Config loading helpers shared by every module."""
 from __future__ import annotations
 
+import os
 from functools import cache
 from pathlib import Path
 
@@ -28,3 +29,8 @@ def path(rel: str) -> Path:
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     return p
+
+
+def tracking_uri() -> str:
+    """MLflow server: MLFLOW_TRACKING_URI (e.g. DagsHub) if set, else the local SQLite file."""
+    return os.environ.get("MLFLOW_TRACKING_URI") or pipeline_cfg()["tracking"]["mlflow_tracking_uri"]

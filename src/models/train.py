@@ -25,7 +25,7 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, log_loss, roc_auc_score
 from sklearn.model_selection import GroupShuffleSplit
 
-from src.common.config import ROOT, model_cfg, path, pipeline_cfg
+from src.common.config import ROOT, model_cfg, path, pipeline_cfg, tracking_uri
 from src.models.mastery import build
 from src.models.pyfunc import MasteryPyfunc
 
@@ -72,7 +72,7 @@ def main() -> dict:
     cfg, mcfg = pipeline_cfg(), model_cfg()
     df = pd.read_parquet(ROOT / cfg["data"]["processed_path"])
     train, test = split(df, cfg["split"]["test_size"], cfg["split"]["seed"])
-    mlflow.set_tracking_uri(cfg["tracking"]["mlflow_tracking_uri"])
+    mlflow.set_tracking_uri(tracking_uri())
     mlflow.set_experiment(cfg["tracking"]["experiment_name"])
     commit, dversion = git_commit(), data_version()
 
