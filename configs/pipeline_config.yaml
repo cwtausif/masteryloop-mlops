@@ -23,6 +23,8 @@ data:
   # "simulated" works offline. Switch to "assistments" once the CSV is in data/raw/.
   source: simulated
   simulated_path: data/raw/attempts_simulated.csv
+  # base data + validated graded live answers (src/data/ingest.py); what the models train on
+  training_path: data/raw/attempts_training.csv
   assistments_path: data/raw/skill_builder_data.csv
   processed_path: data/processed/attempts_features.parquet
   simulation:

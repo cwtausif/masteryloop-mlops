@@ -11,6 +11,7 @@ pipeline:            ## full reproducible pipeline (DVC)
 
 pipeline-quick:      ## small, fast version for CI
 	python -m src.data.simulate --n-students 250
+	python -m src.data.ingest
 	python -m src.data.validate
 	python -m src.features.build
 	python -m feature_store.materialize
@@ -23,7 +24,7 @@ test:
 	pytest -q
 
 lint:
-	ruff check src tests scripts feature_store
+	ruff check src tests scripts feature_store pipelines
 
 serve:
 	python -m src.serving.app

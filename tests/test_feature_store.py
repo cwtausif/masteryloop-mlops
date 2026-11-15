@@ -70,7 +70,7 @@ def test_online_store_matches_full_history(store):
     """Latest online values equal what StudentState computes from the student's whole history."""
     from src.features.online import online_features
 
-    raw = pd.read_csv(ROOT / "data/raw/attempts_simulated.csv", parse_dates=["timestamp"])
+    raw = pd.read_csv(ROOT / "data/raw/attempts_training.csv", parse_dates=["timestamp"])
     sid = raw["student_id"].iloc[0]
     hist = raw[raw["student_id"] == sid].sort_values("timestamp")
     skills = list(hist["skill_id"].unique()[:5])

@@ -153,6 +153,38 @@ graded answers -> monitor (drift + live AUC) -> /metrics -> Prometheus rule fire
 - Demo: `make drift-demo` writes a weaker simulated cohort as live data and runs the monitor; within a
   minute Prometheus shows `MasteryLoopInputDrift` firing.
 
+## Orchestration: Airflow and Kubeflow
+
+**Airflow** (`pipelines/airflow/dags/masteryloop_dags.py`) schedules and decides; **Kubeflow** runs the
+ML graph in containers. Both call the same step code (`src/pipeline/steps.py`) that the tests cover.
+
+| DAG | Schedule | Flow |
+|---|---|---|
+| `masteryloop_retraining` | weekly, or triggered by an alert / the monitoring DAG | ingest, validate, then Kubeflow (if Variable `KFP_HOST` is set) or DVC; quality gate branch: promote + reload API, or keep the current model; monitor |
+| `masteryloop_monitoring` | hourly | monitor; if retraining is recommended, trigger `masteryloop_retraining` |
+
+Every task has retries with backoff and a timeout. Start Airflow with the rest of the stack:
+
+```bash
+docker compose --profile airflow up -d --build      # http://localhost:8080  admin / masteryloop
+```
+
+**Kubeflow Pipelines** (`pipelines/kubeflow/`): `preprocess -> tune -> train_and_evaluate -> publish_model`,
+where publishing only runs if the candidate passed the gate (`dsl.If`). Components run the ML image
+`docker/Dockerfile.ml`.
+
+```bash
+python pipelines/kubeflow/pipeline_definition.py           # compile -> compiled_pipeline.yaml
+docker build -f docker/Dockerfile.ml -t masteryloop-ml:local .
+python pipelines/kubeflow/run_local.py                     # run locally in Docker (no cluster needed)
+python pipelines/kubeflow/submit.py --host http://localhost:8888 --wait   # on a KFP cluster
+```
+
+For a real KFP cluster on Docker Desktop Kubernetes, follow the standalone install
+(`kubectl apply -k "github.com/kubeflow/pipelines/manifests/kustomize/cluster-scoped-resources?ref=2.4.0"`, then
+`env/platform-agnostic`), port-forward `ml-pipeline-ui` to 8888, and set the Airflow Variable `KFP_HOST`.
+Give Docker Desktop at least 8 GB of memory for this.
+
 ## How the scan checker handles any kind of mark
 
 Because MasteryLoop prints the paper, it knows exactly where every bubble is:

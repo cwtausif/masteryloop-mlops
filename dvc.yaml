@@ -14,11 +14,25 @@ stages:
     outs:
       - data/raw/attempts_simulated.csv
 
+  ingest:
+    # Base data + graded live answers. Always runs: data/live is not tracked, so DVC cannot hash it.
+    # If nothing new arrived, the output is identical and later stages are skipped.
+    cmd: python -m src.data.ingest
+    always_changed: true
+    deps:
+      - src/data/ingest.py
+      - data/raw/attempts_simulated.csv
+    outs:
+      - data/raw/attempts_training.csv
+    metrics:
+      - reports/ingest.json:
+          cache: false
+
   validate:
     cmd: python -m src.data.validate
     deps:
       - src/data/validate.py
-      - data/raw/attempts_simulated.csv
+      - data/raw/attempts_training.csv
       - data/curriculum
     metrics:
       - reports/data_validation.json:
@@ -28,7 +42,7 @@ stages:
     cmd: python -m src.features.build
     deps:
       - src/features/build.py
-      - data/raw/attempts_simulated.csv
+      - data/raw/attempts_training.csv
       - reports/data_validation.json
     outs:
       - data/processed/attempts_features.parquet

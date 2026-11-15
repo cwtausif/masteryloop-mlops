@@ -1,0 +1,281 @@
+# PIPELINE DEFINITION
+# Name: masteryloop-training
+# Description: Ingest and validate data, tune, train and gate the mastery model, publish if promoted
+# Inputs:
+#    mlflow_uri: str [Default: '']
+components:
+  comp-condition-1:
+    dag:
+      tasks:
+        publish-model:
+          cachingOptions:
+            enableCache: true
+          componentRef:
+            name: comp-publish-model
+          inputs:
+            artifacts:
+              evaluation:
+                componentInputArtifact: pipelinechannel--train-and-evaluate-evaluation
+              model:
+                componentInputArtifact: pipelinechannel--train-and-evaluate-model
+          taskInfo:
+            name: D. Publish model
+    inputDefinitions:
+      artifacts:
+        pipelinechannel--train-and-evaluate-evaluation:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        pipelinechannel--train-and-evaluate-model:
+          artifactType:
+            schemaTitle: system.Model
+            schemaVersion: 0.0.1
+      parameters:
+        pipelinechannel--train-and-evaluate-promoted:
+          parameterType: STRING
+  comp-preprocess:
+    executorLabel: exec-preprocess
+    outputDefinitions:
+      artifacts:
+        features:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        quality_report:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+  comp-publish-model:
+    executorLabel: exec-publish-model
+    inputDefinitions:
+      artifacts:
+        evaluation:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        model:
+          artifactType:
+            schemaTitle: system.Model
+            schemaVersion: 0.0.1
+  comp-train-and-evaluate:
+    executorLabel: exec-train-and-evaluate
+    inputDefinitions:
+      artifacts:
+        features:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        tuned_params:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+      parameters:
+        mlflow_uri:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        evaluation:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        model:
+          artifactType:
+            schemaTitle: system.Model
+            schemaVersion: 0.0.1
+      parameters:
+        promoted:
+          parameterType: STRING
+  comp-tune:
+    executorLabel: exec-tune
+    inputDefinitions:
+      artifacts:
+        features:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        mlflow_uri:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        tuned_params:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+deploymentSpec:
+  executors:
+    exec-preprocess:
+      container:
+        args:
+        - prepare
+        - --out-features
+        - '{{$.outputs.artifacts[''features''].path}}'
+        - --out-quality
+        - '{{$.outputs.artifacts[''quality_report''].path}}'
+        command:
+        - python
+        - -m
+        - src.pipeline.steps
+        image: masteryloop-ml:local
+        resources:
+          cpuLimit: 2.0
+          memoryLimit: 4.0
+          resourceCpuLimit: '2'
+          resourceMemoryLimit: 4G
+    exec-publish-model:
+      container:
+        args:
+        - publish
+        - --model
+        - '{{$.inputs.artifacts[''model''].path}}'
+        - --report
+        - '{{$.inputs.artifacts[''evaluation''].path}}'
+        command:
+        - python
+        - -m
+        - src.pipeline.steps
+        image: masteryloop-ml:local
+    exec-train-and-evaluate:
+      container:
+        args:
+        - train
+        - --features
+        - '{{$.inputs.artifacts[''features''].path}}'
+        - --params
+        - '{{$.inputs.artifacts[''tuned_params''].path}}'
+        - --out-model
+        - '{{$.outputs.artifacts[''model''].path}}'
+        - --out-report
+        - '{{$.outputs.artifacts[''evaluation''].path}}'
+        - --out-promoted
+        - '{{$.outputs.parameters[''promoted''].output_file}}'
+        - --mlflow-uri
+        - '{{$.inputs.parameters[''mlflow_uri'']}}'
+        command:
+        - python
+        - -m
+        - src.pipeline.steps
+        image: masteryloop-ml:local
+        resources:
+          cpuLimit: 2.0
+          memoryLimit: 4.0
+          resourceCpuLimit: '2'
+          resourceMemoryLimit: 4G
+    exec-tune:
+      container:
+        args:
+        - tune
+        - --features
+        - '{{$.inputs.artifacts[''features''].path}}'
+        - --out-params
+        - '{{$.outputs.artifacts[''tuned_params''].path}}'
+        - --mlflow-uri
+        - '{{$.inputs.parameters[''mlflow_uri'']}}'
+        command:
+        - python
+        - -m
+        - src.pipeline.steps
+        image: masteryloop-ml:local
+        resources:
+          cpuLimit: 2.0
+          memoryLimit: 4.0
+          resourceCpuLimit: '2'
+          resourceMemoryLimit: 4G
+pipelineInfo:
+  description: Ingest and validate data, tune, train and gate the mastery model, publish
+    if promoted
+  name: masteryloop-training
+root:
+  dag:
+    tasks:
+      condition-1:
+        componentRef:
+          name: comp-condition-1
+        dependentTasks:
+        - train-and-evaluate
+        inputs:
+          artifacts:
+            pipelinechannel--train-and-evaluate-evaluation:
+              taskOutputArtifact:
+                outputArtifactKey: evaluation
+                producerTask: train-and-evaluate
+            pipelinechannel--train-and-evaluate-model:
+              taskOutputArtifact:
+                outputArtifactKey: model
+                producerTask: train-and-evaluate
+          parameters:
+            pipelinechannel--train-and-evaluate-promoted:
+              taskOutputParameter:
+                outputParameterKey: promoted
+                producerTask: train-and-evaluate
+        taskInfo:
+          name: candidate-promoted
+        triggerPolicy:
+          condition: inputs.parameter_values['pipelinechannel--train-and-evaluate-promoted']
+            == 'true'
+      preprocess:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-preprocess
+        taskInfo:
+          name: A. Ingest, validate, features
+      train-and-evaluate:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-train-and-evaluate
+        dependentTasks:
+        - preprocess
+        - tune
+        inputs:
+          artifacts:
+            features:
+              taskOutputArtifact:
+                outputArtifactKey: features
+                producerTask: preprocess
+            tuned_params:
+              taskOutputArtifact:
+                outputArtifactKey: tuned_params
+                producerTask: tune
+          parameters:
+            mlflow_uri:
+              componentInputParameter: mlflow_uri
+        retryPolicy:
+          backoffDuration: 0s
+          backoffFactor: 2.0
+          backoffMaxDuration: 3600s
+          maxRetryCount: 2
+        taskInfo:
+          name: C. Train, evaluate, gate
+      tune:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-tune
+        dependentTasks:
+        - preprocess
+        inputs:
+          artifacts:
+            features:
+              taskOutputArtifact:
+                outputArtifactKey: features
+                producerTask: preprocess
+          parameters:
+            mlflow_uri:
+              componentInputParameter: mlflow_uri
+        retryPolicy:
+          backoffDuration: 0s
+          backoffFactor: 2.0
+          backoffMaxDuration: 3600s
+          maxRetryCount: 2
+        taskInfo:
+          name: B. Tune (Optuna)
+  inputDefinitions:
+    parameters:
+      mlflow_uri:
+        defaultValue: ''
+        isOptional: true
+        parameterType: STRING
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.18.0

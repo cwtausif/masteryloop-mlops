@@ -9,6 +9,7 @@
   GET  /papers/<id>/<paper|answer_key>.pdf
   POST /grade                        upload a photo of the answer sheet -> marks + stored evidence
   GET  /metrics                      Prometheus metrics (requests, latency, model version, drift, live AUC)
+  POST /admin/reload-models          reload production models after a promotion (needs MASTERYLOOP_API_KEY)
   POST /hooks/alertmanager           Alertmanager webhook: firing retrain alerts trigger the Airflow retraining DAG
 
 The loop: /papers -> student writes -> /grade stores evidence -> /profile -> /papers (personalized).
@@ -103,6 +104,7 @@ def create_app() -> Flask:
 
     @app.errorhandler(400)
     @app.errorhandler(401)
+    @app.errorhandler(403)
     @app.errorhandler(404)
     @app.errorhandler(413)
     @app.errorhandler(422)
@@ -346,6 +348,17 @@ def create_app() -> Flask:
             except (ValueError, OSError):
                 pass
         return generate_latest(), 200, {"Content-Type": CONTENT_TYPE_LATEST}
+
+    @app.post("/admin/reload-models")
+    def reload_models():
+        """Load the current production models from disk (called after a promotion). API key protected."""
+        if not api_key:
+            abort(403, "set MASTERYLOOP_API_KEY to enable admin endpoints")
+        state["mastery"], state["detector"], state["mark_meta"] = _load_models()
+        m = state["mastery"] or {}
+        UP.set(1 if m else 0)
+        MODEL_INFO.info({k: str(m.get(k, "none")) for k in ("name", "trained_at", "data_version", "git_commit")})
+        return jsonify(reloaded=True, mastery_model=m.get("name"), trained_at=m.get("trained_at"))
 
     @app.post("/hooks/alertmanager")
     def alertmanager_hook():

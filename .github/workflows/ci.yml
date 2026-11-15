@@ -30,7 +30,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
           pip install -r requirements.txt
       - name: Lint
-        run: ruff check src tests scripts feature_store
+        run: ruff check src tests scripts feature_store pipelines
       - name: Run pipeline (data validation + both models + quality gates)
         run: make pipeline-quick
       - name: Tests (data, features, models, papers, grading, API)
@@ -63,6 +63,24 @@ jobs:
         run: >
           docker run --rm -v "$PWD/k8s:/k8s:ro" ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary
           /k8s/namespace.yaml /k8s/api-deployment.yaml /k8s/api-service.yaml /k8s/api-hpa.yaml
+
+  airflow-dags:
+    name: Load Airflow DAGs (Airflow 2.10)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Airflow with official constraints
+        run: >
+          pip install "apache-airflow==2.10.3"
+          --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.10.3/constraints-3.12.txt
+      - name: Import DAGs and check their structure
+        run: |
+          export AIRFLOW_HOME=$RUNNER_TEMP/airflow AIRFLOW__CORE__LOAD_EXAMPLES=false
+          airflow db migrate > /dev/null
+          python pipelines/airflow/check_dags.py
 
   build-image:
     name: Build and smoke-test Docker image

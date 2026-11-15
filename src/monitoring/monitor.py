@@ -111,7 +111,7 @@ def monitor(reference: pd.DataFrame, live: pd.DataFrame, thresholds: dict | None
 def main() -> dict:
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", default=LIVE_PATH)
-    ap.add_argument("--reference", default=pipeline_cfg()["data"]["simulated_path"])
+    ap.add_argument("--reference", default=pipeline_cfg()["data"]["training_path"])
     a = ap.parse_args()
     reference = pd.read_csv(ROOT / a.reference, parse_dates=["timestamp"])
     live_file = ROOT / a.live

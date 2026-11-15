@@ -11,15 +11,13 @@ import sys
 import pandas as pd
 
 from src.common.config import ROOT, path, pipeline_cfg
-from src.data.simulate import COLUMNS, load_assistments
+from src.data.simulate import COLUMNS
 from src.papers.question_bank import load_curriculum
 
 
 def load_raw() -> pd.DataFrame:
-    cfg = pipeline_cfg()["data"]
-    if cfg["source"] == "assistments":
-        return load_assistments(str(ROOT / cfg["assistments_path"]))
-    return pd.read_csv(ROOT / cfg["simulated_path"], parse_dates=["timestamp"])
+    """The training dataset written by the ingest stage (base data + validated live answers)."""
+    return pd.read_csv(ROOT / pipeline_cfg()["data"]["training_path"], parse_dates=["timestamp"])
 
 
 def validate(df: pd.DataFrame, check_curriculum: bool = True) -> dict:

@@ -42,14 +42,14 @@ stages:
       md5: 8777db5a4f9b53ee651e12084de86900.dir
       size: 15393
       nfiles: 2
-    - path: data/raw/attempts_simulated.csv
+    - path: data/raw/attempts_training.csv
       hash: md5
       md5: d576a0aa62f6df0e31ab8eb779257c13
       size: 4305157
     - path: src/data/validate.py
       hash: md5
-      md5: 51737ab0a3a52d754eea1ffc4cf67dce
-      size: 2915
+      md5: 00fc37c9b0d73c77f63d965deed82c0b
+      size: 2871
     outs:
     - path: reports/data_validation.json
       hash: md5
@@ -58,7 +58,7 @@ stages:
   features:
     cmd: python -m src.features.build
     deps:
-    - path: data/raw/attempts_simulated.csv
+    - path: data/raw/attempts_training.csv
       hash: md5
       md5: d576a0aa62f6df0e31ab8eb779257c13
       size: 4305157
@@ -116,12 +116,12 @@ stages:
     outs:
     - path: models/production/mastery_model.joblib
       hash: md5
-      md5: ac7e6f029ac9f4f0bd4d529141fee991
+      md5: a66947e7600d4d5702b8ea1138330ba9
       size: 531581
     - path: reports/mastery_evaluation.json
       hash: md5
-      md5: 07fb726050d2d734ab6a1817af3a3dbd
-      size: 1488
+      md5: 439e9147075af364eb496122fb41a1a3
+      size: 1489
   mark_data:
     cmd: python -m src.grading.train_marks --make-data
     deps:
@@ -242,10 +242,30 @@ stages:
     outs:
     - path: data/feast
       hash: md5
-      md5: e8b68b234fa5d378cb3a1b8f0a2979dc.dir
-      size: 49153825
+      md5: 8eb1125c7d3fc64f0a6f39b7a5f75f33.dir
+      size: 49153772
       nfiles: 2
     - path: reports/feature_store.json
       hash: md5
-      md5: 22da3a89032a026b16d28153a7fc9633
+      md5: 436ae32a07b91102a6d42c16cf751671
       size: 243
+  ingest:
+    cmd: python -m src.data.ingest
+    deps:
+    - path: data/raw/attempts_simulated.csv
+      hash: md5
+      md5: d576a0aa62f6df0e31ab8eb779257c13
+      size: 4305157
+    - path: src/data/ingest.py
+      hash: md5
+      md5: 1d500b1fde3a646fae723db649c30f97
+      size: 2461
+    outs:
+    - path: data/raw/attempts_training.csv
+      hash: md5
+      md5: d576a0aa62f6df0e31ab8eb779257c13
+      size: 4305157
+    - path: reports/ingest.json
+      hash: md5
+      md5: 26c775eba155612fd351fd398cd218a6
+      size: 107

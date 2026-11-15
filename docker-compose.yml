@@ -3,7 +3,8 @@
 #   API http://localhost:5000   MLflow http://localhost:5001   Prometheus http://localhost:9090
 #   Alertmanager http://localhost:9093   Grafana http://localhost:3000 (admin / masteryloop)
 # Run the pipeline and `python -m feature_store.materialize` first, so models and the online store exist.
-# Airflow has its own compose file in pipelines/airflow (it is heavier and optional for daily work).
+# Airflow is in the optional "airflow" profile (heavier):  docker compose --profile airflow up -d --build
+#   Airflow http://localhost:8080 (admin / AIRFLOW_PASSWORD, default "masteryloop": local demo only)
 
 services:
   api:
@@ -14,9 +15,9 @@ services:
     ports: ["5000:5000"]
     environment:
       MASTERYLOOP_API_KEY: ${MASTERYLOOP_API_KEY:-}
-      AIRFLOW_URL: ${AIRFLOW_URL:-}
-      AIRFLOW_USER: ${AIRFLOW_USER:-}
-      AIRFLOW_PASSWORD: ${AIRFLOW_PASSWORD:-}
+      AIRFLOW_URL: ${AIRFLOW_URL:-http://airflow:8080}
+      AIRFLOW_USER: admin
+      AIRFLOW_PASSWORD: ${AIRFLOW_PASSWORD:-masteryloop}
     volumes:
       - ./data/feast:/app/data/feast          # Feast registry + online store
       - ./data/live:/app/data/live            # graded evidence (feeds monitoring and retraining)
@@ -65,6 +66,31 @@ services:
       - grafana-data:/var/lib/grafana
     depends_on: [prometheus]
     restart: unless-stopped
+
+  airflow:
+    profiles: [airflow]
+    build:
+      context: .
+      dockerfile: pipelines/airflow/Dockerfile
+    image: masteryloop-airflow:local
+    command: >
+      bash -c "airflow db migrate &&
+      (airflow users create --username admin --password $${AIRFLOW_PASSWORD:-masteryloop}
+      --firstname Admin --lastname User --role Admin --email admin@example.com || true) &&
+      (airflow scheduler &) && exec airflow webserver"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/masteryloop/pipelines/airflow/dags
+      AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
+      AIRFLOW_PASSWORD: ${AIRFLOW_PASSWORD:-masteryloop}
+      MLFLOW_TRACKING_URI: http://mlflow:5001
+      AIRFLOW_VAR_API_URL: http://api:5000
+      AIRFLOW_VAR_API_KEY: ${MASTERYLOOP_API_KEY:-}
+      AIRFLOW_VAR_KFP_HOST: ${KFP_HOST:-}
+    ports: ["8080:8080"]
+    volumes:
+      - .:/opt/masteryloop
+    depends_on: [mlflow, api]
 
 volumes:
   mlflow-data:
