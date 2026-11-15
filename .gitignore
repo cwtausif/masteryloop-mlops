@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+.env
 
 # MLflow local tracking
 mlflow.db
@@ -172,6 +173,7 @@ activemq-data/
 *.sage.py
 
 # Environments
+.env
 .envrc
 .venv
 env/
@@ -241,5 +243,8 @@ __marimo__/
 .streamlit/secrets.toml
 
 # --- Merged from GitHub template (masteryloop1) ---
-config.bat
 node_modules
+
+# Editor settings stay local. Never commit .vscode/tasks.json: VS Code can run tasks
+# automatically when a folder is opened, which malware uses to spread.
+.vscode/
