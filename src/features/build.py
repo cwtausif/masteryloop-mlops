@@ -3,10 +3,10 @@
 Every feature for an attempt uses ONLY that student's earlier attempts, so training
 matches serving exactly (no leakage). The same `StudentState` class builds training
 features in batch and the "what happens on the next question" features at serving
-time. The (student_id, skill_id) feature table written here is also the offline
-source for the Feast feature store.
+time. The per-attempt state tables in data/processed/feast/ are the offline sources of
+the Feast feature store (feature_store/feature_repo).
 
-  python -m src.features.build     # data/processed/attempts_features.parquet + student_skill_features.parquet
+  python -m src.features.build     # attempts_features.parquet + data/processed/feast/*.parquet
 """
 from __future__ import annotations
 
@@ -68,17 +68,36 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([df, new], axis=1)
 
 
-def student_skill_table(df: pd.DataFrame) -> pd.DataFrame:
-    """Latest per (student, skill) aggregates: the Feast entity table."""
-    g = df.groupby(["student_id", "skill_id"])
-    out = g.agg(attempts=("correct", "size"), correct=("correct", "sum"),
-                last_attempt=("timestamp", "max")).reset_index()
-    out["accuracy"] = (out["correct"] + 1) / (out["attempts"] + 2)
-    recent = (df.sort_values("timestamp").groupby(["student_id", "skill_id"])["correct"]
-              .apply(lambda s: (s.tail(3).sum() + 1) / (min(len(s), 3) + 2)).rename("recent_accuracy"))
-    out = out.merge(recent.reset_index(), on=["student_id", "skill_id"])
-    out["event_timestamp"] = out["last_attempt"]
-    return out
+FEAST_DIR = "data/processed/feast"
+
+
+def feature_store_tables(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Feast sources: the student's running stats right AFTER each attempt, stamped with that attempt's time.
+
+    The offline store can then answer "what did we know about this student just before time t"
+    (point-in-time join), and materializing the latest rows gives the online store. The numbers
+    use exactly the same formulas as StudentState, so training and serving cannot drift apart.
+    """
+    df = df.sort_values(["student_id", "timestamp"], kind="stable")
+    ss, st, su = [], [], []
+    state, current = None, None
+    for sid, skill, unit, ts, correct in df[["student_id", "skill_id", "unit_id", "timestamp", "correct"]].itertuples(
+            index=False):
+        if sid != current:
+            state, current = StudentState(), sid
+        state.update(skill, unit, ts, int(correct))
+        n, c, recent = state.skill_n[skill], state.skill_c[skill], state.skill_recent[skill]
+        ss.append((sid, skill, ts, n, c, (c + 1) / (n + 2), (sum(recent) + 1) / (len(recent) + 2), ts.timestamp()))
+        st.append((sid, ts, state.n, (state.c + 1) / (state.n + 2)))
+        su.append((sid, unit, ts, state.unit_n[unit], (state.unit_c[unit] + 1) / (state.unit_n[unit] + 2)))
+    return {
+        "student_skill": pd.DataFrame(ss, columns=["student_id", "skill_id", "event_timestamp", "skill_attempts",
+                                                   "skill_correct", "skill_acc", "skill_recent_acc",
+                                                   "last_attempt_epoch"]),
+        "student": pd.DataFrame(st, columns=["student_id", "event_timestamp", "student_attempts", "student_acc"]),
+        "student_unit": pd.DataFrame(su, columns=["student_id", "unit_id", "event_timestamp", "unit_attempts",
+                                                  "unit_acc"]),
+    }
 
 
 def main() -> None:
@@ -88,7 +107,9 @@ def main() -> None:
     raw = load_raw()
     feats = build_features(raw)
     feats.to_parquet(path(cfg["processed_path"]), index=False)
-    student_skill_table(raw).to_parquet(path("data/processed/student_skill_features.parquet"), index=False)
+    for name, table in feature_store_tables(raw).items():
+        table["event_timestamp"] = pd.to_datetime(table["event_timestamp"]).dt.tz_localize("UTC")
+        table.to_parquet(path(f"{FEAST_DIR}/{name}.parquet"), index=False)
     print(f"{len(feats)} rows x {len(FEATURES)} features -> {cfg['processed_path']}")
 
 

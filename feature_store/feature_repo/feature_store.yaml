@@ -1,0 +1,12 @@
+# Local development setup: parquet files as the offline store, SQLite as the online store.
+# Production choice: offline on S3 (same parquet files) and online on Redis or DynamoDB,
+# changed here only; the feature definitions stay the same.
+project: masteryloop
+provider: local
+registry: ../../data/feast/registry.db
+online_store:
+  type: sqlite
+  path: ../../data/feast/online_store.db
+offline_store:
+  type: file
+entity_key_serialization_version: 3

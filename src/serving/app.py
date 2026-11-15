@@ -4,6 +4,7 @@
   GET  /model-info                   versions, metrics, data version and git commit of both models
   POST /predict                      P(correct on next question) per skill from a given history
   GET  /students/<id>/profile        mastery profile from stored attempts (?class=9|10, else inferred)
+  GET  /students/<id>/features       latest features from the Feast online store (?class=, ?skills=a,b)
   POST /papers                       generate + render a standard, board or personalized paper (class 9 or 10)
   GET  /papers/<id>/<paper|answer_key>.pdf
   POST /grade                        upload a photo of the answer sheet -> marks + stored evidence
@@ -159,18 +160,59 @@ def create_app() -> Flask:
                            "metrics": state["mark_meta"].get("metrics")},
             bands=bands_cfg)
 
-    @app.post("/predict")
-    def predict():
-        body = request.get_json(silent=True) or {}
-        hist = _history_frame(body.get("history", []))
-        want = body.get("skills") or sorted(set(hist["skill_id"])) or skills_by_class[_class_param(body.get("class"))]
+    def _feature_store():
+        """Feast online store, loaded on first use. 503 if Feast or the materialized store is missing."""
+        if state.get("feast") is None:
+            if not (ROOT / "data" / "feast" / "registry.db").exists():
+                abort(503, "feature store not materialized; run python -m feature_store.materialize")
+            try:
+                from feature_store.materialize import get_store
+            except ImportError:
+                abort(503, "feast is not installed in this environment")
+            state["feast"] = get_store()
+        return state["feast"]
+
+    def _skill_list(value, lv: int) -> list[str]:
+        want = [s for s in (value.split(",") if isinstance(value, str) else value or []) if s] or skills_by_class[lv]
         unknown = [s for s in want if s not in curriculum.skills]
         if unknown:
             abort(422, f"unknown skill ids: {unknown[:5]}")
-        p = _model().predict_next(hist, want, difficulty=int(body.get("difficulty", 2)), units=units)
+        return want
+
+    @app.post("/predict")
+    def predict():
+        body = request.get_json(silent=True) or {}
+        if body.get("student_id") and "history" not in body:  # online path: features come from Feast
+            from src.features.online import online_features
+
+            sid = str(body["student_id"])
+            want = _skill_list(body.get("skills"), _class_param(body.get("class")))
+            if state["mastery"]["name"].startswith("bkt"):
+                abort(422, "the production model (BKT) needs a history, not stored features")
+            rows = online_features(_feature_store(), sid, want, units, difficulty=int(body.get("difficulty", 2)))
+            p = dict(zip(want, _model().predict(rows)))
+            source = "feature_store"
+        else:
+            hist = _history_frame(body.get("history", []))
+            want = body.get("skills") or sorted(set(hist["skill_id"])) or skills_by_class[_class_param(body.get("class"))]
+            unknown = [s for s in want if s not in curriculum.skills]
+            if unknown:
+                abort(422, f"unknown skill ids: {unknown[:5]}")
+            p = _model().predict_next(hist, want, difficulty=int(body.get("difficulty", 2)), units=units)
+            source = "history"
         PREDICTIONS.inc(len(want))
         return jsonify(predictions={s: round(float(v), 4) for s, v in p.items()},
-                       model=state["mastery"]["name"])
+                       model=state["mastery"]["name"], source=source)
+
+    @app.get("/students/<student_id>/features")
+    def student_features(student_id):
+        from src.features.online import online_features
+
+        lv = _class_param(request.args.get("class"))
+        want = _skill_list(request.args.get("skills"), lv)
+        rows = online_features(_feature_store(), student_id, want, units)
+        return jsonify(student_id=student_id, **{"class": lv}, source="feast online store",
+                       features=rows.round(4).to_dict(orient="records"))
 
     @app.get("/students/<student_id>/profile")
     def profile(student_id):

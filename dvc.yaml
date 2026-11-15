@@ -32,7 +32,22 @@ stages:
       - reports/data_validation.json
     outs:
       - data/processed/attempts_features.parquet
-      - data/processed/student_skill_features.parquet
+      - data/processed/feast
+
+  feast:
+    # Register feature definitions and load the latest values into the online store.
+    cmd: python -m feature_store.materialize
+    deps:
+      - feature_store/materialize.py
+      - feature_store/feature_repo
+      - data/processed/feast
+    outs:
+      # rebuilt on each machine: the local registry stores absolute paths
+      - data/feast:
+          cache: false
+    metrics:
+      - reports/feature_store.json:
+          cache: false
 
   tune:
     cmd: python -m src.models.tune

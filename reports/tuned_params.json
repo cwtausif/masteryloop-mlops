@@ -11,5 +11,5 @@
   "best_val_auc": 0.72096,
   "default_val_auc": 0.71944,
   "n_trials": 25,
-  "mlflow_parent_run": "a0e02846653944898c26320ef2623eec"
+  "mlflow_parent_run": "ba98d38e63d24632a977db80449e539a"
 }

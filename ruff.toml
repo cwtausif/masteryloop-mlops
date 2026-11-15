@@ -4,3 +4,6 @@ target-version = "py312"
 [lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 ignore = ["E501", "B008", "B905"]
+
+[lint.isort]
+known-local-folder = ["entities", "features"]

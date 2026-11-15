@@ -17,6 +17,7 @@ data/live/
 # Large or generated data/models are tracked by DVC, not Git
 /data/raw/
 /data/processed/
+/data/feast/
 /models/production/*.joblib
 
 # ---- GitHub Python template (from initial remote commit) ----

@@ -1,0 +1,12 @@
+{
+  "feature_views": [
+    "student_skill_stats",
+    "student_stats",
+    "student_unit_stats"
+  ],
+  "feature_services": [
+    "mastery_model_v1"
+  ],
+  "materialized_until": "2026-11-15T22:19:23+00:00",
+  "online_store": "sqlite (local)"
+}

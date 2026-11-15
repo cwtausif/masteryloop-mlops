@@ -12,6 +12,7 @@ pipeline-quick:      ## small, fast version for CI
 	python -m src.data.simulate --n-students 250
 	python -m src.data.validate
 	python -m src.features.build
+	python -m feature_store.materialize
 	python -m src.models.tune
 	python -m src.models.train
 	python -m src.grading.train_marks --make-data --n-train 40 --n-test 20
@@ -21,7 +22,7 @@ test:
 	pytest -q
 
 lint:
-	ruff check src tests
+	ruff check src tests scripts feature_store
 
 serve:
 	python -m src.serving.app

@@ -75,6 +75,31 @@ macOS and Linux. If you cloned before this was added, run `git add --renormalize
 
 Set `MASTERYLOOP_API_KEY` to require an `X-API-Key` header on POST requests.
 
+## Feature store (Feast)
+
+`feature_store/feature_repo` defines three feature views over the student's running state after every
+attempt: `student_skill_stats` (student + skill), `student_stats` (student) and `student_unit_stats`
+(student + unit), grouped in the feature service `mastery_model_v1`. Sources are parquet files written
+by the `features` stage; the online store is SQLite locally (Redis or DynamoDB in production, only
+`feature_store.yaml` changes).
+
+```bash
+python -m feature_store.materialize      # feast apply + load latest values into the online store
+curl "localhost:5000/students/S0001/features?class=10&skills=C10-U01-S01"
+curl -X POST localhost:5000/predict -H "Content-Type: application/json" \
+     -d '{"student_id": "S0001", "class": 10, "skills": ["C10-U01-S01"]}'
+```
+
+`tests/test_feature_store.py` proves there is no training-serving skew: point-in-time features from
+the offline store equal the training features exactly, and online values equal what the model computes
+from the student's full history. Every MLflow run records `feature_repo_version` and `data_version`.
+
+## Hyperparameter tuning
+
+`python -m src.models.tune` (DVC stage `tune`) runs an Optuna search for XGBoost on the training
+students only, logging each trial as a nested MLflow run under `xgboost-tuning`. The best parameters
+become the candidate `xgboost_tuned`, which must pass the same quality gate as every other model.
+
 ## How the scan checker handles any kind of mark
 
 Because MasteryLoop prints the paper, it knows exactly where every bubble is:

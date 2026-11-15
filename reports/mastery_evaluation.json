@@ -8,45 +8,45 @@
   },
   "candidate_auc": 0.7308717101832257,
   "baseline_auc": 0.5735696935778112,
-  "production_auc_before": 0.7301913491223678,
+  "production_auc_before": 0.7308717101832257,
   "results": {
     "baseline": {
       "auc": 0.5735696935778112,
       "logloss": 0.6840033910278014,
       "accuracy": 0.5590788003781043,
-      "train_seconds": 0.02,
-      "run_id": "7f215a0b57e34176921cb4115ed2e344"
+      "train_seconds": 0.01,
+      "run_id": "6a56e4c994b642309920492cb7a353a8"
     },
     "bkt": {
       "auc": 0.7100017831643682,
       "logloss": 0.6200641956511489,
       "accuracy": 0.6501675689610724,
-      "train_seconds": 12.81,
-      "run_id": "3c9017ee7cef46ff91486fed2579d9cc"
+      "train_seconds": 9.67,
+      "run_id": "55ce6f9a95ed4fff82ddbdd88d7f9b7b"
     },
     "pfa": {
       "auc": 0.7089340475709615,
       "logloss": 0.6218017479350337,
       "accuracy": 0.642863280914325,
-      "train_seconds": 0.17,
-      "run_id": "21d9fd85e678414592ee8245af0eb9eb"
+      "train_seconds": 0.19,
+      "run_id": "8855bce0b443422fbd4c605f14a2eebe"
     },
     "xgboost": {
       "auc": 0.7301913491223678,
       "logloss": 0.6063258051872253,
       "accuracy": 0.6617684970353184,
-      "train_seconds": 0.41,
-      "run_id": "9b1db9d46db942928eef1a6a9f7bdadd"
+      "train_seconds": 0.48,
+      "run_id": "f922071eb3a94bc4b425d771763bbbad"
     },
     "xgboost_tuned": {
       "auc": 0.7308717101832257,
       "logloss": 0.6055956482887268,
       "accuracy": 0.6660651370628169,
-      "train_seconds": 0.55,
-      "run_id": "4efaac7f00be49f9b3e6b42f9eb927f9"
+      "train_seconds": 0.52,
+      "run_id": "7fd2191e511b4e10b24ec60354a6f9b9"
     }
   },
-  "data_version": "e783e591f83533b85b894b5ce3efcf97",
-  "git_commit": "8a3fc6b",
-  "evaluated_at": "2026-11-15T22:14:44+00:00"
+  "data_version": "c9115ced2cecaa9b5b0c835195d44c06",
+  "git_commit": "ec5410c",
+  "evaluated_at": "2026-11-15T22:20:02+00:00"
 }

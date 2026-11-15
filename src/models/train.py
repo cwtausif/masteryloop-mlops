@@ -70,6 +70,17 @@ def data_version() -> str:
     return f"size{p.stat().st_size}" if p.exists() else "unknown"
 
 
+def feature_repo_version() -> str:
+    """Short hash of the Feast feature definitions, logged with every run."""
+    import hashlib
+
+    h = hashlib.md5()
+    for f in sorted((ROOT / "feature_store" / "feature_repo").glob("*")):
+        if f.is_file() and f.suffix in {".py", ".yaml"}:
+            h.update(f.name.encode() + f.read_bytes())
+    return h.hexdigest()[:10]
+
+
 def main() -> dict:
     cfg, mcfg = pipeline_cfg(), model_cfg()
     df = pd.read_parquet(ROOT / cfg["data"]["processed_path"])
@@ -95,6 +106,7 @@ def main() -> dict:
                                "n_train_rows": len(train), "n_test_rows": len(test),
                                "n_train_students": train.student_id.nunique(),
                                "data_source": cfg["data"]["source"], "data_version": dversion,
+                               "feature_repo_version": feature_repo_version(),
                                "git_commit": commit, "curriculum_version": load_curriculum().version})
             mlflow.log_metrics(metrics)
             tmp = path(f"artifacts/models/{name}.joblib")

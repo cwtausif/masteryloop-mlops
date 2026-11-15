@@ -68,32 +68,33 @@ stages:
       size: 169
     - path: src/features/build.py
       hash: md5
-      md5: b62bd7ed1e2577f44407cb0549b24fb7
-      size: 4141
+      md5: f9d49a73632481667366d2a4996acfe4
+      size: 5457
     outs:
     - path: data/processed/attempts_features.parquet
       hash: md5
-      md5: e783e591f83533b85b894b5ce3efcf97
-      size: 650871
-    - path: data/processed/student_skill_features.parquet
+      md5: c9115ced2cecaa9b5b0c835195d44c06
+      size: 651976
+    - path: data/processed/feast
       hash: md5
-      md5: 8c23a437db67bbac1ccd6f9c686ae00e
-      size: 185744
+      md5: a3a0ead0274a47f57c3cce6c7f3fbff3.dir
+      size: 671315
+      nfiles: 3
   train_mastery:
     cmd: python -m src.models.train
     deps:
     - path: data/processed/attempts_features.parquet
       hash: md5
-      md5: e783e591f83533b85b894b5ce3efcf97
-      size: 650871
+      md5: c9115ced2cecaa9b5b0c835195d44c06
+      size: 651976
     - path: reports/tuned_params.json
       hash: md5
-      md5: e29161b4497317bf8ac81f51d8970700
+      md5: ca351ea4d5992c637771bd8d63d5783d
       size: 386
     - path: src/models
       hash: md5
-      md5: 9a06f7abc258ac30b4198c49fbe2f3fe.dir
-      size: 21058
+      md5: d786b03e75d7c53237dfddfe67ed75f4.dir
+      size: 21510
       nfiles: 5
     params:
       configs/model_params.yaml:
@@ -115,12 +116,12 @@ stages:
     outs:
     - path: models/production/mastery_model.joblib
       hash: md5
-      md5: d7f320501dec1da756d58150a23b31cb
+      md5: ac7e6f029ac9f4f0bd4d529141fee991
       size: 531581
     - path: reports/mastery_evaluation.json
       hash: md5
-      md5: 5371de94d3dc6543457c80c725687553
-      size: 1489
+      md5: 07fb726050d2d734ab6a1817af3a3dbd
+      size: 1488
   mark_data:
     cmd: python -m src.grading.train_marks --make-data
     deps:
@@ -172,8 +173,8 @@ stages:
     deps:
     - path: data/processed/attempts_features.parquet
       hash: md5
-      md5: e783e591f83533b85b894b5ce3efcf97
-      size: 650871
+      md5: c9115ced2cecaa9b5b0c835195d44c06
+      size: 651976
     - path: src/models/mastery.py
       hash: md5
       md5: 961094560d1840aefe294c9b097b2bce
@@ -219,5 +220,32 @@ stages:
     outs:
     - path: reports/tuned_params.json
       hash: md5
-      md5: e29161b4497317bf8ac81f51d8970700
+      md5: ca351ea4d5992c637771bd8d63d5783d
       size: 386
+  feast:
+    cmd: python -m feature_store.materialize
+    deps:
+    - path: data/processed/feast
+      hash: md5
+      md5: a3a0ead0274a47f57c3cce6c7f3fbff3.dir
+      size: 671315
+      nfiles: 3
+    - path: feature_store/feature_repo
+      hash: md5
+      md5: 8288eaae7cb1c76599961f2c5776eadb.dir
+      size: 4034
+      nfiles: 3
+    - path: feature_store/materialize.py
+      hash: md5
+      md5: e049c97535b793944326073aa8a634b0
+      size: 1676
+    outs:
+    - path: data/feast
+      hash: md5
+      md5: e8b68b234fa5d378cb3a1b8f0a2979dc.dir
+      size: 49153825
+      nfiles: 2
+    - path: reports/feature_store.json
+      hash: md5
+      md5: 22da3a89032a026b16d28153a7fc9633
+      size: 243

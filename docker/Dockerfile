@@ -13,6 +13,7 @@ COPY requirements-serve.txt .
 RUN pip install -r requirements-serve.txt
 
 COPY src/ src/
+COPY feature_store/ feature_store/
 COPY configs/ configs/
 COPY data/curriculum/ data/curriculum/
 COPY data/question_bank/ data/question_bank/

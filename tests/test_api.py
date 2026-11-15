@@ -86,3 +86,11 @@ def test_class10_board_paper(client):
                                        ({"mode": "standard", "class": "ten"}, 400)])
 def test_papers_rejects_bad_class(client, body, code):
     assert client.post("/papers", json=body).status_code == code
+
+
+def test_predict_from_feature_store(client):
+    r = client.post("/predict", json={"student_id": "S0001", "skills": ["C10-U01-S01"], "class": 10})
+    assert r.status_code == 200 and r.json["source"] == "feature_store"
+    assert 0 <= r.json["predictions"]["C10-U01-S01"] <= 1
+    f = client.get("/students/S0001/features?class=10&skills=C10-U01-S01")
+    assert f.status_code == 200 and f.json["features"][0]["skill_id"] == "C10-U01-S01"
