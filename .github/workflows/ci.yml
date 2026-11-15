@@ -118,6 +118,7 @@ jobs:
       - name: Scan image for critical vulnerabilities (Trivy, fixable criticals block)
         uses: aquasecurity/trivy-action@v0.33.1
         with:
+          version: v0.69.3            # older Trivy release files were removed from GitHub
           image-ref: masteryloop-api:${{ github.sha }}
           severity: CRITICAL
           ignore-unfixed: true
