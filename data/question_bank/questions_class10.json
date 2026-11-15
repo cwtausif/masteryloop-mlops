@@ -1,0 +1,3117 @@
+[
+ {
+  "question_id": "C10-U01-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S06"
+  ],
+  "type": "mcq",
+  "stem": "i¹⁷ = ____",
+  "options": {
+   "A": "i",
+   "B": "−i",
+   "C": "1",
+   "D": "−1"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "17 = 4·4 + 1, so i¹⁷ = i",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U01-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S01"
+  ],
+  "type": "mcq",
+  "stem": "The conjugate of 3 − 4i is:",
+  "options": {
+   "A": "−3 + 4i",
+   "B": "−3 − 4i",
+   "C": "4 − 3i",
+   "D": "3 + 4i"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Change the sign of the imaginary part.",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U01-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S01"
+  ],
+  "type": "mcq",
+  "stem": "|−5 + 12i| = ____",
+  "options": {
+   "A": "7",
+   "B": "17",
+   "C": "√119",
+   "D": "13"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "√(25 + 144) = √169 = 13",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U01-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S02"
+  ],
+  "type": "mcq",
+  "stem": "(2 + 3i)(1 − i) = ____",
+  "options": {
+   "A": "5 + i",
+   "B": "−1 + i",
+   "C": "5 − i",
+   "D": "−1 − i"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "2 − 2i + 3i − 3i² = 2 + i + 3 = 5 + i",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U01-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S03"
+  ],
+  "type": "mcq",
+  "stem": "The multiplicative inverse of 1 + i is:",
+  "options": {
+   "A": "1 − i",
+   "B": "(1 − i)/2",
+   "C": "(1 + i)/2",
+   "D": "−1 − i"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "1/(1 + i) = (1 − i)/((1 + i)(1 − i)) = (1 − i)/2",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U01-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S06"
+  ],
+  "type": "mcq",
+  "stem": "The real part of (1 + 2i)/(1 − i) is:",
+  "options": {
+   "A": "3/2",
+   "B": "1/2",
+   "C": "−3/2",
+   "D": "−1/2"
+  },
+  "answer": "D",
+  "difficulty": 3,
+  "marks": 1,
+  "worked_solution": "(1 + 2i)(1 + i)/2 = (−1 + 3i)/2, real part −1/2",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U01-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S04"
+  ],
+  "type": "mcq",
+  "stem": "For any complex number z, z·z̄ = ____",
+  "options": {
+   "A": "2Re(z)",
+   "B": "|z|",
+   "C": "z²",
+   "D": "|z|²"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "(a + bi)(a − bi) = a² + b² = |z|²",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U01-M08",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S05"
+  ],
+  "type": "mcq",
+  "stem": "The point representing −2 + 3i lies in quadrant:",
+  "options": {
+   "A": "I",
+   "B": "III",
+   "C": "II",
+   "D": "IV"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Real part negative, imaginary part positive: quadrant II",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U01-M09",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S03"
+  ],
+  "type": "mcq",
+  "stem": "The additive inverse of 4 − 7i is:",
+  "options": {
+   "A": "4 + 7i",
+   "B": "−4 + 7i",
+   "C": "−4 − 7i",
+   "D": "7 − 4i"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "z + (−z) = 0, so −(4 − 7i) = −4 + 7i",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U01-M10",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S06"
+  ],
+  "type": "mcq",
+  "stem": "(1 + i)² = ____",
+  "options": {
+   "A": "2i",
+   "B": "2",
+   "C": "−2i",
+   "D": "2 + 2i"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "1 + 2i + i² = 2i",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S05"
+  ],
+  "type": "mcq",
+  "stem": "The discriminant of 2x² − 5x + 3 = 0 is:",
+  "options": {
+   "A": "49",
+   "B": "−1",
+   "C": "25",
+   "D": "1"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "b² − 4ac = 25 − 24 = 1",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S05"
+  ],
+  "type": "mcq",
+  "stem": "The roots of x² + 4x + 5 = 0 are:",
+  "options": {
+   "A": "real and equal",
+   "B": "real and unequal",
+   "C": "complex (not real)",
+   "D": "rational and unequal"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Discriminant 16 − 20 = −4 < 0",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S04"
+  ],
+  "type": "mcq",
+  "stem": "The sum of the roots of 3x² − 6x + 1 = 0 is:",
+  "options": {
+   "A": "2",
+   "B": "−2",
+   "C": "1/3",
+   "D": "6"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "−b/a = 6/3 = 2",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S04"
+  ],
+  "type": "mcq",
+  "stem": "The product of the roots of 2x² + 7x − 4 = 0 is:",
+  "options": {
+   "A": "2",
+   "B": "−2",
+   "C": "−7/2",
+   "D": "7/2"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "c/a = −4/2 = −2",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S04"
+  ],
+  "type": "mcq",
+  "stem": "The quadratic equation whose roots are 2 and −5 is:",
+  "options": {
+   "A": "x² − 3x − 10 = 0",
+   "B": "x² + 3x + 10 = 0",
+   "C": "x² + 3x − 10 = 0",
+   "D": "x² − 7x + 10 = 0"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "(x − 2)(x + 5) = x² + 3x − 10",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S01"
+  ],
+  "type": "mcq",
+  "stem": "The solution set of x² − 7x + 12 = 0 is:",
+  "options": {
+   "A": "{3, 4}",
+   "B": "{−3, −4}",
+   "C": "{2, 6}",
+   "D": "{−2, −6}"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "(x − 3)(x − 4) = 0",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S06"
+  ],
+  "type": "mcq",
+  "stem": "The solution of x² − 9 < 0 is:",
+  "options": {
+   "A": "x > 3",
+   "B": "x < −3 or x > 3",
+   "C": "x < 3",
+   "D": "−3 < x < 3"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "(x − 3)(x + 3) < 0 between the roots",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M08",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S03"
+  ],
+  "type": "mcq",
+  "stem": "The vertex of y = x² − 4x + 1 is:",
+  "options": {
+   "A": "(−2, −3)",
+   "B": "(2, −3)",
+   "C": "(2, 1)",
+   "D": "(−2, 13)"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "x = −b/2a = 2, y = 4 − 8 + 1 = −3",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M09",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S07"
+  ],
+  "type": "mcq",
+  "stem": "Making r the subject of A = πr² (r > 0) gives:",
+  "options": {
+   "A": "r = A/π",
+   "B": "r = √(πA)",
+   "C": "r = √(A/π)",
+   "D": "r = π/A"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "r² = A/π, take the positive root",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U02-M10",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S05"
+  ],
+  "type": "mcq",
+  "stem": "For k > 0, x² + kx + 9 = 0 has equal roots when k = ____",
+  "options": {
+   "A": "3",
+   "B": "9",
+   "C": "81",
+   "D": "6"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "k² − 36 = 0 ⇒ k = 6",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M11",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S02"
+  ],
+  "type": "mcq",
+  "stem": "The line y = 2x − 4 meets the x-axis at:",
+  "options": {
+   "A": "(0, −4)",
+   "B": "(−2, 0)",
+   "C": "(4, 0)",
+   "D": "(2, 0)"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Put y = 0: x = 2",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-M12",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S01"
+  ],
+  "type": "mcq",
+  "stem": "x² − 10x + c is a perfect square when c = ____",
+  "options": {
+   "A": "10",
+   "B": "100",
+   "C": "25",
+   "D": "5"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "(10/2)² = 25",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U03-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S01"
+  ],
+  "type": "mcq",
+  "stem": "If Aᵗ = A, then A is a ____ matrix.",
+  "options": {
+   "A": "skew-symmetric",
+   "B": "identity",
+   "C": "symmetric",
+   "D": "singular"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Definition of a symmetric matrix",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U03-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S03"
+  ],
+  "type": "mcq",
+  "stem": "The determinant of [3 2; 5 4] is:",
+  "options": {
+   "A": "22",
+   "B": "−2",
+   "C": "7",
+   "D": "2"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "3·4 − 2·5 = 2",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U03-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S03"
+  ],
+  "type": "mcq",
+  "stem": "[2 6; 1 k] is singular when k = ____",
+  "options": {
+   "A": "−3",
+   "B": "3",
+   "C": "12",
+   "D": "1/3"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "2k − 6 = 0 ⇒ k = 3",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U03-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S02"
+  ],
+  "type": "mcq",
+  "stem": "[1 2; 3 4] + [0 −1; 2 1] = ____",
+  "options": {
+   "A": "[1 3; 5 5]",
+   "B": "[1 1; 1 3]",
+   "C": "[1 1; 5 5]",
+   "D": "[0 −2; 6 4]"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Add corresponding entries",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U03-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S02"
+  ],
+  "type": "mcq",
+  "stem": "3 × [1 −2; 0 4] = ____",
+  "options": {
+   "A": "[3 −2; 0 4]",
+   "B": "[4 1; 3 7]",
+   "C": "[3 −6; 0 12]",
+   "D": "[3 6; 0 12]"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Multiply every entry by 3",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U03-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S02"
+  ],
+  "type": "mcq",
+  "stem": "[1 2; 0 1] × [3; 4] = ____",
+  "options": {
+   "A": "[3; 8]",
+   "B": "[11; 4]",
+   "C": "[7; 4]",
+   "D": "[11; 8]"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Row 1: 3 + 8 = 11; row 2: 0 + 4 = 4",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U03-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S03"
+  ],
+  "type": "mcq",
+  "stem": "The inverse of [2 1; 5 3] is:",
+  "options": {
+   "A": "[3 1; 5 2]",
+   "B": "[2 −1; −5 3]",
+   "C": "[−3 1; 5 −2]",
+   "D": "[3 −1; −5 2]"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "det = 6 − 5 = 1; swap diagonal, change signs of the others",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U03-M08",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S04"
+  ],
+  "type": "mcq",
+  "stem": "By Cramer's rule, for 2x + y = 5 and x − y = 1, x = ____",
+  "options": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "−2"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "|A| = −3, |Aₓ| = −6, x = 2",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U03-M09",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S01"
+  ],
+  "type": "mcq",
+  "stem": "The order of the matrix [1 2 3; 4 5 6] is:",
+  "options": {
+   "A": "3 × 2",
+   "B": "6 × 1",
+   "C": "2 × 2",
+   "D": "2 × 3"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "2 rows and 3 columns",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U03-M10",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S05"
+  ],
+  "type": "mcq",
+  "stem": "Pens cost Rs 20 and notebooks Rs 50. The cost [20 50] × [3; 2] for 3 pens and 2 notebooks is:",
+  "options": {
+   "A": "Rs 70",
+   "B": "Rs 140",
+   "C": "Rs 100",
+   "D": "Rs 160"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "20·3 + 50·2 = 160",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U04-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C10-U04-S01"
+  ],
+  "type": "mcq",
+  "stem": "If f(x) = x + 1 and g(x) = 2x − 3, then (f∘g)(x) = ____",
+  "options": {
+   "A": "2x − 2",
+   "B": "2x − 1",
+   "C": "2x + 1",
+   "D": "2x − 4"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "f(g(x)) = (2x − 3) + 1",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U04-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C10-U04-S02"
+  ],
+  "type": "mcq",
+  "stem": "The inverse of f(x) = 3x − 6 is f⁻¹(x) = ____",
+  "options": {
+   "A": "(x + 6)/3",
+   "B": "(x − 6)/3",
+   "C": "3x + 6",
+   "D": "1/(3x − 6)"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "y = 3x − 6 ⇒ x = (y + 6)/3",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U04-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C10-U04-S04"
+  ],
+  "type": "mcq",
+  "stem": "The solution set of |x − 2| = 5 is:",
+  "options": {
+   "A": "{7, 3}",
+   "B": "{7, −3}",
+   "C": "{−7, 3}",
+   "D": "{3, −3}"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "x − 2 = 5 or x − 2 = −5",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U04-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C10-U04-S04"
+  ],
+  "type": "mcq",
+  "stem": "The solution of |x| < 4 is:",
+  "options": {
+   "A": "x < 4",
+   "B": "−4 < x < 4",
+   "C": "x > −4",
+   "D": "x < −4 or x > 4"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Distance from 0 less than 4",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U04-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C10-U04-S03"
+  ],
+  "type": "mcq",
+  "stem": "The vertex of the graph of y = |x − 3| is:",
+  "options": {
+   "A": "(−3, 0)",
+   "B": "(3, 0)",
+   "C": "(0, 3)",
+   "D": "(0, −3)"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Minimum value 0 at x = 3",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U04-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C10-U04-S01"
+  ],
+  "type": "mcq",
+  "stem": "If f(x) = x² and g(x) = x + 2, then (f·g)(1) = ____",
+  "options": {
+   "A": "9",
+   "B": "4",
+   "C": "3",
+   "D": "2"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "f(1)·g(1) = 1·3 = 3",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U04-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C10-U04-S02"
+  ],
+  "type": "mcq",
+  "stem": "The domain of f⁻¹ is the same as the ____ of f.",
+  "options": {
+   "A": "domain",
+   "B": "codomain",
+   "C": "range",
+   "D": "graph"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Inverse swaps domain and range",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U04-M08",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C10-U04-S04"
+  ],
+  "type": "mcq",
+  "stem": "The solution of |2x + 1| ≥ 3 is:",
+  "options": {
+   "A": "−2 ≤ x ≤ 1",
+   "B": "x ≤ −2 or x ≥ 1",
+   "C": "x ≥ 1",
+   "D": "x ≤ −2"
+  },
+  "answer": "B",
+  "difficulty": 3,
+  "marks": 1,
+  "worked_solution": "2x + 1 ≥ 3 or 2x + 1 ≤ −3",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U05-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C10-U05-S01"
+  ],
+  "type": "mcq",
+  "stem": "In lowest form, (x² − 9)/(x² + x − 6) = ____",
+  "options": {
+   "A": "(x + 3)/(x − 2)",
+   "B": "(x − 3)/(x + 2)",
+   "C": "(x − 3)/(x − 2)",
+   "D": "−3/2"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "(x − 3)(x + 3)/((x + 3)(x − 2))",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U05-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C10-U05-S02"
+  ],
+  "type": "mcq",
+  "stem": "1/(x − 1) − 1/(x + 1) = ____",
+  "options": {
+   "A": "2x/(x² − 1)",
+   "B": "−2/(x² − 1)",
+   "C": "0",
+   "D": "2/(x² − 1)"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "((x + 1) − (x − 1))/(x² − 1)",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U05-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C10-U05-S02"
+  ],
+  "type": "mcq",
+  "stem": "(x² − 4)/(x + 3) ÷ (x − 2)/(x + 3) = ____",
+  "options": {
+   "A": "x − 2",
+   "B": "(x + 2)/(x + 3)",
+   "C": "1",
+   "D": "x + 2"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Multiply by the reciprocal and cancel",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U05-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C10-U05-S03"
+  ],
+  "type": "mcq",
+  "stem": "Which of these is a reciprocal equation?",
+  "options": {
+   "A": "x⁴ + 2x³ − x + 1 = 0",
+   "B": "x³ − 4x + 1 = 0",
+   "C": "2x⁴ + x − 2 = 0",
+   "D": "x⁴ − 3x³ + 4x² − 3x + 1 = 0"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Coefficients read the same from both ends",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U05-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C10-U05-S03"
+  ],
+  "type": "mcq",
+  "stem": "The solution set of 2²ˣ − 5·2ˣ + 4 = 0 is:",
+  "options": {
+   "A": "{0, 2}",
+   "B": "{1, 4}",
+   "C": "{0, 4}",
+   "D": "{1, 2}"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "y = 2ˣ: y² − 5y + 4 = 0, y = 1 or 4, x = 0 or 2",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U05-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C10-U05-S04"
+  ],
+  "type": "mcq",
+  "stem": "The solution set of x⁴ − 5x² + 4 = 0 is:",
+  "options": {
+   "A": "{1, 4}",
+   "B": "{±1, ±4}",
+   "C": "{±1, ±2}",
+   "D": "{1, 2}"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "y = x²: (y − 1)(y − 4) = 0",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U05-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C10-U05-S05"
+  ],
+  "type": "mcq",
+  "stem": "A can finish a job in 6 days and B in 3 days. Working together they need:",
+  "options": {
+   "A": "4.5 days",
+   "B": "2 days",
+   "C": "9 days",
+   "D": "3 days"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "1/6 + 1/3 = 1/2 of the job per day",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U05-M08",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C10-U05-S01"
+  ],
+  "type": "mcq",
+  "stem": "(x + 1)/(x − 5) is undefined when x = ____",
+  "options": {
+   "A": "−1",
+   "B": "5",
+   "C": "0",
+   "D": "−5"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Denominator is zero at x = 5",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U06-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C10-U06-S02"
+  ],
+  "type": "mcq",
+  "stem": "The magnitude of 3i − 4j is:",
+  "options": {
+   "A": "7",
+   "B": "1",
+   "C": "√7",
+   "D": "5"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "√(9 + 16) = 5",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U06-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C10-U06-S03"
+  ],
+  "type": "mcq",
+  "stem": "(2i + j) + (i − 3j) = ____",
+  "options": {
+   "A": "i + 4j",
+   "B": "3i − 2j",
+   "C": "3i + 4j",
+   "D": "i − 2j"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Add components",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U06-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C10-U06-S03"
+  ],
+  "type": "mcq",
+  "stem": "If a = i + 2j, then 3a = ____",
+  "options": {
+   "A": "3i + 6j",
+   "B": "3i + 2j",
+   "C": "i + 6j",
+   "D": "4i + 5j"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Multiply each component by 3",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U06-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C10-U06-S02"
+  ],
+  "type": "mcq",
+  "stem": "The unit vector in the direction of 6i + 8j is:",
+  "options": {
+   "A": "(3/5)i + (4/5)j",
+   "B": "(6/14)i + (8/14)j",
+   "C": "(1/6)i + (1/8)j",
+   "D": "6i + 8j"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Divide by the magnitude 10",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U06-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C10-U06-S01"
+  ],
+  "type": "mcq",
+  "stem": "The position vector of the point P(−2, 5) is:",
+  "options": {
+   "A": "5i − 2j",
+   "B": "2i − 5j",
+   "C": "−2i − 5j",
+   "D": "−2i + 5j"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "OP has the coordinates of P",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U06-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C10-U06-S04"
+  ],
+  "type": "mcq",
+  "stem": "The vectors 2i − 3j and −4i + 6j are:",
+  "options": {
+   "A": "perpendicular",
+   "B": "equal",
+   "C": "parallel",
+   "D": "unit vectors"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "−4i + 6j = −2(2i − 3j)",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U06-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C10-U06-S01"
+  ],
+  "type": "mcq",
+  "stem": "If A(1, 2) and B(4, 6), then the vector AB = ____",
+  "options": {
+   "A": "3i + 4j",
+   "B": "5i + 8j",
+   "C": "−3i − 4j",
+   "D": "4i + 3j"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "B − A = (3, 4)",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U06-M08",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C10-U06-S05"
+  ],
+  "type": "mcq",
+  "stem": "If ABCD is a parallelogram, the vector AB is equal to the vector:",
+  "options": {
+   "A": "DC",
+   "B": "CD",
+   "C": "BC",
+   "D": "AD"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Opposite sides are equal and in the same direction",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U07-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S01"
+  ],
+  "type": "mcq",
+  "stem": "sin 150° = ____",
+  "options": {
+   "A": "−1/2",
+   "B": "1/2",
+   "C": "√3/2",
+   "D": "−√3/2"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "sin(180° − 30°) = sin 30°",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U07-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S01"
+  ],
+  "type": "mcq",
+  "stem": "cos 120° = ____",
+  "options": {
+   "A": "1/2",
+   "B": "√3/2",
+   "C": "−√3/2",
+   "D": "−1/2"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "cos(180° − 60°) = −cos 60°",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U07-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S01"
+  ],
+  "type": "mcq",
+  "stem": "sin(180° − θ) = ____",
+  "options": {
+   "A": "−sin θ",
+   "B": "cos θ",
+   "C": "sin θ",
+   "D": "−cos θ"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Supplementary angle identity",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U07-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S02"
+  ],
+  "type": "mcq",
+  "stem": "The law of sines states that:",
+  "options": {
+   "A": "a/cos A = b/cos B = c/cos C",
+   "B": "a/sin A = b/sin B = c/sin C",
+   "C": "a sin A = b sin B = c sin C",
+   "D": "a² = b² + c² − 2bc cos A"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Sides are proportional to the sines of opposite angles",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U07-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S03"
+  ],
+  "type": "mcq",
+  "stem": "In ΔABC, b = 3, c = 5 and A = 60°. Then a = ____",
+  "options": {
+   "A": "√19",
+   "B": "7",
+   "C": "√34",
+   "D": "4"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "a² = 9 + 25 − 2·3·5·(1/2) = 19",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U07-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S04"
+  ],
+  "type": "mcq",
+  "stem": "Two sides of a triangle are 6 cm and 8 cm with an included angle of 30°. Its area is:",
+  "options": {
+   "A": "12 cm²",
+   "B": "24 cm²",
+   "C": "48 cm²",
+   "D": "6 cm²"
+  },
+  "answer": "A",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "½·6·8·sin 30° = 12",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U07-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S06"
+  ],
+  "type": "mcq",
+  "stem": "The three-figure bearing of due west is:",
+  "options": {
+   "A": "090°",
+   "B": "180°",
+   "C": "360°",
+   "D": "270°"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Measured clockwise from north",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U07-M08",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S06"
+  ],
+  "type": "mcq",
+  "stem": "The bearing of A from B is 060°. The bearing of B from A is:",
+  "options": {
+   "A": "120°",
+   "B": "240°",
+   "C": "300°",
+   "D": "060°"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Back bearing = 060° + 180°",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U07-M09",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S05"
+  ],
+  "type": "mcq",
+  "stem": "The length of the diagonal of a box measuring 3 cm × 4 cm × 12 cm is:",
+  "options": {
+   "A": "19 cm",
+   "B": "13 cm",
+   "C": "12 cm",
+   "D": "√160 cm"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "√(9 + 16 + 144) = 13",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U08-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C10-U08-S01"
+  ],
+  "type": "mcq",
+  "stem": "The perpendicular from the centre of a circle to a chord:",
+  "options": {
+   "A": "trisects the chord",
+   "B": "is equal to the radius",
+   "C": "bisects the chord",
+   "D": "is a diameter"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Standard chord property",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U08-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C10-U08-S01"
+  ],
+  "type": "mcq",
+  "stem": "A chord of length 16 cm is in a circle of radius 10 cm. Its distance from the centre is:",
+  "options": {
+   "A": "8 cm",
+   "B": "12 cm",
+   "C": "4 cm",
+   "D": "6 cm"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "√(10² − 8²) = 6",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U08-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C10-U08-S02"
+  ],
+  "type": "mcq",
+  "stem": "Two congruent chords of a circle are:",
+  "options": {
+   "A": "parallel",
+   "B": "perpendicular",
+   "C": "diameters",
+   "D": "equidistant from the centre"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Congruent chords are equidistant from the centre",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U08-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C10-U08-S04"
+  ],
+  "type": "mcq",
+  "stem": "The number of circles that pass through three non-collinear points is:",
+  "options": {
+   "A": "two",
+   "B": "three",
+   "C": "infinitely many",
+   "D": "one"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Exactly one circle",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U08-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C10-U08-S03"
+  ],
+  "type": "mcq",
+  "stem": "Equal chords of a circle subtend at the centre:",
+  "options": {
+   "A": "supplementary angles",
+   "B": "equal angles",
+   "C": "right angles",
+   "D": "complementary angles"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Standard chord property",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U08-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C10-U08-S01"
+  ],
+  "type": "mcq",
+  "stem": "A chord is 5 cm from the centre of a circle of radius 13 cm. The length of the chord is:",
+  "options": {
+   "A": "12 cm",
+   "B": "18 cm",
+   "C": "24 cm",
+   "D": "26 cm"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Half chord = √(169 − 25) = 12",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U08-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C10-U08-S05"
+  ],
+  "type": "mcq",
+  "stem": "A circular arch of radius 10 m spans a road 16 m wide. The arch's highest point is above the road by:",
+  "options": {
+   "A": "6 m",
+   "B": "4 m",
+   "C": "2 m",
+   "D": "8 m"
+  },
+  "answer": "B",
+  "difficulty": 3,
+  "marks": 1,
+  "worked_solution": "Centre is √(100 − 64) = 6 m below the road line, so height = 10 − 6",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U09-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C10-U09-S01"
+  ],
+  "type": "mcq",
+  "stem": "The angle between a tangent and the radius at the point of contact is:",
+  "options": {
+   "A": "45°",
+   "B": "90°",
+   "C": "60°",
+   "D": "180°"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Tangent is perpendicular to the radius",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U09-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C10-U09-S02"
+  ],
+  "type": "mcq",
+  "stem": "The number of tangents that can be drawn to a circle from a point outside it is:",
+  "options": {
+   "A": "two",
+   "B": "one",
+   "C": "three",
+   "D": "none"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Two equal tangents",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U09-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C10-U09-S02"
+  ],
+  "type": "mcq",
+  "stem": "Two circles of radii 5 cm and 3 cm touch externally. The distance between their centres is:",
+  "options": {
+   "A": "2 cm",
+   "B": "15 cm",
+   "C": "8 cm",
+   "D": "4 cm"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Sum of the radii",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U09-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C10-U09-S03"
+  ],
+  "type": "mcq",
+  "stem": "An angle in a semicircle is:",
+  "options": {
+   "A": "180°",
+   "B": "60°",
+   "C": "45°",
+   "D": "90°"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Angle in a semicircle is a right angle",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U09-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C10-U09-S04"
+  ],
+  "type": "mcq",
+  "stem": "The opposite angles of a cyclic quadrilateral are:",
+  "options": {
+   "A": "complementary",
+   "B": "equal",
+   "C": "supplementary",
+   "D": "right angles"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "They add up to 180°",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U09-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C10-U09-S05"
+  ],
+  "type": "mcq",
+  "stem": "The arc length of a circle of radius 9 cm subtending 1.5 radians at the centre is:",
+  "options": {
+   "A": "6 cm",
+   "B": "13.5 cm",
+   "C": "4.5 cm",
+   "D": "27 cm"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "l = rθ = 9 × 1.5",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U09-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C10-U09-S05"
+  ],
+  "type": "mcq",
+  "stem": "The area of a sector of radius 6 cm with central angle 60° is:",
+  "options": {
+   "A": "12π cm²",
+   "B": "6π cm²",
+   "C": "36π cm²",
+   "D": "2π cm²"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "(60/360)·π·36 = 6π",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U09-M08",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C10-U09-S03"
+  ],
+  "type": "mcq",
+  "stem": "An arc subtends 110° at the centre. The angle it subtends at a point on the remaining part of the circle is:",
+  "options": {
+   "A": "110°",
+   "B": "55°",
+   "C": "220°",
+   "D": "70°"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Inscribed angle is half the central angle",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U10-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C10-U10-S01"
+  ],
+  "type": "mcq",
+  "stem": "The centre of a given circle is located where the following meet:",
+  "options": {
+   "A": "bisectors of two angles",
+   "B": "two tangents",
+   "C": "two radii drawn anywhere",
+   "D": "perpendicular bisectors of two non-parallel chords"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Every chord's perpendicular bisector passes through the centre",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U10-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C10-U10-S01"
+  ],
+  "type": "mcq",
+  "stem": "The least number of chords needed to locate the centre of a circle is:",
+  "options": {
+   "A": "1",
+   "B": "3",
+   "C": "2",
+   "D": "4"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Two perpendicular bisectors meet at the centre",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U10-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C10-U10-S03"
+  ],
+  "type": "mcq",
+  "stem": "The tangent at a point P on a circle with centre O is drawn perpendicular to:",
+  "options": {
+   "A": "any chord through P",
+   "B": "a diameter not through P",
+   "C": "radius OP",
+   "D": "the arc"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Tangent ⟂ radius at the point of contact",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U10-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C10-U10-S04"
+  ],
+  "type": "mcq",
+  "stem": "To draw two tangents meeting at 60°, the angle between the radii to the points of contact must be:",
+  "options": {
+   "A": "60°",
+   "B": "90°",
+   "C": "30°",
+   "D": "120°"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "The quadrilateral has two right angles, so 360° − 180° − 60° = 120°",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U10-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C10-U10-S03"
+  ],
+  "type": "mcq",
+  "stem": "The number of tangents to a circle through a point on the circle is:",
+  "options": {
+   "A": "two",
+   "B": "one",
+   "C": "none",
+   "D": "infinitely many"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Exactly one tangent at a point of the circle",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U10-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C10-U10-S02"
+  ],
+  "type": "mcq",
+  "stem": "When only an arc is given, its centre is found by drawing the perpendicular bisectors of:",
+  "options": {
+   "A": "two chords of the arc",
+   "B": "two tangents to the arc",
+   "C": "one chord of the arc",
+   "D": "the arc's end radii"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Both bisectors pass through the centre",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U11-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C10-U11-S02"
+  ],
+  "type": "mcq",
+  "stem": "The second quartile Q₂ of a data set is the same as its:",
+  "options": {
+   "A": "median",
+   "B": "mean",
+   "C": "mode",
+   "D": "range"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Q₂ splits the data in half",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U11-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C10-U11-S05"
+  ],
+  "type": "mcq",
+  "stem": "The variance of 2, 4, 6 is:",
+  "options": {
+   "A": "4",
+   "B": "2",
+   "C": "8/3",
+   "D": "8"
+  },
+  "answer": "C",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Mean 4; (4 + 0 + 4)/3",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U11-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C10-U11-S05"
+  ],
+  "type": "mcq",
+  "stem": "The range of 12, 7, 19, 3, 15 is:",
+  "options": {
+   "A": "12",
+   "B": "19",
+   "C": "16",
+   "D": "15"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "19 − 3",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U11-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C10-U11-S02"
+  ],
+  "type": "mcq",
+  "stem": "If Q₁ = 20 and Q₃ = 35, the inter-quartile range is:",
+  "options": {
+   "A": "55",
+   "B": "15",
+   "C": "27.5",
+   "D": "7.5"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "IQR = Q₃ − Q₁",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U11-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C10-U11-S04"
+  ],
+  "type": "mcq",
+  "stem": "Points on a scatter diagram rising from left to right show:",
+  "options": {
+   "A": "positive correlation",
+   "B": "negative correlation",
+   "C": "no correlation",
+   "D": "perfect negative correlation"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Both variables increase together",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U11-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C10-U11-S01"
+  ],
+  "type": "mcq",
+  "stem": "An ogive is the graph of:",
+  "options": {
+   "A": "frequency density",
+   "B": "relative frequency only",
+   "C": "cumulative frequency",
+   "D": "class marks only"
+  },
+  "answer": "C",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Ogive = cumulative frequency polygon",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U11-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C10-U11-S03"
+  ],
+  "type": "mcq",
+  "stem": "In a box and whisker plot, the box covers:",
+  "options": {
+   "A": "all the data",
+   "B": "the lowest 25% of the data",
+   "C": "values above the mean",
+   "D": "the middle 50% of the data"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "From Q₁ to Q₃",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U11-M08",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C10-U11-S06"
+  ],
+  "type": "mcq",
+  "stem": "Two classes have mean marks 50. Class A has SD 4 and class B has SD 9. The more consistent class is:",
+  "options": {
+   "A": "B",
+   "B": "both equally",
+   "C": "cannot be decided",
+   "D": "A"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "Smaller standard deviation means less spread",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U12-M01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C10-U12-S01"
+  ],
+  "type": "mcq",
+  "stem": "When two coins are tossed, the number of outcomes in the sample space is:",
+  "options": {
+   "A": "2",
+   "B": "4",
+   "C": "3",
+   "D": "8"
+  },
+  "answer": "B",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "HH, HT, TH, TT",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Conceptual; check wording"
+ },
+ {
+  "question_id": "C10-U12-M02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C10-U12-S02"
+  ],
+  "type": "mcq",
+  "stem": "A and B are mutually exclusive with P(A) = 0.3 and P(B) = 0.45. P(A or B) = ____",
+  "options": {
+   "A": "0.135",
+   "B": "0.15",
+   "C": "0.6",
+   "D": "0.75"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Add the probabilities",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U12-M03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C10-U12-S03"
+  ],
+  "type": "mcq",
+  "stem": "Two fair dice are rolled. The probability that both show 6 is:",
+  "options": {
+   "A": "1/6",
+   "B": "1/12",
+   "C": "2/6",
+   "D": "1/36"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "(1/6)(1/6)",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U12-M04",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C10-U12-S01"
+  ],
+  "type": "mcq",
+  "stem": "Two fair dice are rolled. The probability that the sum is 7 is:",
+  "options": {
+   "A": "7/36",
+   "B": "1/6",
+   "C": "1/12",
+   "D": "5/36"
+  },
+  "answer": "B",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "6 favourable outcomes out of 36",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U12-M05",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C10-U12-S03"
+  ],
+  "type": "mcq",
+  "stem": "A bag has 3 red and 2 blue balls. Two are drawn without replacement. P(both red) = ____",
+  "options": {
+   "A": "9/25",
+   "B": "6/25",
+   "C": "3/10",
+   "D": "1/2"
+  },
+  "answer": "C",
+  "difficulty": 3,
+  "marks": 1,
+  "worked_solution": "(3/5)(2/4)",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U12-M06",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C10-U12-S02"
+  ],
+  "type": "mcq",
+  "stem": "A fair die is rolled. P(even number or 5) = ____",
+  "options": {
+   "A": "1/2",
+   "B": "1/3",
+   "C": "5/6",
+   "D": "2/3"
+  },
+  "answer": "D",
+  "difficulty": 2,
+  "marks": 1,
+  "worked_solution": "3/6 + 1/6",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U12-M07",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C10-U12-S03"
+  ],
+  "type": "mcq",
+  "stem": "A and B are independent with P(A) = 0.5 and P(B) = 0.4. P(A and B) = ____",
+  "options": {
+   "A": "0.9",
+   "B": "0.1",
+   "C": "0.45",
+   "D": "0.2"
+  },
+  "answer": "D",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "Multiply",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U12-M08",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C10-U12-S01"
+  ],
+  "type": "mcq",
+  "stem": "If P(A) = 0.35, then P(not A) = ____",
+  "options": {
+   "A": "0.65",
+   "B": "0.35",
+   "C": "1.35",
+   "D": "0.7"
+  },
+  "answer": "A",
+  "difficulty": 1,
+  "marks": 1,
+  "worked_solution": "1 − P(A)",
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U01-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S07"
+  ],
+  "type": "short",
+  "stem": "Solve for z and w: z + w = 3 + i and z − w = 1 + 3i.",
+  "options": null,
+  "answer": "z = 2 + 2i, w = 1 − i",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Adding: 2z = 4 + 4i ⇒ z = 2 + 2i. Then w = (3 + i) − (2 + 2i) = 1 − i.",
+  "rubric": [
+   {
+    "step": "Add the equations to get 2z = 4 + 4i",
+    "marks": 1
+   },
+   {
+    "step": "z = 2 + 2i and w = 1 − i",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U01-S02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U01",
+  "skill_ids": [
+   "C10-U01-S02"
+  ],
+  "type": "short",
+  "stem": "Express (3 + 2i)/(1 − 2i) in the form a + bi.",
+  "options": null,
+  "answer": "−1/5 + (8/5)i",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Multiply by (1 + 2i)/(1 + 2i): (3 + 6i + 2i + 4i²)/5 = (−1 + 8i)/5.",
+  "rubric": [
+   {
+    "step": "Multiply numerator and denominator by the conjugate 1 + 2i",
+    "marks": 1
+   },
+   {
+    "step": "Simplify to −1/5 + (8/5)i",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S01"
+  ],
+  "type": "short",
+  "stem": "Solve 2x² − 3x − 5 = 0 using the quadratic formula.",
+  "options": null,
+  "answer": "x = 5/2 or x = −1",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "x = [3 ± √(9 + 40)]/4 = (3 ± 7)/4.",
+  "rubric": [
+   {
+    "step": "Substitute into the formula with discriminant 49",
+    "marks": 1
+   },
+   {
+    "step": "x = 5/2 or −1",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-S02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S07"
+  ],
+  "type": "short",
+  "stem": "Solve 1/x + 1/(x + 2) = 3/4.",
+  "options": null,
+  "answer": "x = 2 or x = −4/3",
+  "difficulty": 3,
+  "marks": 2,
+  "worked_solution": "(2x + 2)/(x(x + 2)) = 3/4 ⇒ 3x² − 2x − 8 = 0 ⇒ (x − 2)(3x + 4) = 0.",
+  "rubric": [
+   {
+    "step": "Clear fractions to get 3x² − 2x − 8 = 0",
+    "marks": 1
+   },
+   {
+    "step": "x = 2 or −4/3, both valid",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U02-S03",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U02",
+  "skill_ids": [
+   "C10-U02-S08"
+  ],
+  "type": "short",
+  "stem": "A ball's height after t seconds is h = 20t − 5t² metres. Find its maximum height.",
+  "options": null,
+  "answer": "20 m (at t = 2 s)",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "h = −5(t − 2)² + 20, so the maximum is 20 m at t = 2.",
+  "rubric": [
+   {
+    "step": "Find t = −b/2a = 2",
+    "marks": 1
+   },
+   {
+    "step": "Maximum height 20 m",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U03-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S04"
+  ],
+  "type": "short",
+  "stem": "Solve by the matrix inversion method: 3x + 2y = 7, x − y = −1.",
+  "options": null,
+  "answer": "x = 1, y = 2",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "|A| = −5. X = A⁻¹B = (−1/5)[−1 −2; −1 3][7; −1] = [1; 2].",
+  "rubric": [
+   {
+    "step": "Find |A| = −5 and the adjoint",
+    "marks": 1
+   },
+   {
+    "step": "x = 1, y = 2",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U03-S02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U03",
+  "skill_ids": [
+   "C10-U03-S02"
+  ],
+  "type": "short",
+  "stem": "If A = [1 2; 3 0] and B = [2 1; 1 4], find AB.",
+  "options": null,
+  "answer": "[4 9; 6 3]",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Row × column: [1·2 + 2·1, 1·1 + 2·4; 3·2 + 0·1, 3·1 + 0·4].",
+  "rubric": [
+   {
+    "step": "Correct row-by-column method",
+    "marks": 1
+   },
+   {
+    "step": "AB = [4 9; 6 3]",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U04-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C10-U04-S02"
+  ],
+  "type": "short",
+  "stem": "Find f⁻¹(x) if f(x) = (x − 4)/(x + 2), x ≠ −2.",
+  "options": null,
+  "answer": "f⁻¹(x) = (2x + 4)/(1 − x), x ≠ 1",
+  "difficulty": 3,
+  "marks": 2,
+  "worked_solution": "y(x + 2) = x − 4 ⇒ x(y − 1) = −2y − 4 ⇒ x = (2y + 4)/(1 − y).",
+  "rubric": [
+   {
+    "step": "Swap and rearrange for x",
+    "marks": 1
+   },
+   {
+    "step": "f⁻¹(x) = (2x + 4)/(1 − x)",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U04-S02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U04",
+  "skill_ids": [
+   "C10-U04-S05"
+  ],
+  "type": "short",
+  "stem": "A taxi charges Rs 100 plus Rs 40 per km. Write the cost function and find the distance for a fare of Rs 900.",
+  "options": null,
+  "answer": "C(d) = 100 + 40d; d = 20 km",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "900 = 100 + 40d ⇒ d = 20.",
+  "rubric": [
+   {
+    "step": "C(d) = 100 + 40d",
+    "marks": 1
+   },
+   {
+    "step": "d = 20 km",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U05-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C10-U05-S04"
+  ],
+  "type": "short",
+  "stem": "Solve (x + 1)(x + 2)(x + 3)(x + 4) = 24 for real x.",
+  "options": null,
+  "answer": "x = 0 or x = −5",
+  "difficulty": 3,
+  "marks": 2,
+  "worked_solution": "Pair (x + 1)(x + 4) and (x + 2)(x + 3); with y = x² + 5x: (y + 4)(y + 6) = 24 ⇒ y(y + 10) = 0. y = 0 gives x = 0, −5; y = −10 has no real roots.",
+  "rubric": [
+   {
+    "step": "Pair the factors and substitute y = x² + 5x",
+    "marks": 1
+   },
+   {
+    "step": "Real solutions x = 0, −5",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U05-S02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U05",
+  "skill_ids": [
+   "C10-U05-S02"
+  ],
+  "type": "short",
+  "stem": "Simplify 5/(a − b) − 2/(b − a).",
+  "options": null,
+  "answer": "7/(a − b)",
+  "difficulty": 1,
+  "marks": 2,
+  "worked_solution": "2/(b − a) = −2/(a − b), so the expression is (5 + 2)/(a − b).",
+  "rubric": [
+   {
+    "step": "Rewrite 1/(b − a) as −1/(a − b)",
+    "marks": 1
+   },
+   {
+    "step": "7/(a − b)",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U06-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C10-U06-S05"
+  ],
+  "type": "short",
+  "stem": "A(1, 1), B(4, 2) and C(3, 5) are three vertices of parallelogram ABCD. Use vectors to find D.",
+  "options": null,
+  "answer": "D(0, 4)",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "AD = BC ⇒ D = A + (C − B) = (1, 1) + (−1, 3).",
+  "rubric": [
+   {
+    "step": "Use AD = BC",
+    "marks": 1
+   },
+   {
+    "step": "D = (0, 4)",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U06-S02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U06",
+  "skill_ids": [
+   "C10-U06-S02"
+  ],
+  "type": "short",
+  "stem": "Find the unit vector in the direction of a = 5i − 12j.",
+  "options": null,
+  "answer": "(5/13)i − (12/13)j",
+  "difficulty": 1,
+  "marks": 2,
+  "worked_solution": "|a| = √(25 + 144) = 13; divide a by 13.",
+  "rubric": [
+   {
+    "step": "|a| = 13",
+    "marks": 1
+   },
+   {
+    "step": "â = (5/13)i − (12/13)j",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U07-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S02"
+  ],
+  "type": "short",
+  "stem": "In ΔABC, A = 40°, B = 60° and a = 10 cm. Find b correct to two decimal places.",
+  "options": null,
+  "answer": "b ≈ 13.47 cm",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "b = a sin B / sin A = 10 × 0.8660 / 0.6428.",
+  "rubric": [
+   {
+    "step": "Apply the law of sines",
+    "marks": 1
+   },
+   {
+    "step": "b ≈ 13.47 cm",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U07-S02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U07",
+  "skill_ids": [
+   "C10-U07-S04"
+  ],
+  "type": "short",
+  "stem": "Find the area of a triangle with sides 5 cm, 6 cm and 7 cm.",
+  "options": null,
+  "answer": "6√6 ≈ 14.70 cm²",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "s = 9; area = √(9 × 4 × 3 × 2) = √216 = 6√6.",
+  "rubric": [
+   {
+    "step": "s = 9 and Hero's formula",
+    "marks": 1
+   },
+   {
+    "step": "Area = 6√6 ≈ 14.70 cm²",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U08-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U08",
+  "skill_ids": [
+   "C10-U08-S01"
+  ],
+  "type": "short",
+  "stem": "A chord of length 30 cm is drawn in a circle of radius 17 cm. Find its distance from the centre.",
+  "options": null,
+  "answer": "8 cm",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "The perpendicular bisects the chord: d = √(17² − 15²) = √64.",
+  "rubric": [
+   {
+    "step": "Half chord 15 cm and right triangle",
+    "marks": 1
+   },
+   {
+    "step": "d = 8 cm",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U09-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C10-U09-S01"
+  ],
+  "type": "short",
+  "stem": "A point P is 13 cm from the centre of a circle of radius 5 cm. Find the length of the tangent from P.",
+  "options": null,
+  "answer": "12 cm",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Tangent ⟂ radius, so PT = √(13² − 5²).",
+  "rubric": [
+   {
+    "step": "Right angle between tangent and radius",
+    "marks": 1
+   },
+   {
+    "step": "PT = 12 cm",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U09-S02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U09",
+  "skill_ids": [
+   "C10-U09-S05"
+  ],
+  "type": "short",
+  "stem": "Find the arc length and the area of a sector of radius 10 cm with central angle 72°.",
+  "options": null,
+  "answer": "Arc = 4π ≈ 12.57 cm; area = 20π ≈ 62.83 cm²",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "72° is 1/5 of a turn: arc = (1/5)(20π), area = (1/5)(100π).",
+  "rubric": [
+   {
+    "step": "Arc length 4π cm",
+    "marks": 1
+   },
+   {
+    "step": "Sector area 20π cm²",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U10-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U10",
+  "skill_ids": [
+   "C10-U10-S04"
+  ],
+  "type": "short",
+  "stem": "Explain how to draw two tangents to a circle of radius 2.5 cm that meet at an angle of 45°.",
+  "options": null,
+  "answer": "Draw radii at 135° to each other; draw perpendiculars at their ends; they meet at 45°.",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "The angle between the radii is 180° − 45° = 135°. Draw a circle, two radii OA and OB with ∠AOB = 135°, then perpendiculars to OA at A and to OB at B. They meet at P with ∠APB = 45°.",
+  "rubric": [
+   {
+    "step": "Angle between radii = 135°",
+    "marks": 1
+   },
+   {
+    "step": "Perpendiculars at A and B meet at the required angle",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U11-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C10-U11-S05"
+  ],
+  "type": "short",
+  "stem": "Find the standard deviation of 4, 8, 6, 10, 12.",
+  "options": null,
+  "answer": "√8 ≈ 2.83",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Mean 8; squared deviations 16, 0, 4, 4, 16; variance 40/5 = 8.",
+  "rubric": [
+   {
+    "step": "Mean and squared deviations",
+    "marks": 1
+   },
+   {
+    "step": "SD = √8 ≈ 2.83",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U11-S02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U11",
+  "skill_ids": [
+   "C10-U11-S02"
+  ],
+  "type": "short",
+  "stem": "Find the median and the quartiles of 3, 9, 4, 12, 7, 10, 5.",
+  "options": null,
+  "answer": "Median 7, Q₁ = 4, Q₃ = 10",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Ordered: 3, 4, 5, 7, 9, 10, 12. Median is the 4th value; Q₁ the 2nd; Q₃ the 6th.",
+  "rubric": [
+   {
+    "step": "Arrange in order",
+    "marks": 1
+   },
+   {
+    "step": "Median 7, Q₁ 4, Q₃ 10",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U12-S01",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C10-U12-S03"
+  ],
+  "type": "short",
+  "stem": "Two cards are drawn one after the other with replacement from a deck of 52. Find the probability that both are kings.",
+  "options": null,
+  "answer": "1/169",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Independent draws: (4/52)(4/52) = 1/169.",
+  "rubric": [
+   {
+    "step": "P(king) = 4/52 each draw",
+    "marks": 1
+   },
+   {
+    "step": "1/169",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ },
+ {
+  "question_id": "C10-U12-S02",
+  "curriculum_version": "PECTAA-Math10-NC2023-ExpEd-2026",
+  "class": 10,
+  "unit_id": "U12",
+  "skill_ids": [
+   "C10-U12-S01"
+  ],
+  "type": "short",
+  "stem": "Two fair dice are rolled. Find the probability that the sum is at least 10.",
+  "options": null,
+  "answer": "1/6",
+  "difficulty": 2,
+  "marks": 2,
+  "worked_solution": "Sums 10, 11, 12 occur in 3 + 2 + 1 = 6 of 36 outcomes.",
+  "rubric": [
+   {
+    "step": "Count favourable outcomes = 6",
+    "marks": 1
+   },
+   {
+    "step": "Probability 1/6",
+    "marks": 1
+   }
+  ],
+  "source": "MasteryLoop original (written against PECTAA Grade 10 learning outcomes)",
+  "status": "draft",
+  "review_note": "Answer verified by computation"
+ }
+]

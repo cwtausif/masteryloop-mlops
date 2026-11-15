@@ -1,0 +1,65 @@
+curriculum_version,class,unit_id,unit_name,skill_id,skill_name,textbook_page
+PECTAA-Math10-NC2023-ExpEd-2026,10,U01,Complex Numbers,C10-U01-S01,"Identify complex numbers, their conjugate and modulus",1
+PECTAA-Math10-NC2023-ExpEd-2026,10,U01,Complex Numbers,C10-U01-S02,"Perform addition, subtraction, multiplication and division of complex numbers",1
+PECTAA-Math10-NC2023-ExpEd-2026,10,U01,Complex Numbers,C10-U01-S03,Find the additive and multiplicative inverse of a complex number,1
+PECTAA-Math10-NC2023-ExpEd-2026,10,U01,Complex Numbers,C10-U01-S04,Apply properties of the conjugate and modulus of complex numbers,1
+PECTAA-Math10-NC2023-ExpEd-2026,10,U01,Complex Numbers,C10-U01-S05,Represent complex numbers geometrically on the Argand plane,1
+PECTAA-Math10-NC2023-ExpEd-2026,10,U01,Complex Numbers,C10-U01-S06,Find real and imaginary parts of powers and quotients of complex numbers,1
+PECTAA-Math10-NC2023-ExpEd-2026,10,U01,Complex Numbers,C10-U01-S07,Solve simultaneous linear equations with complex coefficients,1
+PECTAA-Math10-NC2023-ExpEd-2026,10,U02,Quadratic Equations and Inequalities,C10-U02-S01,"Solve quadratic equations by factorization, formula and completing the square",22
+PECTAA-Math10-NC2023-ExpEd-2026,10,U02,Quadratic Equations and Inequalities,C10-U02-S02,Find intersection points of linear and quadratic graphs with axes and each other,22
+PECTAA-Math10-NC2023-ExpEd-2026,10,U02,Quadratic Equations and Inequalities,C10-U02-S03,Sketch and interpret graphs of quadratic functions,22
+PECTAA-Math10-NC2023-ExpEd-2026,10,U02,Quadratic Equations and Inequalities,C10-U02-S04,Use relations between roots and coefficients and form equations from given roots,22
+PECTAA-Math10-NC2023-ExpEd-2026,10,U02,Quadratic Equations and Inequalities,C10-U02-S05,Use the discriminant to find the nature of roots,22
+PECTAA-Math10-NC2023-ExpEd-2026,10,U02,Quadratic Equations and Inequalities,C10-U02-S06,Solve quadratic inequalities in one unknown,22
+PECTAA-Math10-NC2023-ExpEd-2026,10,U02,Quadratic Equations and Inequalities,C10-U02-S07,Change the subject of a formula and solve fractional equations reducible to quadratics,22
+PECTAA-Math10-NC2023-ExpEd-2026,10,U02,Quadratic Equations and Inequalities,C10-U02-S08,Apply quadratic equations and inequalities to real-world problems,22
+PECTAA-Math10-NC2023-ExpEd-2026,10,U03,Matrices and Determinants,C10-U03-S01,Represent information as matrices and identify types and order of matrices,47
+PECTAA-Math10-NC2023-ExpEd-2026,10,U03,Matrices and Determinants,C10-U03-S02,"Add, subtract and multiply matrices and multiply a matrix by a scalar",47
+PECTAA-Math10-NC2023-ExpEd-2026,10,U03,Matrices and Determinants,C10-U03-S03,Evaluate the determinant and inverse of a 2-by-2 matrix,47
+PECTAA-Math10-NC2023-ExpEd-2026,10,U03,Matrices and Determinants,C10-U03-S04,Solve simultaneous linear equations by matrix inversion and Cramer's rule,47
+PECTAA-Math10-NC2023-ExpEd-2026,10,U03,Matrices and Determinants,C10-U03-S05,Apply matrices to real-world problems,47
+PECTAA-Math10-NC2023-ExpEd-2026,10,U04,Functions and Graphs,C10-U04-S01,Perform operations on functions and form composite functions,81
+PECTAA-Math10-NC2023-ExpEd-2026,10,U04,Functions and Graphs,C10-U04-S02,Find inverse functions with their domain and range,81
+PECTAA-Math10-NC2023-ExpEd-2026,10,U04,Functions and Graphs,C10-U04-S03,Plot graphs of absolute value functions,81
+PECTAA-Math10-NC2023-ExpEd-2026,10,U04,Functions and Graphs,C10-U04-S04,Solve absolute value equations and inequalities and show solutions on a number line,81
+PECTAA-Math10-NC2023-ExpEd-2026,10,U04,Functions and Graphs,C10-U04-S05,Apply functions to real-world problems,81
+PECTAA-Math10-NC2023-ExpEd-2026,10,U05,Algebraic Fractions,C10-U05-S01,Describe rational expressions and reduce them to lowest terms,97
+PECTAA-Math10-NC2023-ExpEd-2026,10,U05,Algebraic Fractions,C10-U05-S02,"Add, subtract, multiply and divide rational expressions",97
+PECTAA-Math10-NC2023-ExpEd-2026,10,U05,Algebraic Fractions,C10-U05-S03,Solve exponential and reciprocal equations reducible to quadratic form,97
+PECTAA-Math10-NC2023-ExpEd-2026,10,U05,Algebraic Fractions,C10-U05-S04,Solve equations of the form ax^2n + bx^n + c = 0 and (x+a)(x+b)(x+c)(x+d) = k,97
+PECTAA-Math10-NC2023-ExpEd-2026,10,U05,Algebraic Fractions,C10-U05-S05,Apply rational equations to real-world problems such as work and rates,97
+PECTAA-Math10-NC2023-ExpEd-2026,10,U06,Vectors in Plane,C10-U06-S01,"Represent vectors in the coordinate plane, as directed line segments and as position vectors",111
+PECTAA-Math10-NC2023-ExpEd-2026,10,U06,Vectors in Plane,C10-U06-S02,Find the magnitude of a vector and a unit vector,111
+PECTAA-Math10-NC2023-ExpEd-2026,10,U06,Vectors in Plane,C10-U06-S03,Add and subtract vectors and multiply a vector by a scalar,111
+PECTAA-Math10-NC2023-ExpEd-2026,10,U06,Vectors in Plane,C10-U06-S04,Express a vector in terms of two non-parallel vectors and identify parallel vectors,111
+PECTAA-Math10-NC2023-ExpEd-2026,10,U06,Vectors in Plane,C10-U06-S05,Solve geometrical problems using vectors,111
+PECTAA-Math10-NC2023-ExpEd-2026,10,U07,Trigonometry,C10-U07-S01,Find sine and cosine of angles between 90 and 180 degrees,125
+PECTAA-Math10-NC2023-ExpEd-2026,10,U07,Trigonometry,C10-U07-S02,Solve triangles using the law of sines,125
+PECTAA-Math10-NC2023-ExpEd-2026,10,U07,Trigonometry,C10-U07-S03,Solve triangles using the law of cosines,125
+PECTAA-Math10-NC2023-ExpEd-2026,10,U07,Trigonometry,C10-U07-S04,Find the area of any triangle,125
+PECTAA-Math10-NC2023-ExpEd-2026,10,U07,Trigonometry,C10-U07-S05,Solve simple trigonometric problems in three dimensions,125
+PECTAA-Math10-NC2023-ExpEd-2026,10,U07,Trigonometry,C10-U07-S06,Interpret and use three-figure bearings,125
+PECTAA-Math10-NC2023-ExpEd-2026,10,U08,Chords and Arcs of a Circle,C10-U08-S01,Apply the perpendicular from the centre to a chord,143
+PECTAA-Math10-NC2023-ExpEd-2026,10,U08,Chords and Arcs of a Circle,C10-U08-S02,Relate congruent chords to their distance from the centre,143
+PECTAA-Math10-NC2023-ExpEd-2026,10,U08,Chords and Arcs of a Circle,C10-U08-S03,"Relate congruent arcs, chords and central angles",143
+PECTAA-Math10-NC2023-ExpEd-2026,10,U08,Chords and Arcs of a Circle,C10-U08-S04,Use the unique circle through three non-collinear points,143
+PECTAA-Math10-NC2023-ExpEd-2026,10,U08,Chords and Arcs of a Circle,C10-U08-S05,Apply chord and arc properties to real-world problems,143
+PECTAA-Math10-NC2023-ExpEd-2026,10,U09,Tangent and Angles of a Circle,C10-U09-S01,Apply the tangent-radius right angle,155
+PECTAA-Math10-NC2023-ExpEd-2026,10,U09,Tangent and Angles of a Circle,C10-U09-S02,Apply equal tangents from an external point and touching circles,155
+PECTAA-Math10-NC2023-ExpEd-2026,10,U09,Tangent and Angles of a Circle,C10-U09-S03,Apply central and inscribed angle properties,155
+PECTAA-Math10-NC2023-ExpEd-2026,10,U09,Tangent and Angles of a Circle,C10-U09-S04,Apply properties of cyclic quadrilaterals,155
+PECTAA-Math10-NC2023-ExpEd-2026,10,U09,Tangent and Angles of a Circle,C10-U09-S05,Find arc length and area of a sector in degrees and radians,155
+PECTAA-Math10-NC2023-ExpEd-2026,10,U10,Practical Geometry of Circles,C10-U10-S01,Locate the centre of a circle and draw a circle through three points,168
+PECTAA-Math10-NC2023-ExpEd-2026,10,U10,Practical Geometry of Circles,C10-U10-S02,Complete a circle from a given arc,168
+PECTAA-Math10-NC2023-ExpEd-2026,10,U10,Practical Geometry of Circles,C10-U10-S03,Draw tangents to an arc or a circle from a given point,168
+PECTAA-Math10-NC2023-ExpEd-2026,10,U10,Practical Geometry of Circles,C10-U10-S04,Draw two tangents to a circle meeting at a given angle,168
+PECTAA-Math10-NC2023-ExpEd-2026,10,U11,Information Handling,C10-U11-S01,Construct cumulative frequency tables and ogives,176
+PECTAA-Math10-NC2023-ExpEd-2026,10,U11,Information Handling,C10-U11-S02,"Find median, quartiles, deciles, percentiles and inter-quartile range",176
+PECTAA-Math10-NC2023-ExpEd-2026,10,U11,Information Handling,C10-U11-S03,Interpret box and whisker plots,176
+PECTAA-Math10-NC2023-ExpEd-2026,10,U11,Information Handling,C10-U11-S04,"Interpret scatter diagrams, lines of best fit and correlation",176
+PECTAA-Math10-NC2023-ExpEd-2026,10,U11,Information Handling,C10-U11-S05,"Calculate range, variance and standard deviation",176
+PECTAA-Math10-NC2023-ExpEd-2026,10,U11,Information Handling,C10-U11-S06,Compare data sets using mean and standard deviation,176
+PECTAA-Math10-NC2023-ExpEd-2026,10,U12,Probability,C10-U12-S01,"Find probabilities of combined events using sample spaces, tree and Venn diagrams",196
+PECTAA-Math10-NC2023-ExpEd-2026,10,U12,Probability,C10-U12-S02,Apply the addition law for mutually exclusive events,196
+PECTAA-Math10-NC2023-ExpEd-2026,10,U12,Probability,C10-U12-S03,Apply the multiplication law for independent and dependent events,196

@@ -6,40 +6,40 @@
     "beats_baseline": true,
     "not_worse_than_production": true
   },
-  "candidate_auc": 0.7410309799494332,
-  "baseline_auc": 0.5948976559453578,
-  "production_auc_before": 0.7410309799494332,
+  "candidate_auc": 0.7301913491223678,
+  "baseline_auc": 0.5735696935778112,
+  "production_auc_before": 0.7167437919331043,
   "results": {
     "baseline": {
-      "auc": 0.5948976559453578,
-      "logloss": 0.6765026279605675,
-      "accuracy": 0.5702710254260966,
-      "train_seconds": 0.02,
-      "run_id": "a0879783a49645b498db18cf7ed53be8"
+      "auc": 0.5735696935778112,
+      "logloss": 0.6840033910278014,
+      "accuracy": 0.5590788003781043,
+      "train_seconds": 0.05,
+      "run_id": "9e83a55ee4914533a2d530e5267d41c5"
     },
     "bkt": {
-      "auc": 0.7322673870111573,
-      "logloss": 0.603172846156637,
-      "accuracy": 0.6700195585359039,
-      "train_seconds": 7.21,
-      "run_id": "ffe386af79f847ae9561e46d6b30a08a"
+      "auc": 0.7100017831643682,
+      "logloss": 0.6200641956511489,
+      "accuracy": 0.6501675689610724,
+      "train_seconds": 13.08,
+      "run_id": "c254e8b0ea7a428c8917edf9511255a0"
     },
     "pfa": {
-      "auc": 0.73212375312897,
-      "logloss": 0.6023018985419623,
-      "accuracy": 0.6666666666666666,
-      "train_seconds": 0.12,
-      "run_id": "3a976e51a9054210943a9f8454c6fa4d"
+      "auc": 0.7089340475709615,
+      "logloss": 0.6218017479350337,
+      "accuracy": 0.642863280914325,
+      "train_seconds": 0.2,
+      "run_id": "44dad86c2eb14eeb8eefb027f18d368f"
     },
     "xgboost": {
-      "auc": 0.7410309799494332,
-      "logloss": 0.5957763195037842,
-      "accuracy": 0.6750488963397597,
-      "train_seconds": 0.4,
-      "run_id": "8e76dfba3ff7445e9444aad349e15bc8"
+      "auc": 0.7301913491223678,
+      "logloss": 0.6063258051872253,
+      "accuracy": 0.6617684970353184,
+      "train_seconds": 1.77,
+      "run_id": "58a78b5327a9453184887c11df7bec09"
     }
   },
-  "data_version": "650cd8fba09b7a4e4379d4af82b2d9d1",
-  "git_commit": "e9f66c2",
-  "evaluated_at": "2026-11-14T20:24:15+00:00"
+  "data_version": "e783e591f83533b85b894b5ce3efcf97",
+  "git_commit": "3ac4b76",
+  "evaluated_at": "2026-11-15T01:14:49+00:00"
 }

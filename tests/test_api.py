@@ -73,3 +73,16 @@ def test_full_loop(client, filled_sheet, tmp_path, monkeypatch):
 
     p2 = client.post("/papers", json={"mode": "personalized", "student_id": "LOOP-1"})
     assert p2.status_code == 201
+
+
+def test_class10_board_paper(client):
+    r = client.post("/papers", json={"mode": "board", "class": 10, "seed": 1})
+    assert r.status_code == 201 and r.json["class"] == 10
+    assert sum(q["type"] == "mcq" for q in r.json["questions"]) == 15
+
+
+@pytest.mark.parametrize("body,code", [({"mode": "standard", "class": 11}, 422),
+                                       ({"mode": "board", "class": 9}, 422),
+                                       ({"mode": "standard", "class": "ten"}, 400)])
+def test_papers_rejects_bad_class(client, body, code):
+    assert client.post("/papers", json=body).status_code == code

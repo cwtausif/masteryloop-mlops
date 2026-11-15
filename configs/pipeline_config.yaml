@@ -1,12 +1,20 @@
 # MasteryLoop pipeline configuration.
 # Paths are relative to the repo root.
 
-curriculum:
-  version: "PCTB-Math9-NC2023-2025-26"
-  path: data/curriculum/class9_curriculum.csv
+# One entry per class. Every question and attempt records its curriculum_version, so a
+# textbook change creates a new version instead of silently changing old profiles.
+classes:
+  9:
+    curriculum_version: "PCTB-Math9-NC2023-2025-26"
+    curriculum_path: data/curriculum/class9_curriculum.csv
+    question_bank_path: data/question_bank/questions_class9.json
+  10:
+    curriculum_version: "PECTAA-Math10-NC2023-ExpEd-2026"
+    curriculum_path: data/curriculum/class10_curriculum.csv
+    question_bank_path: data/question_bank/questions_class10.json
+default_class: 9
 
 question_bank:
-  path: data/question_bank/questions_class9.json
   # Which review statuses the paper generator may use.
   # In production only "approved" should be allowed.
   allowed_statuses: ["approved", "draft"]
@@ -18,7 +26,7 @@ data:
   assistments_path: data/raw/skill_builder_data.csv
   processed_path: data/processed/attempts_features.parquet
   simulation:
-    n_students: 600
+    n_students: 1000   # split across classes 9 and 10
     attempts_per_student: [30, 90]
     seed: 42
 
@@ -41,6 +49,16 @@ papers:
     n_mcq: 15
     n_short: 4
     difficulty_mix: {1: 0.4, 2: 0.4, 3: 0.2}
+  # Board-style papers that follow the official pairing scheme (MCQ section and short questions).
+  board_blueprints:
+    10:
+      source: "PECTAA Grade-10 pairing scheme (textbook p. 242)"
+      # one MCQ each from units 1-8 and 10, two each from units 9, 11 and 12
+      mcq_unit_quota: {U01: 1, U02: 1, U03: 1, U04: 1, U05: 1, U06: 1, U07: 1, U08: 1,
+                       U09: 2, U10: 1, U11: 2, U12: 2}
+      # short questions: at least two from each group of units (Q2, Q3, Q4 of the scheme)
+      short_unit_groups: [[U01, U02, U03, U04], [U05, U06, U07, U08], [U09, U10, U11, U12]]
+      short_per_group: 2
 
 grading:
   mark_model_path: models/production/mark_detector.joblib

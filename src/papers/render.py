@@ -81,7 +81,7 @@ def _page_frame(c: canvas.Canvas, paper: dict, page: int, title: str) -> dict:
     qx, qy = PAGE_W - MARGIN - MARKER - 12 - qr, MARGIN + 4
     c.drawImage(_qr_img({"p": paper["paper_id"], "pg": page}), qx, _y(qy + qr), qr, qr)
     c.setFont(BOLD, 13)
-    c.drawString(MARGIN + MARKER + 14, _y(MARGIN + 18), "MasteryLoop  |  Class 9 Mathematics")
+    c.drawString(MARGIN + MARKER + 14, _y(MARGIN + 18), f"MasteryLoop  |  Class {paper.get('class', 9)} Mathematics")
     c.setFont(FONT, 9)
     c.drawString(MARGIN + MARKER + 14, _y(MARGIN + 33), f"{title}   Paper {paper['paper_id']}   Page {page + 1}")
     return {"page": page, "markers": {str(k): v for k, v in marker_centers(page).items()},

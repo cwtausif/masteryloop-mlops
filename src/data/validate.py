@@ -45,7 +45,7 @@ def validate(df: pd.DataFrame, check_curriculum: bool = True) -> dict:
         known = set(load_curriculum().skills)
         unknown = sorted(set(df["skill_id"]) - known)
         if unknown:
-            errors.append(f"{len(unknown)} skill ids not in curriculum {pipeline_cfg()['curriculum']['version']}: {unknown[:5]}")
+            errors.append(f"{len(unknown)} skill ids not in curriculum {load_curriculum().version}: {unknown[:5]}")
     acc = float(df["correct"].mean()) if len(df) else 0.0
     if not 0.2 <= acc <= 0.95:
         warnings.append(f"overall accuracy {acc:.3f} looks unusual")
