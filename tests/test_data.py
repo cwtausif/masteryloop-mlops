@@ -13,6 +13,17 @@ def test_bank_excludes_out_of_syllabus_from_papers():
     assert all(q["status"] != "out_of_syllabus" for q in load_bank())
 
 
+def test_each_class_bank_is_valid_and_covers_every_skill():
+    for level in (9, 10):
+        cur = load_curriculum(level)
+        bank = load_bank(level, usable_only=False)
+        assert validate_bank(bank, cur) == []
+        assert all(q["curriculum_version"] == cur.version for q in bank if q["status"] != "out_of_syllabus")
+    cur10 = load_curriculum(10)
+    used = {s for q in load_bank(10, usable_only=False) for s in q["skill_ids"]}
+    assert set(cur10.skills) <= used, sorted(set(cur10.skills) - used)
+
+
 def test_every_curriculum_skill_has_a_unit():
     cur = load_curriculum()
     assert len(cur.skills) >= 40

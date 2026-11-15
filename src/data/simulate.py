@@ -11,7 +11,8 @@ Generative model (hidden from the learners):
   * each skill has true BKT parameters (initial knowledge, learn rate, guess, slip)
   * theta shifts initial knowledge and learning speed
   * harder questions increase the chance of a slip
-Students sit "papers" of 10-15 questions drawn from 1-3 units, days apart.
+Each student belongs to one class (9 or 10, alternating) and sits "papers" of 10-15
+questions drawn from 1-3 units of that class, days apart.
 
   python -m src.data.simulate                      # default cohort -> data/raw/attempts_simulated.csv
   python -m src.data.simulate --cohort-shift -0.8 --out data/raw/cohort_weak.csv   # drifted cohort
@@ -40,10 +41,10 @@ def simulate(n_students: int = 600, attempts: tuple[int, int] = (30, 90), seed: 
     rng = np.random.default_rng(seed)
     bank = [q for q in load_bank(usable_only=False) if q["skill_ids"] and q["status"] != "out_of_syllabus"]
     skills = sorted({q["skill_ids"][0] for q in bank})
-    by_unit: dict[str, list[dict]] = {}
+    by_unit: dict[int, dict[str, list[dict]]] = {}  # class -> unit -> questions
     for q in bank:
-        by_unit.setdefault(q["unit_id"], []).append(q)
-    units = sorted(by_unit)
+        by_unit.setdefault(int(q["class"]), {}).setdefault(q["unit_id"], []).append(q)
+    levels = sorted(by_unit)
 
     # true per-skill parameters (fixed per skill so the dataset has learnable structure)
     srng = np.random.default_rng(7)  # same skill parameters for every cohort
@@ -54,6 +55,8 @@ def simulate(n_students: int = 600, attempts: tuple[int, int] = (30, 90), seed: 
     t0 = datetime.fromisoformat(start)
     for i in range(n_students):
         sid = f"{id_prefix}{i:04d}"
+        level = levels[i % len(levels)]  # students alternate between classes
+        units = sorted(by_unit[level])
         school = f"SCH{int(rng.integers(0, 12)):02d}"
         theta = rng.normal(cohort_shift, 1.0)
         known = {s: rng.random() < _sigmoid(true[s]["init"] + 0.9 * theta) for s in skills}
@@ -63,7 +66,7 @@ def simulate(n_students: int = 600, attempts: tuple[int, int] = (30, 90), seed: 
         while done < n_target:
             p_no += 1
             paper_units = rng.choice(units, size=min(len(units), int(rng.integers(1, 4))), replace=False)
-            pool = [q for u in paper_units for q in by_unit[u]]
+            pool = [q for u in paper_units for q in by_unit[level][u]]
             k = min(len(pool), int(rng.integers(10, 16)), n_target - done)
             for j in rng.choice(len(pool), size=k, replace=False):
                 q = pool[j]

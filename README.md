@@ -16,7 +16,7 @@ Two trained models sit inside the loop:
 | Model | Task | Candidates compared in MLflow | Current result |
 |---|---|---|---|
 | Mark detector | Is this answer bubble marked? Works for circles, ticks, crosses and fills on phone photos | ink threshold, logistic regression, MLP | 99.4% questions read correctly on 900 held-out synthetic questions |
-| Mastery model | P(student answers the next question on skill X correctly) | frequency baseline, BKT, PFA, XGBoost | XGBoost AUC 0.741 vs baseline 0.595 (simulated data) |
+| Mastery model | P(student answers the next question on skill X correctly) | frequency baseline, BKT, PFA, XGBoost | XGBoost AUC 0.730 vs baseline 0.574 (simulated data, classes 9 and 10) |
 
 Both are promoted only if they pass a quality gate (see `configs/model_params.yaml`).
 
@@ -25,7 +25,7 @@ Both are promoted only if they pass a quality gate (see `configs/model_params.ya
 ```bash
 pip install -r requirements.txt
 make pipeline        # dvc repro: simulate -> validate -> features -> train both models
-make test            # 36 tests: data, features, models, papers, grading, API
+make test            # 44 tests: data, features, models, papers, grading, API
 make serve           # API on http://localhost:5000
 python scripts/demo_loop.py --url http://localhost:5000 --student DEMO-01
 make mlflow-ui       # compare experiments at http://localhost:5001
@@ -50,8 +50,8 @@ To grade a real photo of a printed paper: `python scripts/demo_loop.py --photo s
 | GET | `/health` | Liveness, models loaded |
 | GET | `/model-info` | Model names, metrics, data version, git commit, curriculum version |
 | POST | `/predict` | `{"history": [{skill_id, correct, timestamp}], "skills": [...]}` → P(correct) per skill |
-| GET | `/students/<id>/profile` | Mastery profile from the student's stored, graded attempts |
-| POST | `/papers` | `{"mode": "standard" or "personalized", "student_id", "units", "n_mcq", "n_short"}` |
+| GET | `/students/<id>/profile` | Mastery profile from the student's stored, graded attempts (`?class=10`, otherwise inferred) |
+| POST | `/papers` | `{"mode": "standard", "board" or "personalized", "class": 9 or 10, "student_id", "units", "n_mcq", "n_short"}` |
 | GET | `/papers/<id>/paper.pdf`, `/answer_key.pdf`, `/layout` | Downloads and bubble positions |
 | POST | `/grade` | Multipart: `image`, `paper_id`, optional `student_id` → marks read, graded, stored |
 | GET | `/metrics` | Prometheus metrics (requests, latency, graded questions, scan failures) |
@@ -74,11 +74,16 @@ versioned test set.
 
 ## Data
 
-- **Curriculum:** `data/curriculum/class9_curriculum.csv`, 55 skills from the 13 units of the PCTB Class 9
-  textbook (National Curriculum 2023, 2025-26 edition). Every question and attempt carries `curriculum_version`.
-- **Question bank:** `data/question_bank/questions_class9.json`, 121 questions. 113 are drafts that a teacher
-  must approve before real use (set `allowed_statuses: ["approved"]` in production). Board-paper questions
-  from the old syllabus are kept but marked `out_of_syllabus` and never used.
+- **Curriculum:** one skill map per class, from each textbook's learning outcomes. Every question and attempt
+  carries `curriculum_version`.
+  - Class 9: `data/curriculum/class9_curriculum.csv`, 55 skills, 13 units (PCTB, National Curriculum 2023, 2025-26)
+  - Class 10: `data/curriculum/class10_curriculum.csv`, 64 skills, 12 units (PECTAA, National Curriculum 2023, experimental edition 2026)
+- **Question banks:** all questions are drafts that a teacher must approve before real use
+  (set `allowed_statuses: ["approved"]` in production).
+  - Class 9: 121 questions. Board-paper questions from the old syllabus are kept but marked `out_of_syllabus`.
+  - Class 10: 125 original questions (102 MCQ, 23 short), every skill covered, 86 answers verified by computation.
+- **Board papers:** `mode: "board"` follows the official Grade 10 pairing scheme (textbook p. 242): one MCQ each
+  from units 1-8 and 10, two each from units 9, 11 and 12, and short questions from each group of units.
 - **Attempts:** simulated for now (`src/data/simulate.py`) with known per-skill learning parameters, so the
   pipeline runs end to end and drift can be created on purpose. To use ASSISTments 2009-10, put
   `skill_builder_data.csv` in `data/raw/` and set `data.source: assistments`.
@@ -126,7 +131,7 @@ dvc.yaml            reproducible pipeline
 | Airflow + Kubeflow retraining, drift monitoring (Evidently), Grafana | Next |
 | Kubernetes (Minikube) + BentoML second serving path | Next |
 | Written-answer grading (vision LLM + rubric, teacher review) | Next |
-| Class 10 curriculum and question bank | Waiting for a readable copy of the book |
+| Class 10 curriculum, question bank, board-style papers | Done |
 
 ## Team
 

@@ -3,8 +3,8 @@
   GET  /health                       liveness + whether both models are loaded
   GET  /model-info                   versions, metrics, data version and git commit of both models
   POST /predict                      P(correct on next question) per skill from a given history
-  GET  /students/<id>/profile        mastery profile from that student's stored attempts
-  POST /papers                       generate + render a standard or personalized paper
+  GET  /students/<id>/profile        mastery profile from stored attempts (?class=9|10, else inferred)
+  POST /papers                       generate + render a standard, board or personalized paper (class 9 or 10)
   GET  /papers/<id>/<paper|answer_key>.pdf
   POST /grade                        upload a photo of the answer sheet -> marks + stored evidence
   GET  /metrics                      Prometheus metrics
@@ -33,8 +33,8 @@ from src.common.config import ROOT, model_cfg, path, pipeline_cfg
 from src.data.simulate import COLUMNS
 from src.grading.omr import AlignmentError, MarkDetector, grade, read_sheet
 from src.models.mastery import mastery_profile
-from src.papers.generator import generate_personalized, generate_standard
-from src.papers.question_bank import load_curriculum
+from src.papers.generator import board_blueprint, generate_board, generate_personalized, generate_standard
+from src.papers.question_bank import class_of_skill, classes, default_class, load_curriculum
 from src.papers.render import render_paper
 
 REQUESTS = Counter("masteryloop_requests_total", "HTTP requests", ["endpoint", "status"])
@@ -62,10 +62,11 @@ def create_app() -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = 12 * 1024 * 1024  # 12 MB photos
     cfg = pipeline_cfg()
     bands_cfg = model_cfg()["mastery_bands"]
-    curriculum = load_curriculum()
-    skills = sorted(curriculum.skills)
-    units = {s: curriculum.unit_of(s) for s in skills}
-    names = {s: curriculum.name_of(s) for s in skills}
+    curriculum = load_curriculum()  # all classes
+    levels = classes()
+    skills_by_class = {c: sorted(load_curriculum(c).skills) for c in levels}
+    units = {s: curriculum.unit_of(s) for s in curriculum.skills}
+    names = {s: curriculum.name_of(s) for s in curriculum.skills}
     state = {}
     state["mastery"], state["detector"], state["mark_meta"] = _load_models()
     papers_dir = ROOT / cfg["papers"]["output_dir"]
@@ -127,12 +128,26 @@ def create_app() -> Flask:
             abort(404, f"paper {paper_id} not found")
         return json.loads((d / "paper.json").read_text(encoding="utf-8")), d
 
+    def _class_param(value, history: pd.DataFrame | None = None) -> int:
+        """Explicit class if given; otherwise the class of the student's attempts; else the default."""
+        if value not in (None, ""):
+            try:
+                lv = int(value)
+            except (TypeError, ValueError):
+                abort(400, "class must be a number")
+            if lv not in levels:
+                abort(422, f"class must be one of {levels}")
+            return lv
+        if history is not None and len(history):
+            return class_of_skill(history["skill_id"].iloc[-1])
+        return default_class()
+
     # ---------------------------------------------------------------- endpoints
     @app.get("/health")
     def health():
         return jsonify(status="ok", mastery_model_loaded=state["mastery"] is not None,
                        mark_detector=state["mark_meta"].get("name", state["detector"].name),
-                       curriculum_version=curriculum.version)
+                       classes=levels, curriculum_version=curriculum.version)
 
     @app.get("/model-info")
     def model_info():
@@ -148,7 +163,7 @@ def create_app() -> Flask:
     def predict():
         body = request.get_json(silent=True) or {}
         hist = _history_frame(body.get("history", []))
-        want = body.get("skills") or sorted(set(hist["skill_id"])) or skills
+        want = body.get("skills") or sorted(set(hist["skill_id"])) or skills_by_class[_class_param(body.get("class"))]
         unknown = [s for s in want if s not in curriculum.skills]
         if unknown:
             abort(422, f"unknown skill ids: {unknown[:5]}")
@@ -160,12 +175,15 @@ def create_app() -> Flask:
     @app.get("/students/<student_id>/profile")
     def profile(student_id):
         hist = _stored_history(student_id)
+        lv = _class_param(request.args.get("class"), hist)
+        hist = hist[hist["skill_id"].map(class_of_skill) == lv] if len(hist) else hist
+        skills = skills_by_class[lv]
         prof = mastery_profile(_model(), hist, skills, bands_cfg, names, units)
         PREDICTIONS.inc(len(skills))
         summary = {b: sum(v["band"] == b for v in prof.values())
                    for b in ("weak", "developing", "strong", "insufficient_evidence")}
         weakest = sorted((s for s in prof if prof[s]["band"] == "weak"), key=lambda s: prof[s]["p_correct"])
-        return jsonify(student_id=student_id, attempts=int(len(hist)), summary=summary,
+        return jsonify(student_id=student_id, **{"class": lv}, attempts=int(len(hist)), summary=summary,
                        weakest_skills=[{"skill_id": s, **prof[s]} for s in weakest[:10]], profile=prof)
 
     @app.post("/papers")
@@ -177,17 +195,26 @@ def create_app() -> Flask:
         if mode == "personalized":
             if not sid:
                 abort(400, "personalized papers need a student_id")
-            prof = mastery_profile(_model(), _stored_history(sid), skills, bands_cfg, None, units)
-            paper = generate_personalized(prof, n_mcq, n_short, body.get("seed"), sid)
+            hist = _stored_history(sid)
+            lv = _class_param(body.get("class"), hist)
+            hist = hist[hist["skill_id"].map(class_of_skill) == lv] if len(hist) else hist
+            prof = mastery_profile(_model(), hist, skills_by_class[lv], bands_cfg, None, units)
+            paper = generate_personalized(prof, n_mcq, n_short, body.get("seed"), sid, class_level=lv)
         elif mode == "standard":
-            paper = generate_standard(body.get("units"), n_mcq, n_short, body.get("seed"), sid)
+            lv = _class_param(body.get("class"))
+            paper = generate_standard(body.get("units"), n_mcq, n_short, body.get("seed"), sid, class_level=lv)
+        elif mode == "board":
+            lv = _class_param(body.get("class"))
+            if board_blueprint(lv) is None:
+                abort(422, f"no board blueprint configured for class {lv}")
+            paper = generate_board(lv, body.get("seed"), sid)
         else:
-            abort(400, "mode must be 'standard' or 'personalized'")
+            abort(400, "mode must be 'standard', 'board' or 'personalized'")
         if not paper["questions"]:
             abort(422, "no questions match that request")
         info = render_paper(paper, papers_dir)
         base = f"/papers/{info['paper_id']}"
-        return jsonify(paper_id=info["paper_id"], mode=mode, student_id=sid,
+        return jsonify(paper_id=info["paper_id"], mode=mode, student_id=sid, **{"class": lv},
                        questions=[{"number": q["number"], "type": q["type"], "question_id": q["question_id"],
                                    "skills": q["skill_ids"], "reason": q["reason"]} for q in paper["questions"]],
                        paper_pdf=f"{base}/paper.pdf", answer_key_pdf=f"{base}/answer_key.pdf"), 201

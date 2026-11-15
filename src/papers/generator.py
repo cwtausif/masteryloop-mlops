@@ -1,8 +1,10 @@
 """Select questions for a paper.
 
-Two modes:
+Three modes (each for one class, 9 or 10):
   standard      Blueprint-driven: chosen units, question counts and difficulty mix,
                 spread across as many skills as possible.
+  board         Follows the official board pairing scheme for that class (MCQs per unit,
+                short questions per group of units).
   personalized  Uses a student's mastery profile: most questions target weak skills,
                 some target developing skills, and a few re-check strong skills so we
                 don't overfit to one bad attempt.
@@ -18,7 +20,7 @@ from collections import defaultdict
 from datetime import UTC, datetime
 
 from src.common.config import pipeline_cfg
-from src.papers.question_bank import load_bank, load_curriculum
+from src.papers.question_bank import class_of_skill, default_class, load_bank, load_curriculum
 
 PERSONALIZED_SPLIT = {"weak": 0.6, "developing": 0.25, "retention": 0.15}
 
@@ -67,15 +69,47 @@ def _finalize(questions: list[dict], rng: random.Random, reasons: dict) -> list[
 
 
 def generate_standard(units: list[str] | None = None, n_mcq: int | None = None, n_short: int | None = None,
-                      seed: int | None = None, student_id: str | None = None, exclude: set | None = None) -> dict:
+                      seed: int | None = None, student_id: str | None = None, exclude: set | None = None,
+                      class_level: int | None = None) -> dict:
+    class_level = class_level or default_class()
     bp = pipeline_cfg()["papers"]["default_blueprint"]
     n_mcq = bp["n_mcq"] if n_mcq is None else n_mcq
     n_short = bp["n_short"] if n_short is None else n_short
     rng = random.Random(seed)
-    bank = [q for q in load_bank() if (not units or q["unit_id"] in units) and q["question_id"] not in (exclude or set())]
+    bank = [q for q in load_bank(class_level)
+            if (not units or q["unit_id"] in units) and q["question_id"] not in (exclude or set())]
     mcq = _spread_pick([q for q in bank if q["type"] == "mcq"], n_mcq, rng, bp.get("difficulty_mix"))
     short = _spread_pick([q for q in bank if q["type"] == "short"], n_short, rng)
-    return _paper("standard", student_id, _finalize(mcq + short, rng, {}), {"units": units or "all"})
+    return _paper("standard", student_id, _finalize(mcq + short, rng, {}), {"units": units or "all"}, class_level)
+
+
+def board_blueprint(class_level: int) -> dict | None:
+    return (pipeline_cfg()["papers"].get("board_blueprints") or {}).get(class_level)
+
+
+def generate_board(class_level: int, seed: int | None = None, student_id: str | None = None,
+                   exclude: set | None = None) -> dict:
+    """Follow the official pairing scheme: MCQs per unit, short questions per group of units."""
+    bp = board_blueprint(class_level)
+    if bp is None:
+        raise ValueError(f"no board blueprint configured for class {class_level}")
+    rng = random.Random(seed)
+    bank = [q for q in load_bank(class_level) if q["question_id"] not in (exclude or set())]
+    picked, missing = [], []
+    for unit, k in bp["mcq_unit_quota"].items():
+        got = _spread_pick([q for q in bank if q["type"] == "mcq" and q["unit_id"] == unit], k, rng)
+        if len(got) < k:
+            missing.append(f"{unit}: {len(got)}/{k} MCQs")
+        picked += got
+    for group in bp.get("short_unit_groups", []):
+        k = bp.get("short_per_group", 2)
+        got = _spread_pick([q for q in bank if q["type"] == "short" and q["unit_id"] in group], k, rng)
+        if len(got) < k:
+            missing.append(f"{'-'.join(group)}: {len(got)}/{k} short")
+        picked += got
+    reasons = {q["question_id"]: "board_blueprint" for q in picked}
+    return _paper("board", student_id, _finalize(picked, rng, reasons),
+                  {"blueprint": bp.get("source"), "shortfalls": missing}, class_level)
 
 
 def _band_skills(profile: dict, cfg_bands: dict) -> dict:
@@ -87,13 +121,19 @@ def _band_skills(profile: dict, cfg_bands: dict) -> dict:
 
 
 def generate_personalized(profile: dict, n_mcq: int | None = None, n_short: int | None = None,
-                          seed: int | None = None, student_id: str | None = None, exclude: set | None = None) -> dict:
-    """profile comes from the mastery model: skill_id -> {"p_correct", "band"}."""
+                          seed: int | None = None, student_id: str | None = None, exclude: set | None = None,
+                          class_level: int | None = None) -> dict:
+    """profile comes from the mastery model: skill_id -> {"p_correct", "band"}.
+    The class is taken from the profile's skill ids unless given."""
+    if class_level is None:
+        found = {class_of_skill(s) for s in profile}
+        class_level = found.pop() if len(found) == 1 else default_class()
+    profile = {s: v for s, v in profile.items() if class_of_skill(s) == class_level}
     bp = pipeline_cfg()["papers"]["default_blueprint"]
     n_mcq = bp["n_mcq"] if n_mcq is None else n_mcq
     n_short = bp["n_short"] if n_short is None else n_short
     rng = random.Random(seed)
-    bank = [q for q in load_bank() if q["question_id"] not in (exclude or set())]
+    bank = [q for q in load_bank(class_level) if q["question_id"] not in (exclude or set())]
     groups = _band_skills(profile, {})
     weak, developing, strong = groups.get("weak", []), groups.get("developing", []), groups.get("strong", [])
     unknown = groups.get("insufficient_evidence", [])
@@ -123,17 +163,18 @@ def generate_personalized(profile: dict, n_mcq: int | None = None, n_short: int 
             chosen += _spread_pick(rest, n - len(chosen), rng)
         picked += chosen
     return _paper("personalized", student_id, _finalize(picked, rng, reasons),
-                  {"weak_skills": weak, "developing_skills": developing})
+                  {"weak_skills": weak, "developing_skills": developing}, class_level)
 
 
-def _paper(mode: str, student_id: str | None, questions: list[dict], meta: dict) -> dict:
-    cur = load_curriculum()
+def _paper(mode: str, student_id: str | None, questions: list[dict], meta: dict, class_level: int) -> dict:
+    cur = load_curriculum(class_level)
     for q in questions:
         q["skill_names"] = [cur.name_of(s) for s in q["skill_ids"]]
     return {
         "paper_id": _new_paper_id(),
         "student_id": student_id,
         "mode": mode,
+        "class": class_level,
         "curriculum_version": cur.version,
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "meta": meta,

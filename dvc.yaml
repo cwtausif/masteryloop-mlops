@@ -6,10 +6,11 @@ stages:
     cmd: python -m src.data.simulate
     deps:
       - src/data/simulate.py
-      - data/question_bank/questions_class9.json
+      - data/question_bank
     params:
       - configs/pipeline_config.yaml:
           - data.simulation
+          - classes
     outs:
       - data/raw/attempts_simulated.csv
 
@@ -18,7 +19,7 @@ stages:
     deps:
       - src/data/validate.py
       - data/raw/attempts_simulated.csv
-      - data/curriculum/class9_curriculum.csv
+      - data/curriculum
     metrics:
       - reports/data_validation.json:
           cache: false

@@ -28,6 +28,7 @@ from sklearn.model_selection import GroupShuffleSplit
 from src.common.config import ROOT, model_cfg, path, pipeline_cfg, tracking_uri
 from src.models.mastery import build
 from src.models.pyfunc import MasteryPyfunc
+from src.papers.question_bank import load_curriculum
 
 REGISTRY_NAME = "masteryloop-mastery"
 PROD = "models/production/mastery_model.joblib"
@@ -87,7 +88,7 @@ def main() -> dict:
                                "n_train_rows": len(train), "n_test_rows": len(test),
                                "n_train_students": train.student_id.nunique(),
                                "data_source": cfg["data"]["source"], "data_version": dversion,
-                               "git_commit": commit, "curriculum_version": cfg["curriculum"]["version"]})
+                               "git_commit": commit, "curriculum_version": load_curriculum().version})
             mlflow.log_metrics(metrics)
             tmp = path(f"artifacts/models/{name}.joblib")
             joblib.dump(model, tmp)
@@ -123,7 +124,7 @@ def main() -> dict:
         if prod_path.exists():
             shutil.copy(prod_path, path(PREV))
         joblib.dump({"model": fitted[best], "name": best, "metrics": results[best], "data_version": dversion,
-                     "git_commit": commit, "curriculum_version": cfg["curriculum"]["version"],
+                     "git_commit": commit, "curriculum_version": load_curriculum().version,
                      "trained_at": report["evaluated_at"]}, path(PROD))
         try:  # MLflow Model Registry: new version, alias "champion" points at production
             mv = mlflow.register_model(f"runs:/{results[best]['run_id']}/{best}", REGISTRY_NAME)

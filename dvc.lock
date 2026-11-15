@@ -3,18 +3,28 @@ stages:
   simulate:
     cmd: python -m src.data.simulate
     deps:
-    - path: data/question_bank/questions_class9.json
+    - path: data/question_bank
       hash: md5
-      md5: 13be87bad220e55922ccc1ddad36da58
-      size: 71049
+      md5: a983260c38a21601673d7b45d2009c6b.dir
+      size: 151247
+      nfiles: 2
     - path: src/data/simulate.py
       hash: md5
-      md5: 5eff6259db5eda685193574d3e19f606
-      size: 5855
+      md5: 54bd9283880d0097a7b8481bd68f0923
+      size: 6120
     params:
       configs/pipeline_config.yaml:
+        classes:
+          9:
+            curriculum_version: PCTB-Math9-NC2023-2025-26
+            curriculum_path: data/curriculum/class9_curriculum.csv
+            question_bank_path: data/question_bank/questions_class9.json
+          10:
+            curriculum_version: PECTAA-Math10-NC2023-ExpEd-2026
+            curriculum_path: data/curriculum/class10_curriculum.csv
+            question_bank_path: data/question_bank/questions_class10.json
         data.simulation:
-          n_students: 600
+          n_students: 1000
           attempts_per_student:
           - 30
           - 90
@@ -22,39 +32,40 @@ stages:
     outs:
     - path: data/raw/attempts_simulated.csv
       hash: md5
-      md5: 662720edfa1f2cc119bf1c42f9685997
-      size: 2574786
+      md5: d576a0aa62f6df0e31ab8eb779257c13
+      size: 4305157
   validate:
     cmd: python -m src.data.validate
     deps:
-    - path: data/curriculum/class9_curriculum.csv
+    - path: data/curriculum
       hash: md5
-      md5: f12dc5cdb44856739beaf3ce7a016f81
-      size: 6571
+      md5: 8777db5a4f9b53ee651e12084de86900.dir
+      size: 15393
+      nfiles: 2
     - path: data/raw/attempts_simulated.csv
       hash: md5
-      md5: 662720edfa1f2cc119bf1c42f9685997
-      size: 2574786
+      md5: d576a0aa62f6df0e31ab8eb779257c13
+      size: 4305157
     - path: src/data/validate.py
       hash: md5
-      md5: bbc86b2de090954a1b78833b3ab88fa0
-      size: 2897
+      md5: a5b1c45c3d639f88d2b1cb1fb515452f
+      size: 2883
     outs:
     - path: reports/data_validation.json
       hash: md5
-      md5: cd814ddd0f00f51ff0c58910c4d892b4
-      size: 167
+      md5: 1a06bdaad6b4ecaf7ba635d96ff485dc
+      size: 169
   features:
     cmd: python -m src.features.build
     deps:
     - path: data/raw/attempts_simulated.csv
       hash: md5
-      md5: 662720edfa1f2cc119bf1c42f9685997
-      size: 2574786
+      md5: d576a0aa62f6df0e31ab8eb779257c13
+      size: 4305157
     - path: reports/data_validation.json
       hash: md5
-      md5: cd814ddd0f00f51ff0c58910c4d892b4
-      size: 167
+      md5: 1a06bdaad6b4ecaf7ba635d96ff485dc
+      size: 169
     - path: src/features/build.py
       hash: md5
       md5: b62bd7ed1e2577f44407cb0549b24fb7
@@ -62,24 +73,24 @@ stages:
     outs:
     - path: data/processed/attempts_features.parquet
       hash: md5
-      md5: 650cd8fba09b7a4e4379d4af82b2d9d1
-      size: 401734
+      md5: e783e591f83533b85b894b5ce3efcf97
+      size: 650871
     - path: data/processed/student_skill_features.parquet
       hash: md5
-      md5: 6ca137f93f73ba6d5c28f3ea9d38b9ea
-      size: 110051
+      md5: 8c23a437db67bbac1ccd6f9c686ae00e
+      size: 185744
   train_mastery:
     cmd: python -m src.models.train
     deps:
     - path: data/processed/attempts_features.parquet
       hash: md5
-      md5: 650cd8fba09b7a4e4379d4af82b2d9d1
-      size: 401734
+      md5: e783e591f83533b85b894b5ce3efcf97
+      size: 650871
     - path: src/models
       hash: md5
-      md5: 5bd60a2b3d734bff9097a07ef79be32d.dir
-      size: 48724
-      nfiles: 8
+      md5: 440e5f493a4652139f139c09c0810704.dir
+      size: 16965
+      nfiles: 4
     params:
       configs/model_params.yaml:
         models:
@@ -100,12 +111,12 @@ stages:
     outs:
     - path: models/production/mastery_model.joblib
       hash: md5
-      md5: b6035ad40005c474b5891f5a491a4fe6
-      size: 492745
+      md5: 7ee9ae3e4445d10c6d0457cb3edee0f8
+      size: 508257
     - path: reports/mastery_evaluation.json
       hash: md5
-      md5: 9e42530a6ae76b485cd9e79cb80ae0a1
-      size: 1261
+      md5: 30746908a18de039739361b92b80ea8f
+      size: 1265
   mark_data:
     cmd: python -m src.grading.train_marks --make-data
     deps:
@@ -119,8 +130,8 @@ stages:
       size: 6035
     - path: src/papers/render.py
       hash: md5
-      md5: 0bd7181d193f9cb9afb862ea007b10a4
-      size: 10606
+      md5: c8c26824d88518a1e261961bbad0b187
+      size: 10629
     outs:
     - path: data/processed/mark_crops.npz
       hash: md5
@@ -146,9 +157,9 @@ stages:
     outs:
     - path: models/production/mark_detector.joblib
       hash: md5
-      md5: dfaa2371754c568d16d230298782f588
+      md5: 419478e088be8255c697f74836a1201f
       size: 8790
     - path: reports/mark_detector_evaluation.json
       hash: md5
-      md5: 1345f2a3611623927428e2390f024686
-      size: 627
+      md5: ef0a2b9246cb6487298f77f87a1d4753
+      size: 628

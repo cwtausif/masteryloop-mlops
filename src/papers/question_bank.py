@@ -1,4 +1,4 @@
-"""Load and validate the curriculum map and question bank."""
+"""Load and validate the curriculum maps and question banks (one per class)."""
 from __future__ import annotations
 
 import csv
@@ -15,7 +15,7 @@ REQUIRED = ["question_id", "curriculum_version", "unit_id", "skill_ids", "type",
 @dataclass
 class Curriculum:
     version: str
-    skills: dict  # skill_id -> row
+    skills: dict  # skill_id -> row (each row carries its own curriculum_version and class)
 
     def unit_of(self, skill_id: str) -> str:
         return self.skills[skill_id]["unit_id"]
@@ -24,11 +24,36 @@ class Curriculum:
         return self.skills[skill_id]["skill_name"]
 
 
-def load_curriculum(path: str | None = None) -> Curriculum:
-    cfg = pipeline_cfg()["curriculum"]
-    with open(ROOT / (path or cfg["path"]), encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    return Curriculum(version=cfg["version"], skills={r["skill_id"]: r for r in rows})
+def classes() -> list[int]:
+    return sorted(int(c) for c in pipeline_cfg()["classes"])
+
+
+def default_class() -> int:
+    return int(pipeline_cfg().get("default_class", classes()[0]))
+
+
+def class_of_skill(skill_id: str) -> int:
+    """Skill ids look like C9-U01-S01 or C10-U03-S02."""
+    return int(skill_id.split("-")[0][1:])
+
+
+def _class_cfg(class_level: int) -> dict:
+    cfg = pipeline_cfg()["classes"]
+    if class_level not in cfg:
+        raise ValueError(f"unknown class {class_level}; configured classes are {classes()}")
+    return cfg[class_level]
+
+
+def load_curriculum(class_level: int | None = None) -> Curriculum:
+    """One class, or all configured classes combined when class_level is None."""
+    levels = [class_level] if class_level is not None else classes()
+    skills, versions = {}, []
+    for lv in levels:
+        c = _class_cfg(lv)
+        with open(ROOT / c["curriculum_path"], encoding="utf-8") as f:
+            skills.update({r["skill_id"]: r for r in csv.DictReader(f)})
+        versions.append(c["curriculum_version"])
+    return Curriculum(version="+".join(versions), skills=skills)
 
 
 def validate_bank(bank: list[dict], curriculum: Curriculum) -> list[str]:
@@ -46,13 +71,13 @@ def validate_bank(bank: list[dict], curriculum: Curriculum) -> list[str]:
             errors.append(f"{qid}: invalid status {q.get('status')}")
         if q.get("status") == "out_of_syllabus":
             continue
-        if q.get("curriculum_version") != curriculum.version:
-            errors.append(f"{qid}: curriculum_version mismatch")
         if not q.get("skill_ids"):
             errors.append(f"{qid}: no skill tags")
         for s in q.get("skill_ids", []):
             if s not in curriculum.skills:
                 errors.append(f"{qid}: unknown skill {s}")
+            elif q.get("curriculum_version") != curriculum.skills[s]["curriculum_version"]:
+                errors.append(f"{qid}: curriculum_version mismatch for skill {s}")
         if q.get("type") == "mcq":
             opts = q.get("options") or {}
             if sorted(opts) != ["A", "B", "C", "D"]:
@@ -64,11 +89,14 @@ def validate_bank(bank: list[dict], curriculum: Curriculum) -> list[str]:
     return errors
 
 
-def load_bank(path: str | None = None, usable_only: bool = True) -> list[dict]:
-    cfg = pipeline_cfg()["question_bank"]
-    with open(ROOT / (path or cfg["path"]), encoding="utf-8") as f:
-        bank = json.load(f)
+def load_bank(class_level: int | None = None, usable_only: bool = True) -> list[dict]:
+    """Questions for one class, or every class when class_level is None."""
+    levels = [class_level] if class_level is not None else classes()
+    bank = []
+    for lv in levels:
+        with open(ROOT / _class_cfg(lv)["question_bank_path"], encoding="utf-8") as f:
+            bank += json.load(f)
     if usable_only:
-        allowed = set(cfg["allowed_statuses"])
+        allowed = set(pipeline_cfg()["question_bank"]["allowed_statuses"])
         bank = [q for q in bank if q["status"] in allowed]
     return bank
