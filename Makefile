@@ -1,4 +1,5 @@
-.PHONY: install pipeline pipeline-quick test lint serve docker-build docker-run rollback drift-demo
+.PHONY: install pipeline pipeline-quick test lint serve docker-build docker-run rollback drift-demo \
+	stack-up stack-down monitor k8s-up k8s-down
 
 export MLFLOW_DISABLE_AGENT_HINT=1
 
@@ -38,3 +39,22 @@ rollback:            ## restore the previous production mastery model
 
 mlflow-ui:
 	mlflow ui --backend-store-uri sqlite:///mlflow.db -p 5001
+
+stack-up:            ## API + MLflow + Prometheus + Alertmanager + Grafana
+	docker compose up -d --build
+
+stack-down:
+	docker compose down
+
+monitor:             ## drift + live performance check -> reports/monitoring.json
+	python -m src.monitoring.monitor
+
+drift-demo:          ## simulate a weaker cohort as live data, then run the monitor
+	python -m src.data.simulate --n-students 200 --seed 102 --prefix W --cohort-shift -1.2 --out data/live/attempts_live.csv
+	python -m src.monitoring.monitor
+
+k8s-up:              ## Docker Desktop Kubernetes: namespace, 3 replicas, service on localhost:8080
+	kubectl apply -f k8s/namespace.yaml -f k8s/api-deployment.yaml -f k8s/api-service.yaml
+
+k8s-down:
+	kubectl delete namespace masteryloop

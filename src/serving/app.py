@@ -8,7 +8,8 @@
   POST /papers                       generate + render a standard, board or personalized paper (class 9 or 10)
   GET  /papers/<id>/<paper|answer_key>.pdf
   POST /grade                        upload a photo of the answer sheet -> marks + stored evidence
-  GET  /metrics                      Prometheus metrics
+  GET  /metrics                      Prometheus metrics (requests, latency, model version, drift, live AUC)
+  POST /hooks/alertmanager           Alertmanager webhook: firing retrain alerts trigger the Airflow retraining DAG
 
 The loop: /papers -> student writes -> /grade stores evidence -> /profile -> /papers (personalized).
 
@@ -28,7 +29,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from flask import Flask, abort, jsonify, request, send_file
-from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, Info, generate_latest
 
 from src.common.config import ROOT, model_cfg, path, pipeline_cfg
 from src.data.simulate import COLUMNS
@@ -41,8 +42,17 @@ from src.papers.render import render_paper
 REQUESTS = Counter("masteryloop_requests_total", "HTTP requests", ["endpoint", "status"])
 LATENCY = Histogram("masteryloop_request_seconds", "Request latency", ["endpoint"])
 GRADED = Counter("masteryloop_graded_questions_total", "MCQ questions read from scans", ["status"])
-PREDICTIONS = Counter("masteryloop_predictions_total", "Skill-level mastery predictions")
+PREDICTIONS = Counter("masteryloop_predictions_total", "Skill-level mastery predictions", ["model", "source"])
 SCAN_FAILURES = Counter("masteryloop_scan_failures_total", "Scans that could not be read", ["reason"])
+REJECTED = Counter("masteryloop_rejected_requests_total", "Requests rejected by input validation", ["endpoint", "code"])
+MODEL_INFO = Info("masteryloop_model", "Production mastery model in this process")
+UP = Gauge("masteryloop_model_loaded", "1 if the production mastery model is loaded")
+DRIFT = Gauge("masteryloop_drift_detected", "1 if the last monitoring run found input drift")
+DRIFT_SCORE = Gauge("masteryloop_drift_score", "Largest drift statistic from the last monitoring run")
+LIVE_AUC = Gauge("masteryloop_live_auc", "AUC of the production model on graded live attempts")
+LIVE_ROWS = Gauge("masteryloop_monitor_live_rows", "Live attempts covered by the last monitoring run")
+DQ_FAIL = Gauge("masteryloop_data_quality_failed", "1 if live data failed validation in the last monitoring run")
+RETRAIN_REQ = Counter("masteryloop_retrain_requests_total", "Retraining requests received from alerts", ["result"])
 
 ALLOWED_IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 LIVE_ATTEMPTS = "data/live/attempts_live.csv"
@@ -70,6 +80,9 @@ def create_app() -> Flask:
     names = {s: curriculum.name_of(s) for s in curriculum.skills}
     state = {}
     state["mastery"], state["detector"], state["mark_meta"] = _load_models()
+    m = state["mastery"] or {}
+    UP.set(1 if m else 0)
+    MODEL_INFO.info({k: str(m.get(k, "none")) for k in ("name", "trained_at", "data_version", "git_commit")})
     papers_dir = ROOT / cfg["papers"]["output_dir"]
     api_key = os.environ.get("MASTERYLOOP_API_KEY")
 
@@ -77,7 +90,8 @@ def create_app() -> Flask:
     @app.before_request
     def _start():
         request._t0 = time.time()
-        if api_key and request.method == "POST" and request.headers.get("X-API-Key") != api_key:
+        if api_key and request.method == "POST" and request.headers.get("X-API-Key") != api_key \
+                and request.headers.get("Authorization") != f"Bearer {api_key}":
             abort(401, "missing or wrong X-API-Key")
 
     @app.after_request
@@ -94,7 +108,10 @@ def create_app() -> Flask:
     @app.errorhandler(422)
     @app.errorhandler(503)
     def _err(e):
-        return jsonify(error=getattr(e, "description", str(e))), getattr(e, "code", 500)
+        code = getattr(e, "code", 500)
+        if code in (400, 413, 422):
+            REJECTED.labels(request.url_rule.rule if request.url_rule else "unknown", code).inc()
+        return jsonify(error=getattr(e, "description", str(e))), code
 
     def _model():
         if state["mastery"] is None:
@@ -200,7 +217,7 @@ def create_app() -> Flask:
                 abort(422, f"unknown skill ids: {unknown[:5]}")
             p = _model().predict_next(hist, want, difficulty=int(body.get("difficulty", 2)), units=units)
             source = "history"
-        PREDICTIONS.inc(len(want))
+        PREDICTIONS.labels(state["mastery"]["name"], source).inc(len(want))
         return jsonify(predictions={s: round(float(v), 4) for s, v in p.items()},
                        model=state["mastery"]["name"], source=source)
 
@@ -221,7 +238,7 @@ def create_app() -> Flask:
         hist = hist[hist["skill_id"].map(class_of_skill) == lv] if len(hist) else hist
         skills = skills_by_class[lv]
         prof = mastery_profile(_model(), hist, skills, bands_cfg, names, units)
-        PREDICTIONS.inc(len(skills))
+        PREDICTIONS.labels(state["mastery"]["name"], "profile").inc(len(skills))
         summary = {b: sum(v["band"] == b for v in prof.values())
                    for b in ("weak", "developing", "strong", "insufficient_evidence")}
         weakest = sorted((s for s in prof if prof[s]["band"] == "weak"), key=lambda s: prof[s]["p_correct"])
@@ -315,7 +332,32 @@ def create_app() -> Flask:
 
     @app.get("/metrics")
     def metrics():
+        rep_file = ROOT / "reports" / "monitoring.json"
+        if rep_file.exists():  # written by src.monitoring.monitor (Airflow runs it on a schedule)
+            try:
+                rep = json.loads(rep_file.read_text(encoding="utf-8"))
+                DRIFT.set(1 if rep.get("drift_detected") else 0)
+                DRIFT_SCORE.set(float(rep.get("drift_score", 0)))
+                LIVE_ROWS.set(int(rep.get("rows_live", 0)))
+                DQ_FAIL.set(0 if rep.get("data_quality", {}).get("passed", True) else 1)
+                auc = (rep.get("performance") or {}).get("live_auc")
+                if auc is not None:
+                    LIVE_AUC.set(float(auc))
+            except (ValueError, OSError):
+                pass
         return generate_latest(), 200, {"Content-Type": CONTENT_TYPE_LATEST}
+
+    @app.post("/hooks/alertmanager")
+    def alertmanager_hook():
+        """Alertmanager webhook. Firing alerts labelled action=retrain start the retraining DAG."""
+        from src.monitoring.retrain_trigger import handle_alerts
+
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict) or not isinstance(body.get("alerts"), list):
+            abort(400, "expected an Alertmanager webhook payload")
+        result = handle_alerts(body["alerts"])
+        RETRAIN_REQ.labels(result["result"]).inc()
+        return jsonify(result), 202 if result["result"] == "triggered" else 200
 
     return app
 

@@ -44,6 +44,26 @@ jobs:
             reports/
             models/production/
 
+  config-checks:
+    name: Validate Compose, Kubernetes and monitoring config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Docker Compose file
+        run: docker compose config -q
+      - name: Prometheus config and alert rules (promtool)
+        run: >
+          docker run --rm -v "$PWD/monitoring/prometheus:/etc/prometheus:ro" --entrypoint promtool
+          prom/prometheus:v2.55.1 check config /etc/prometheus/prometheus.yml
+      - name: Alertmanager config (amtool)
+        run: >
+          docker run --rm -v "$PWD/monitoring/alertmanager:/etc/alertmanager:ro" --entrypoint amtool
+          prom/alertmanager:v0.27.0 check-config /etc/alertmanager/alertmanager.yml
+      - name: Kubernetes manifests (kubeconform)
+        run: >
+          docker run --rm -v "$PWD/k8s:/k8s:ro" ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary
+          /k8s/namespace.yaml /k8s/api-deployment.yaml /k8s/api-service.yaml /k8s/api-hpa.yaml
+
   build-image:
     name: Build and smoke-test Docker image
     needs: quality-gates

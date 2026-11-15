@@ -1,0 +1,17 @@
+route:
+  receiver: default
+  group_by: [alertname]
+  group_wait: 30s
+  repeat_interval: 4h
+  routes:
+    # model alerts that should start retraining go to the API hook, which calls Airflow
+    - matchers: ['action="retrain"']
+      receiver: retrain-webhook
+      repeat_interval: 12h
+
+receivers:
+  - name: default          # visible in the Alertmanager UI; add email or Slack here if needed
+  - name: retrain-webhook
+    webhook_configs:
+      - url: http://api:5000/hooks/alertmanager
+        send_resolved: false

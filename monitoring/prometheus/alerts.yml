@@ -1,0 +1,55 @@
+groups:
+  - name: masteryloop-service
+    rules:
+      - alert: MasteryLoopApiDown
+        expr: up{job="masteryloop-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "MasteryLoop API is not responding"
+          runbook: "docker compose logs api; check /health; roll back the last image if a deploy just happened"
+      - alert: MasteryLoopHighErrorRate
+        expr: |
+          sum(rate(masteryloop_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum(rate(masteryloop_requests_total[5m])), 1e-9) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 5% of API requests are failing"
+          runbook: "Check API logs for tracebacks; compare with the model and image deployed (masteryloop_model_info)"
+      - alert: MasteryLoopHighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(masteryloop_request_seconds_bucket[5m]))) > 2
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "95th percentile latency above 2 s"
+          runbook: "Usually /grade with large photos; check CPU, scale replicas"
+      - alert: MasteryLoopScanFailures
+        expr: increase(masteryloop_scan_failures_total[1h]) > 10
+        labels: {severity: warning}
+        annotations:
+          summary: "Many answer-sheet photos could not be read in the last hour"
+          runbook: "Look at recent failed photos; a new phone camera or paper layout may need new training data"
+
+  - name: masteryloop-model
+    rules:
+      - alert: MasteryLoopInputDrift
+        expr: masteryloop_drift_detected == 1
+        for: 1m
+        labels: {severity: warning, action: retrain}
+        annotations:
+          summary: "Live student data has drifted from the training data"
+          runbook: "Open reports/monitoring.json; Alertmanager triggers the Airflow retraining DAG"
+      - alert: MasteryLoopLivePerformanceDrop
+        expr: masteryloop_live_auc < 0.65 and masteryloop_monitor_live_rows > 100
+        for: 5m
+        labels: {severity: warning, action: retrain}
+        annotations:
+          summary: "Production model AUC on graded live answers fell below the 0.65 gate"
+          runbook: "Check data quality first, then let the retraining DAG run; promotion still needs the quality gate"
+      - alert: MasteryLoopLiveDataQuality
+        expr: masteryloop_data_quality_failed == 1
+        labels: {severity: warning}
+        annotations:
+          summary: "Graded live data failed validation"
+          runbook: "Inspect reports/monitoring.json data_quality.errors before retraining on this data"

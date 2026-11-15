@@ -100,6 +100,59 @@ from the student's full history. Every MLflow run records `feature_repo_version`
 students only, logging each trial as a nested MLflow run under `xgboost-tuning`. The best parameters
 become the candidate `xgboost_tuned`, which must pass the same quality gate as every other model.
 
+## Local stack (Docker Compose)
+
+```bash
+dvc repro                       # models + feature store must exist first
+docker compose up -d --build    # or: make stack-up
+```
+
+| Service | URL | What to show |
+|---|---|---|
+| API | http://localhost:5000/health | the loop, `/metrics` |
+| MLflow | http://localhost:5001 | set `MLFLOW_TRACKING_URI=http://localhost:5001` before training to log here |
+| Prometheus | http://localhost:9090/alerts | alert rules and their state |
+| Alertmanager | http://localhost:9093 | routed alerts |
+| Grafana | http://localhost:3000 (admin / masteryloop) | dashboard "MasteryLoop service and model" |
+
+## Kubernetes (Docker Desktop)
+
+Enable it in Docker Desktop: Settings, Kubernetes, Enable Kubernetes. Then:
+
+```bash
+docker build -f docker/Dockerfile -t masteryloop-api:local .
+kubectl apply -f k8s/namespace.yaml -f k8s/api-deployment.yaml -f k8s/api-service.yaml
+kubectl -n masteryloop get pods -w                       # 3 replicas become Ready after the probe passes
+curl http://localhost:8080/health                       # Service load-balances across the pods
+kubectl -n masteryloop scale deployment masteryloop-api --replicas=5
+kubectl -n masteryloop delete pod <one-pod-name>        # self-healing: a replacement starts
+kubectl -n masteryloop rollout undo deployment masteryloop-api   # roll back to the previous image
+```
+
+The readiness probe keeps traffic away from a pod until its models are loaded; the liveness probe
+restarts a pod that stops answering. `k8s/api-hpa.yaml` adds CPU autoscaling (needs metrics-server).
+Limitation: each pod keeps its own copy of graded evidence; in production that log moves to a shared
+database or S3.
+
+## Monitoring, alerts and retraining
+
+```
+graded answers -> monitor (drift + live AUC) -> /metrics -> Prometheus rule fires
+     -> Alertmanager (action=retrain) -> API /hooks/alertmanager -> Airflow retraining DAG
+     -> pipeline retrains -> quality gate decides -> promote or keep current model
+```
+
+- `python -m src.monitoring.monitor` compares graded live attempts with the training data: data quality,
+  correctness rate (z-test), skill and difficulty mix (PSI), and the production model's AUC on the live
+  answers. Output: `reports/monitoring.json`, exported by `/metrics`.
+- Alert rules (`monitoring/prometheus/alerts.yml`): API down, error rate above 5%, p95 latency above 2 s,
+  unreadable scans, input drift, live AUC below 0.65, live data failing validation. Each has a runbook line.
+- Drift and performance alerts carry `action=retrain`; Alertmanager sends them to `/hooks/alertmanager`,
+  which triggers Airflow when `AIRFLOW_URL` is set and always writes an audit line to
+  `data/live/retrain_requests.jsonl`.
+- Demo: `make drift-demo` writes a weaker simulated cohort as live data and runs the monitor; within a
+  minute Prometheus shows `MasteryLoopInputDrift` firing.
+
 ## How the scan checker handles any kind of mark
 
 Because MasteryLoop prints the paper, it knows exactly where every bubble is:

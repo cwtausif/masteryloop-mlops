@@ -1,0 +1,16 @@
+# Optional autoscaling between 2 and 6 pods on CPU. Needs metrics-server:
+#   kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: masteryloop-api
+  namespace: masteryloop
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: masteryloop-api}
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}

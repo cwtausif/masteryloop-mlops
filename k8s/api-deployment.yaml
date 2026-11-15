@@ -1,0 +1,53 @@
+# Inference API on Kubernetes (Docker Desktop's built-in cluster or Minikube).
+# Build the image first: docker build -f docker/Dockerfile -t masteryloop-api:local .
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: masteryloop-api
+  namespace: masteryloop
+  labels: {app: masteryloop-api}
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5          # keeps old ReplicaSets so `kubectl rollout undo` can roll back
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: masteryloop-api}
+  template:
+    metadata:
+      labels: {app: masteryloop-api}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "5000"
+        prometheus.io/path: /metrics
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+      containers:
+        - name: api
+          image: masteryloop-api:local
+          imagePullPolicy: IfNotPresent     # use the locally built image; on EKS point this at ECR
+          ports:
+            - {name: http, containerPort: 5000}
+          env:
+            - name: MASTERYLOOP_API_KEY
+              valueFrom:
+                secretKeyRef: {name: masteryloop-secrets, key: api-key, optional: true}
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          readinessProbe:                   # only send traffic once the models are loaded
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:                    # restart a container that stops answering
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}

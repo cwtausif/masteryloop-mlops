@@ -1,0 +1,11 @@
+# LoadBalancer: on Docker Desktop this is served at http://localhost:8080 and spread across the pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: masteryloop-api
+  namespace: masteryloop
+spec:
+  type: LoadBalancer
+  selector: {app: masteryloop-api}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
