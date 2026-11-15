@@ -15,4 +15,4 @@ pymupdf==2.1
 feast==0.68.0
 reportlab==5.0.1
 qrcode==8.2
-pillow==12.3.0
+pillow==13.0.0

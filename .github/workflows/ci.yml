@@ -64,6 +64,26 @@ jobs:
           docker run --rm -v "$PWD/k8s:/k8s:ro" ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary
           /k8s/namespace.yaml /k8s/api-deployment.yaml /k8s/api-service.yaml /k8s/api-hpa.yaml
 
+  security:
+    name: Security scanning (code and dependencies)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install scanners
+        run: pip install bandit==1.9.4 pip-audit
+      - name: Static analysis of our code (bandit, medium+ severity blocks)
+        run: bandit -r src feature_store pipelines scripts -ll -ii
+      - name: Dependencies of the production images (known vulnerabilities block)
+        run: |
+          pip-audit -r requirements-serve.txt
+          pip-audit -r requirements-bento.txt
+      - name: Dev and pipeline dependencies (reported, does not block)
+        continue-on-error: true
+        run: pip-audit -r requirements.txt
+
   airflow-dags:
     name: Load Airflow DAGs (Airflow 2.10)
     runs-on: ubuntu-latest
@@ -93,6 +113,14 @@ jobs:
           name: reports-and-models
       - name: Build
         run: docker build -f docker/Dockerfile -t masteryloop-api:${{ github.sha }} .
+      - name: Scan image for critical vulnerabilities (Trivy, fixable criticals block)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: masteryloop-api:${{ github.sha }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
       - name: Smoke test
         run: |
           docker run -d --name api -p 5000:5000 masteryloop-api:${{ github.sha }}

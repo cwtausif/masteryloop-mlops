@@ -1,0 +1,9 @@
+# BentoML serving path only (the Flask image uses requirements-serve.txt)
+bentoml==1.4.40
+numpy==2.5.3
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+PyYAML==6.0.3

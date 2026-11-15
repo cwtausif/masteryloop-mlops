@@ -74,7 +74,7 @@ def feature_repo_version() -> str:
     """Short hash of the Feast feature definitions, logged with every run."""
     import hashlib
 
-    h = hashlib.md5()
+    h = hashlib.md5(usedforsecurity=False)  # a version fingerprint, not security
     for f in sorted((ROOT / "feature_store" / "feature_repo").glob("*")):
         if f.is_file() and f.suffix in {".py", ".yaml"}:
             h.update(f.name.encode() + f.read_bytes())

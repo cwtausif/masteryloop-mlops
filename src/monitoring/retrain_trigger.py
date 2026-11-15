@@ -27,6 +27,8 @@ def _trigger_airflow(reason: str, alerts: list[str]) -> dict:
     url = os.environ.get("AIRFLOW_URL")
     if not url:
         return {"result": "logged", "detail": "AIRFLOW_URL not set; request recorded only"}
+    if not url.startswith(("http://", "https://")):
+        return {"result": "rejected", "detail": "AIRFLOW_URL must be an http(s) URL"}
     run_id = f"alert__{datetime.now(UTC).strftime('%Y%m%dT%H%M%S')}"
     body = json.dumps({"dag_run_id": run_id, "conf": {"reason": reason, "alerts": alerts}}).encode()
     req = urllib.request.Request(f"{url.rstrip('/')}/api/v1/dags/{DAG_ID}/dagRuns", data=body, method="POST",
@@ -35,7 +37,8 @@ def _trigger_airflow(reason: str, alerts: list[str]) -> dict:
     if user and pw:
         req.add_header("Authorization", "Basic " + base64.b64encode(f"{user}:{pw}".encode()).decode())
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        # the URL scheme is checked above, so file:// and custom schemes cannot reach urlopen
+        with urllib.request.urlopen(req, timeout=10) as resp:  # nosec B310
             return {"result": "triggered", "dag_run_id": run_id, "airflow_status": resp.status}
     except Exception as e:  # Airflow down: keep the request so someone can retry
         return {"result": "airflow_unreachable", "detail": f"{type(e).__name__}: {e}"}

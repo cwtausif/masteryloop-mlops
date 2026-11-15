@@ -1,0 +1,15 @@
+# bentoml build  ->  versioned Bento with code, configs, curriculum and the promoted model
+service: "src.serving.bentoml_service:MasteryService"
+labels:
+  project: masteryloop
+  owner: deployment-reliability
+include:
+  - "src/**/*.py"
+  - "configs/*.yaml"
+  - "data/curriculum/*.csv"
+  - "data/question_bank/*.json"
+  - "models/production/mastery_model.joblib"
+python:
+  requirements_txt: requirements-bento.txt
+docker:
+  python_version: "3.12"

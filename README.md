@@ -185,6 +185,31 @@ For a real KFP cluster on Docker Desktop Kubernetes, follow the standalone insta
 `env/platform-agnostic`), port-forward `ml-pipeline-ui` to 8888, and set the Airflow Variable `KFP_HOST`.
 Give Docker Desktop at least 8 GB of memory for this.
 
+## BentoML serving path
+
+The Flask API is the main service; `src/serving/bentoml_service.py` packages the mastery model a second
+way, as a versioned Bento. `src/serving/model_loader.py` picks the model: the promoted file by default,
+or with `MODEL_SOURCE=mlflow` the MLflow registry version that carries the alias `champion` (the alias
+moves only when the quality gate promotes a model).
+
+```bash
+bentoml serve src.serving.bentoml_service:MasteryService        # http://localhost:3000, /readyz
+curl -X POST localhost:3000/predict -H "Content-Type: application/json" \
+     -d '{"skills": ["C10-U02-S05"], "history": [{"skill_id": "C10-U02-S05", "correct": 0}]}'
+bentoml build && bentoml containerize masteryloop_mastery:latest
+```
+
+## Security
+
+| Area | What is in place |
+|---|---|
+| Secrets | DagsHub and AWS credentials only in `.dvc/config.local`, `.env`, GitHub secrets or SSM; never in git |
+| API access | `MASTERYLOOP_API_KEY` protects every POST; admin reload is disabled without it |
+| Input validation | size-limited uploads, image type check, schema checks on every request; rejections are counted |
+| Containers | non-root user, no privilege escalation, dropped capabilities (k8s), health checks |
+| CI scanning | bandit on our code; pip-audit on production dependencies (blocking) and dev dependencies (report); Trivy blocks images with fixable critical CVEs |
+| Data | pseudonymous student IDs only; invalid live rows never reach training |
+
 ## How the scan checker handles any kind of mark
 
 Because MasteryLoop prints the paper, it knows exactly where every bubble is:

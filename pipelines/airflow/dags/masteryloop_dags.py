@@ -66,9 +66,12 @@ def _reload_api() -> None:
     if not url or not key:
         print("API_URL / API_KEY not set: new model is on disk, restart the API to load it")
         return
+    if not url.startswith(("http://", "https://")):
+        raise ValueError("API_URL must be an http(s) URL")
     req = urllib.request.Request(f"{url.rstrip('/')}/admin/reload-models", data=b"", method="POST",
                                  headers={"X-API-Key": key})
-    with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310 (URL comes from Airflow Variables)
+    # the URL scheme is checked above, so file:// and custom schemes cannot reach urlopen
+    with urllib.request.urlopen(req, timeout=30) as resp:  # nosec B310
         print("API reloaded:", resp.read().decode())
 
 
