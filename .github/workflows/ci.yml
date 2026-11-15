@@ -12,7 +12,7 @@ permissions:
 
 env:
   MLFLOW_DISABLE_AGENT_HINT: "1"
-  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  AWS_REGION: ${{ vars.AWS_REGION || 'ap-south-1' }}
   ECR_REPOSITORY: masteryloop-api
 
 jobs:
@@ -59,6 +59,8 @@ jobs:
         run: >
           docker run --rm -v "$PWD/monitoring/alertmanager:/etc/alertmanager:ro" --entrypoint amtool
           prom/alertmanager:v0.27.0 check-config /etc/alertmanager/alertmanager.yml
+      - name: AWS setup scripts (shellcheck)
+        run: shellcheck deploy/aws/*.sh
       - name: Kubernetes manifests (kubeconform)
         run: >
           docker run --rm -v "$PWD/k8s:/k8s:ro" ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary
@@ -142,10 +144,23 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: reports-and-models
+      - name: Use the promoted model from DVC (DagsHub) when a token is configured
+        env:
+          DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+        run: |
+          if [ -z "$DAGSHUB_TOKEN" ]; then echo "No DAGSHUB_TOKEN: deploying the model trained in CI"; exit 0; fi
+          pip install "dvc[s3]==3.67.1"
+          dvc remote modify dagshub --local access_key_id "$DAGSHUB_TOKEN"
+          dvc remote modify dagshub --local secret_access_key "$DAGSHUB_TOKEN"
+          dvc pull models/production/mastery_model.joblib models/production/mark_detector.joblib
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
+      - name: Fill account id and region in the task definition
+        run: |
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          sed -i "s/<ACCOUNT_ID>/${ACCOUNT}/g; s/<REGION>/${AWS_REGION}/g" deploy/aws/task-definition.json
       - id: ecr
         uses: aws-actions/amazon-ecr-login@v2
       - name: Build and push
@@ -169,3 +184,5 @@ jobs:
           service: masteryloop-api
           cluster: masteryloop
           wait-for-service-stability: true
+      - name: Show the endpoint
+        run: bash deploy/aws/endpoint.sh || true
