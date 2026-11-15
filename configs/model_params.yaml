@@ -29,3 +29,16 @@ mark_detector:
   crop_size: 32
   min_accuracy: 0.97
   ink_threshold: 0.06
+
+tuning:
+  # Optuna search for XGBoost on the training students only (src/models/tune.py).
+  n_trials: 25
+  val_size: 0.25
+  seed: 7
+  xgboost_space:
+    n_estimators: {type: int, low: 100, high: 600}
+    max_depth: {type: int, low: 2, high: 7}
+    learning_rate: {type: float, low: 0.01, high: 0.2, log: true}
+    subsample: {type: float, low: 0.6, high: 1.0}
+    min_child_weight: {type: float, low: 1.0, high: 20.0, log: true}
+    reg_lambda: {type: float, low: 0.1, high: 10.0, log: true}

@@ -33,6 +33,7 @@ from src.papers.question_bank import load_curriculum
 REGISTRY_NAME = "masteryloop-mastery"
 PROD = "models/production/mastery_model.joblib"
 PREV = "models/production/previous.joblib"
+TUNED_PATH = "reports/tuned_params.json"
 
 
 def split(df: pd.DataFrame, test_size: float, seed: int):
@@ -77,11 +78,17 @@ def main() -> dict:
     mlflow.set_experiment(cfg["tracking"]["experiment_name"])
     commit, dversion = git_commit(), data_version()
 
+    candidates = dict(mcfg["models"])
+    tuned_file = ROOT / TUNED_PATH
+    if tuned_file.exists():  # best params from src.models.tune become one more candidate
+        candidates["xgboost_tuned"] = json.loads(tuned_file.read_text(encoding="utf-8"))["best_params"]
+
     results, fitted = {}, {}
-    for name, params in mcfg["models"].items():
+    for name, params in candidates.items():
+        model_type = "xgboost" if name.startswith("xgboost") else name
         with mlflow.start_run(run_name=name) as run:
             t0 = time.time()
-            model = build(name, params).fit(train)
+            model = build(model_type, params).fit(train)
             metrics = evaluate(test["correct"], model.predict(test))
             metrics["train_seconds"] = round(time.time() - t0, 2)
             mlflow.log_params({"model": name, **{k: v for k, v in (params or {}).items()},

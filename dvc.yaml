@@ -34,11 +34,25 @@ stages:
       - data/processed/attempts_features.parquet
       - data/processed/student_skill_features.parquet
 
+  tune:
+    cmd: python -m src.models.tune
+    deps:
+      - src/models/tune.py
+      - src/models/mastery.py
+      - data/processed/attempts_features.parquet
+    params:
+      - configs/model_params.yaml:
+          - tuning
+    metrics:
+      - reports/tuned_params.json:
+          cache: false
+
   train_mastery:
     cmd: python -m src.models.train
     deps:
       - src/models
       - data/processed/attempts_features.parquet
+      - reports/tuned_params.json
     params:
       - configs/model_params.yaml:
           - models

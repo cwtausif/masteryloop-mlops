@@ -1,44 +1,52 @@
 {
-  "selected": "xgboost",
+  "selected": "xgboost_tuned",
   "promoted": true,
   "checks": {
     "min_auc": true,
-    "beats_baseline": true
+    "beats_baseline": true,
+    "not_worse_than_production": true
   },
-  "candidate_auc": 0.7301913491223678,
+  "candidate_auc": 0.7308717101832257,
   "baseline_auc": 0.5735696935778112,
-  "production_auc_before": null,
+  "production_auc_before": 0.7301913491223678,
   "results": {
     "baseline": {
       "auc": 0.5735696935778112,
       "logloss": 0.6840033910278014,
       "accuracy": 0.5590788003781043,
-      "train_seconds": 0.07,
-      "run_id": "e35130ed568c471090a3a2d27fba9b65"
+      "train_seconds": 0.02,
+      "run_id": "7f215a0b57e34176921cb4115ed2e344"
     },
     "bkt": {
       "auc": 0.7100017831643682,
       "logloss": 0.6200641956511489,
       "accuracy": 0.6501675689610724,
-      "train_seconds": 12.18,
-      "run_id": "9554416141684ac0aa41052181855a64"
+      "train_seconds": 12.81,
+      "run_id": "3c9017ee7cef46ff91486fed2579d9cc"
     },
     "pfa": {
       "auc": 0.7089340475709615,
       "logloss": 0.6218017479350337,
       "accuracy": 0.642863280914325,
-      "train_seconds": 0.22,
-      "run_id": "f573a6fd21424fea8fece891dd351776"
+      "train_seconds": 0.17,
+      "run_id": "21d9fd85e678414592ee8245af0eb9eb"
     },
     "xgboost": {
       "auc": 0.7301913491223678,
       "logloss": 0.6063258051872253,
       "accuracy": 0.6617684970353184,
-      "train_seconds": 1.53,
-      "run_id": "96573b96b5574991aada52409a0949b4"
+      "train_seconds": 0.41,
+      "run_id": "9b1db9d46db942928eef1a6a9f7bdadd"
+    },
+    "xgboost_tuned": {
+      "auc": 0.7308717101832257,
+      "logloss": 0.6055956482887268,
+      "accuracy": 0.6660651370628169,
+      "train_seconds": 0.55,
+      "run_id": "4efaac7f00be49f9b3e6b42f9eb927f9"
     }
   },
   "data_version": "e783e591f83533b85b894b5ce3efcf97",
-  "git_commit": "03c1992",
-  "evaluated_at": "2026-11-15T22:11:37+00:00"
+  "git_commit": "8a3fc6b",
+  "evaluated_at": "2026-11-15T22:14:44+00:00"
 }
