@@ -137,8 +137,8 @@ dvc.yaml            reproducible pipeline
 
 | Role | Owner |
 |---|---|
-| Data and ML engineering | _name_ |
-| Model and pipeline (MLflow, orchestration, monitoring) | _name_ |
-| Platform (Docker, CI/CD, AWS, Kubernetes) | _name_ |
+| Data and ML engineering | Muhammad Tauseef |
+| Model and pipeline (MLflow, orchestration, monitoring) |Abdul Rehman|
+| Platform (Docker, CI/CD, AWS, Kubernetes) | Tauseef Ur Rehman |
 
 Everyone must be able to explain the whole loop at the demo.
