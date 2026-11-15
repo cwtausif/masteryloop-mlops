@@ -43,6 +43,23 @@ personalized paper P261114-B4862E: {'skill_gap': 11, 'practice': 5, 'retention_c
 
 To grade a real photo of a printed paper: `python scripts/demo_loop.py --photo sheet.jpg --paper-id P...`
 
+### DagsHub credentials (once per laptop)
+
+Data and models live on DagsHub's S3-compatible storage. Your token goes in `.dvc/config.local`,
+which git ignores, so it never reaches GitHub:
+
+```bash
+dvc remote modify dagshub --local access_key_id <your-dagshub-token>
+dvc remote modify dagshub --local secret_access_key <your-dagshub-token>
+dvc pull      # get data and models
+dvc push      # after dvc repro, share new data and models
+```
+
+For MLflow on DagsHub, copy `.env.example` to `.env` and fill in the token.
+
+Line endings are fixed to LF by `.gitattributes`, so `dvc repro` gives the same hashes on Windows,
+macOS and Linux. If you cloned before this was added, run `git add --renormalize .` once.
+
 ## API
 
 | Method | Path | What it does |

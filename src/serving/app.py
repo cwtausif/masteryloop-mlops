@@ -267,7 +267,8 @@ def create_app() -> Flask:
                 for r in out["results"] if r["correct"] is not None and r["skill_ids"]]
         if rows:
             p = path(LIVE_ATTEMPTS)
-            pd.DataFrame(rows, columns=COLUMNS).to_csv(p, mode="a", header=not p.exists(), index=False)
+            pd.DataFrame(rows, columns=COLUMNS).to_csv(p, mode="a", header=not p.exists(), index=False,
+                                                      lineterminator="\n")
         return len(rows)
 
     @app.get("/metrics")

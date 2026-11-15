@@ -10,8 +10,8 @@ stages:
       nfiles: 2
     - path: src/data/simulate.py
       hash: md5
-      md5: 54bd9283880d0097a7b8481bd68f0923
-      size: 6120
+      md5: 614401f031b7cc10143b86dfdd259a9c
+      size: 6141
     params:
       configs/pipeline_config.yaml:
         classes:
@@ -48,8 +48,8 @@ stages:
       size: 4305157
     - path: src/data/validate.py
       hash: md5
-      md5: a5b1c45c3d639f88d2b1cb1fb515452f
-      size: 2883
+      md5: 51737ab0a3a52d754eea1ffc4cf67dce
+      size: 2915
     outs:
     - path: reports/data_validation.json
       hash: md5
@@ -88,8 +88,8 @@ stages:
       size: 650871
     - path: src/models
       hash: md5
-      md5: 440e5f493a4652139f139c09c0810704.dir
-      size: 16965
+      md5: 6b515e9540a43cd73060aa36a8e75ecd.dir
+      size: 17013
       nfiles: 4
     params:
       configs/model_params.yaml:
@@ -111,12 +111,12 @@ stages:
     outs:
     - path: models/production/mastery_model.joblib
       hash: md5
-      md5: 7ee9ae3e4445d10c6d0457cb3edee0f8
+      md5: d3672ef8242e41ac893843977b2a7cb9
       size: 508257
     - path: reports/mastery_evaluation.json
       hash: md5
-      md5: 30746908a18de039739361b92b80ea8f
-      size: 1265
+      md5: c611758ceca11b66292e48863eda709a
+      size: 1212
   mark_data:
     cmd: python -m src.grading.train_marks --make-data
     deps:
@@ -146,8 +146,8 @@ stages:
       size: 533663
     - path: src/grading/train_marks.py
       hash: md5
-      md5: e021a82a5f6922a604a437d427367ce9
-      size: 6855
+      md5: d6862273d64506e05310fc625a6641d0
+      size: 6887
     params:
       configs/model_params.yaml:
         mark_detector:
@@ -157,9 +157,9 @@ stages:
     outs:
     - path: models/production/mark_detector.joblib
       hash: md5
-      md5: 419478e088be8255c697f74836a1201f
+      md5: 4df1758bc2ba753cc58d204d76675d9c
       size: 8790
     - path: reports/mark_detector_evaluation.json
       hash: md5
-      md5: ef0a2b9246cb6487298f77f87a1d4753
-      size: 628
+      md5: 8cb90f59c5c44c3518a1da15375e6b0b
+      size: 630

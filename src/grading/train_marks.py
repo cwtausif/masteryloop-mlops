@@ -124,7 +124,7 @@ def train() -> None:
     passed = metrics["question_accuracy"] >= mcfg["min_accuracy"]
     report = {"selected": best, "passed_gate": passed, "min_accuracy": mcfg["min_accuracy"],
               "ink_threshold": thr, "results": {k: v[1] for k, v in results.items()}}
-    with open(path("reports/mark_detector_evaluation.json"), "w") as f:
+    with open(path("reports/mark_detector_evaluation.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, indent=2)
     if not passed:
         raise SystemExit(f"Quality gate failed: {best} question accuracy {metrics['question_accuracy']:.4f} "

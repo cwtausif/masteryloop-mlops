@@ -61,7 +61,7 @@ def data_version() -> str:
     if lock.exists():
         import yaml
 
-        stages = yaml.safe_load(lock.read_text()).get("stages", {})
+        stages = yaml.safe_load(lock.read_text(encoding="utf-8")).get("stages", {})
         for out in stages.get("features", {}).get("outs", []):
             if out["path"].endswith("attempts_features.parquet"):
                 return out.get("md5", "unknown")
@@ -117,7 +117,7 @@ def main() -> dict:
               "baseline_auc": base_auc, "production_auc_before": prod_auc, "results": results,
               "data_version": dversion, "git_commit": commit,
               "evaluated_at": datetime.now(UTC).isoformat(timespec="seconds")}
-    with open(path(cfg["registry"]["report_path"]), "w") as f:
+    with open(path(cfg["registry"]["report_path"]), "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, indent=2)
 
     if promoted:

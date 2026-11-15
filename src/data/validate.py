@@ -59,7 +59,7 @@ def validate(df: pd.DataFrame, check_curriculum: bool = True) -> dict:
 
 def main() -> None:
     report = validate(load_raw())
-    with open(path("reports/data_validation.json"), "w") as f:
+    with open(path("reports/data_validation.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, indent=2)
     print(json.dumps(report, indent=2))
     if not report["passed"]:

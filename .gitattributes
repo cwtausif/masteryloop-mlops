@@ -1,0 +1,13 @@
+# Same bytes on Windows, macOS and Linux, so DVC hashes match on every laptop and in CI.
+* text=auto eol=lf
+
+# Binary files: never touch line endings
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.joblib binary
+*.npz binary
+*.parquet binary
+*.db binary
+*.ttf binary

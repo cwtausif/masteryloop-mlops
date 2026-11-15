@@ -114,7 +114,7 @@ def main() -> None:
     ap.add_argument("--out", default=cfg["simulated_path"])
     a = ap.parse_args()
     df = simulate(a.n_students, tuple(cfg["simulation"]["attempts_per_student"]), a.seed, a.cohort_shift, a.prefix)
-    df.to_csv(path(a.out), index=False)
+    df.to_csv(path(a.out), index=False, lineterminator="\n")
     print(f"{len(df)} attempts, {df.student_id.nunique()} students, {df.skill_id.nunique()} skills, "
           f"accuracy {df.correct.mean():.3f} -> {a.out}")
 

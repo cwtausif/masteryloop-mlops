@@ -59,7 +59,7 @@ def test_full_loop(client, filled_sheet, tmp_path, monkeypatch):
     from src.common.config import ROOT
     from src.grading.synth import fill_sheet, photograph, render_sheet_bgr
 
-    paper = json.loads((ROOT / "artifacts/papers" / pid / "paper.json").read_text())
+    paper = json.loads((ROOT / "artifacts/papers" / pid / "paper.json").read_text(encoding="utf-8"))
     rng = random.Random(1)
     img, _ = fill_sheet(render_sheet_bgr(str(ROOT / "artifacts/papers" / pid / "paper.pdf"), 150),
                         paper["layout"]["pages"][0], 150 / 72, rng)

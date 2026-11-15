@@ -1,6 +1,6 @@
 # Full environment: training pipeline, tracking, tests. The API image only needs requirements-serve.txt.
 -r requirements-serve.txt
 mlflow==3.18.0
-dvc==3.67.1
+dvc[s3]==3.67.1   # s3 extra: DagsHub storage endpoint
 pytest==9.1.1
 ruff
