@@ -1,5 +1,5 @@
 .PHONY: install pipeline pipeline-quick test lint serve docker-build docker-run rollback drift-demo \
-	stack-up stack-down monitor k8s-up k8s-down
+	stack-up stack-down stack-prod monitor k8s-up k8s-down
 
 export MLFLOW_DISABLE_AGENT_HINT=1
 
@@ -46,6 +46,9 @@ stack-up:            ## API + MLflow + Prometheus + Alertmanager + Grafana
 
 stack-down:
 	docker compose down
+
+stack-prod:          ## production-like stack: needs MASTERYLOOP_API_KEY and GRAFANA_PASSWORD
+	docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 
 monitor:             ## drift + live performance check -> reports/monitoring.json
 	python -m src.monitoring.monitor
