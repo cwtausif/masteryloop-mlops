@@ -25,7 +25,7 @@ Both are promoted only if they pass a quality gate (see `configs/model_params.ya
 ```bash
 pip install -r requirements.txt
 make pipeline        # dvc repro: simulate -> validate -> features -> train both models
-make test            # 44 tests: data, features, models, papers, grading, API
+make test            # 70+ tests: data, features, Feast, models, tuning, API, BentoML, monitoring, pipelines
 make serve           # API on http://localhost:5000
 python scripts/demo_loop.py --url http://localhost:5000 --student DEMO-01
 make mlflow-ui       # compare experiments at http://localhost:5001
@@ -114,6 +114,13 @@ docker compose up -d --build    # or: make stack-up
 | Prometheus | http://localhost:9090/alerts | alert rules and their state |
 | Alertmanager | http://localhost:9093 | routed alerts |
 | Grafana | http://localhost:3000 (admin / masteryloop) | dashboard "MasteryLoop service and model" |
+
+The passwords above are development defaults. For a production-like run, `docker-compose.prod.yml` requires
+an API key and a Grafana password and keeps MLflow, Prometheus, Alertmanager and Grafana on 127.0.0.1:
+
+```bash
+MASTERYLOOP_API_KEY=... GRAFANA_PASSWORD=... make stack-prod
+```
 
 ## Kubernetes (Docker Desktop)
 
@@ -252,38 +259,94 @@ versioned test set.
 - Promoted models are registered in the MLflow Model Registry with the alias `champion`.
 - `make rollback` restores the previous production model.
 
+## AWS deployment
+
+Services: ECR (images, scanned on push), ECS Fargate (API, 0.5 vCPU / 1 GB, one task), S3 (models, private,
+encrypted, versioned), CloudWatch (logs for 14 days; alarms on 5xx errors, slow requests and CPU, emailed
+through SNS), SSM Parameter Store (API key), IAM (least-privilege task roles and a GitHub OIDC deploy role),
+AWS Budgets (alert at 80% of the monthly limit).
+
+```bash
+# once, from WSL/Ubuntu or Git Bash, with the AWS CLI logged in (aws configure) and Docker running
+BUDGET_EMAIL=you@example.com bash deploy/aws/setup.sh       # prints the endpoint and the GitHub settings
+bash deploy/aws/endpoint.sh                                 # endpoint of the running task + /health
+curl -X POST http://<ip>:5000/predict -H "X-API-Key: <key>" -H "Content-Type: application/json" \
+     -d '{"history":[{"skill_id":"C9-U05-S01","correct":1}],"skills":["C9-U05-S01"]}'
+```
+
+After that, every merge to `main` deploys through GitHub Actions once a reviewer approves the
+`production` environment. ECS rolls back automatically if new tasks fail their health checks.
+The endpoint accepts traffic only from the IP that ran `setup.sh` (security group) and POSTs need the
+API key from SSM. **Cleanup:** `bash deploy/aws/teardown.sh` (add `--all` to also delete the bucket, roles
+and key).
+
+## Environment variables
+
+Names only; values live in `.env`, `.dvc/config.local`, GitHub secrets or SSM, never in git.
+
+| Name | Used by | Purpose |
+|---|---|---|
+| `MLFLOW_TRACKING_URI`, `MLFLOW_TRACKING_USERNAME`, `MLFLOW_TRACKING_PASSWORD` | training | log runs to DagsHub MLflow |
+| `MASTERYLOOP_API_KEY` | API, Airflow | required `X-API-Key` on POST requests |
+| `MODEL_SOURCE`, `MODEL_ALIAS` | API, BentoML | `local` (default) or `mlflow` + registry alias (`champion`) |
+| `LOG_LEVEL` | API | request log level (default `INFO`) |
+| `AIRFLOW_URL`, `AIRFLOW_USER`, `AIRFLOW_PASSWORD` | API alert webhook | trigger the retraining DAG |
+| `KFP_HOST` | Airflow | run training on Kubeflow instead of DVC |
+| `MODEL_BUCKET` | Kubeflow publish step | upload promoted models to S3 |
+| `GRAFANA_PASSWORD` | Compose | Grafana admin password |
+| `AWS_REGION`, `BUDGET_EMAIL`, `BUDGET_USD`, `GITHUB_REPO` | `deploy/aws/setup.sh` | AWS setup |
+| GitHub secrets `AWS_ROLE_ARN`, `DAGSHUB_TOKEN`; variables `AWS_REGION`, `DEPLOY_ENABLED` | CI/CD | deploy to AWS |
+
+## Cleanup
+
+```bash
+bash deploy/aws/teardown.sh          # AWS: everything billable
+make stack-down                      # Compose stack (add -v to docker compose down to drop volumes)
+make k8s-down                        # Kubernetes namespace
+```
+
 ## Project structure
 
 ```
-configs/            pipeline and model settings, quality gates
-data/               curriculum, question bank (git); raw/processed (DVC)
-src/data/           simulate, ASSISTments loader, validation
-src/features/       causal features (also the Feast offline source)
-src/models/         baseline, BKT, PFA, XGBoost; training, gating, registry, rollback
-src/papers/         question bank, generator (standard + personalized), PDF renderer
-src/grading/        scan checker (OMR), synthetic sheets, mark detector training
-src/serving/        Flask API
-tests/              pytest suite
-docker/             API image
-deploy/aws/         ECS task definition template
-.github/workflows/  CI: lint, pipeline, tests, image build, ECR push, ECS deploy
-dvc.yaml            reproducible pipeline
+configs/              pipeline and model settings, quality gates
+data/                 curriculum, question bank (git); raw/processed (DVC)
+src/data/             simulate, ingest (base + live), ASSISTments loader, validation
+src/features/         causal features, Feast source tables, online feature lookup
+src/models/           baseline, BKT, PFA, XGBoost; Optuna tuning; training, gating, registry, rollback
+src/papers/           question bank, generator (standard, board, personalized), PDF renderer
+src/grading/          scan checker (OMR), synthetic sheets, mark detector training
+src/serving/          Flask API, BentoML service, model loader (file or MLflow registry)
+src/monitoring/       drift + live performance monitor, alert-to-Airflow retrain trigger
+src/pipeline/         step functions shared by Airflow, Kubeflow and tests
+feature_store/        Feast repo (entities, feature views, feature service) + materialize
+pipelines/airflow/    retraining and monitoring DAGs, Airflow image
+pipelines/kubeflow/   KFP components, pipeline definition, compiled YAML, submit/run scripts
+monitoring/           Prometheus config + alert rules, Alertmanager, Grafana provisioning + dashboard
+k8s/                  namespace, Deployment (probes), Service, HPA
+docker/               API image, ML image for KFP pods
+deploy/aws/           setup, endpoint, teardown scripts; IAM policies; ECS task definition
+tests/                pytest suite
+docs/                 reproducibility, merge conflicts, evidence
+.github/workflows/    CI/CD: lint, pipeline, tests, security, config checks, image scan, ECR push, ECS deploy
+dvc.yaml              reproducible pipeline
+REPORT.md             architecture, results, risks, contributions
 ```
 
 ## Status against the course rubric
 
 | Area | Status |
 |---|---|
-| Git, DVC pipeline, MLflow tracking + registry | Done (connect DagsHub remote next) |
-| Data validation, tests, CI quality gates | Done |
-| Flask API, Docker image, Prometheus metrics endpoint | Done |
-| GitHub Actions: build, smoke test, ECR push, ECS deploy | Written; deploy runs once AWS is set up |
-| AWS: ECR, ECS Fargate, S3, CloudWatch, SSM | Next |
-| Feast feature store | Next (offline table already produced) |
-| Airflow + Kubeflow retraining, drift monitoring (Evidently), Grafana | Next |
-| Kubernetes (Minikube) + BentoML second serving path | Next |
-| Written-answer grading (vision LLM + rubric, teacher review) | Next |
-| Class 10 curriculum, question bank, board-style papers | Done |
+| Git, DVC pipeline on DagsHub, reproducibility and merge-conflict docs | Done (`docs/`) |
+| MLflow tracking, Optuna tuning, Model Registry (`champion`) | Done |
+| Feast feature store (offline + online, skew tests) | Done |
+| Airflow DAGs (retries, branching, schedule, alert trigger) + Kubeflow pipeline | Done |
+| Tests, CI quality gates, bandit, pip-audit, Trivy | Done |
+| Flask API, BentoML, Docker, Compose (dev + prod) | Done |
+| AWS: ECR, ECS Fargate, S3, CloudWatch logs + alarms, SSM, budget | Scripts done; run `setup.sh` for the demo |
+| Kubernetes: replicas, probes, HPA, rollback | Done |
+| Prometheus, Grafana, Alertmanager, drift monitor, alert-driven retraining | Done |
+| Evidence screenshots | In progress (`docs/evidence/README.md`) |
+| Written-answer grading (vision LLM + rubric, teacher review) | Future work |
 
 ## Team
 
