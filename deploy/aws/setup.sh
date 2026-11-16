@@ -8,6 +8,7 @@
 #
 # Creates (smallest practical sizes):
 #   budget alert, private S3 bucket, ECR repository (scan on push), CloudWatch log group (14 days),
+#   CloudWatch alarms (5xx errors, slow requests, CPU) emailing BUDGET_EMAIL through SNS,
 #   API key in SSM Parameter Store, two ECS task roles, GitHub OIDC deploy role (least privilege),
 #   ECS Fargate cluster + service (0.5 vCPU / 1 GB, 1 task), security group open only to your IP.
 set -euo pipefail
@@ -68,6 +69,35 @@ aws ecr put-lifecycle-policy --repository-name "$REPO_NAME" --lifecycle-policy-t
 say "4. CloudWatch log group (14-day retention)"
 aws logs create-log-group --log-group-name "$LOG_GROUP" 2>/dev/null || true
 aws logs put-retention-policy --log-group-name "$LOG_GROUP" --retention-in-days 14
+
+say "4b. CloudWatch alarms -> SNS email (confirm the subscription email you receive)"
+# The API writes one JSON line per request ({"status": ..., "latency_ms": ...}); metric filters turn
+# those lines into CloudWatch metrics, and alarms on them email the team.
+TOPIC_ARN=$(aws sns create-topic --name masteryloop-alerts --query TopicArn --output text)
+aws sns subscribe --topic-arn "$TOPIC_ARN" --protocol email --notification-endpoint "$BUDGET_EMAIL" >/dev/null
+# shellcheck disable=SC2016  # $.field is CloudWatch filter syntax, not shell
+aws logs put-metric-filter --log-group-name "$LOG_GROUP" --filter-name api-5xx \
+  --filter-pattern '{ $.status >= 500 }' \
+  --metric-transformations metricName=Api5xxErrors,metricNamespace=MasteryLoop,metricValue=1,defaultValue=0
+# shellcheck disable=SC2016  # $.field is CloudWatch filter syntax, not shell
+aws logs put-metric-filter --log-group-name "$LOG_GROUP" --filter-name api-slow \
+  --filter-pattern '{ $.latency_ms > 2000 }' \
+  --metric-transformations metricName=ApiSlowRequests,metricNamespace=MasteryLoop,metricValue=1,defaultValue=0
+aws cloudwatch put-metric-alarm --alarm-name masteryloop-api-5xx \
+  --alarm-description "5 or more server errors in 5 minutes. Runbook: check /ecs/masteryloop-api logs, then roll back (README)." \
+  --namespace MasteryLoop --metric-name Api5xxErrors --statistic Sum --period 300 --evaluation-periods 1 \
+  --threshold 5 --comparison-operator GreaterThanOrEqualToThreshold --treat-missing-data notBreaching \
+  --alarm-actions "$TOPIC_ARN"
+aws cloudwatch put-metric-alarm --alarm-name masteryloop-api-slow \
+  --alarm-description "10 or more requests slower than 2 s in 5 minutes. Runbook: check CPU and task count." \
+  --namespace MasteryLoop --metric-name ApiSlowRequests --statistic Sum --period 300 --evaluation-periods 1 \
+  --threshold 10 --comparison-operator GreaterThanOrEqualToThreshold --treat-missing-data notBreaching \
+  --alarm-actions "$TOPIC_ARN"
+aws cloudwatch put-metric-alarm --alarm-name masteryloop-api-cpu \
+  --alarm-description "ECS service CPU above 80% for 10 minutes. Runbook: scale out or raise task size." \
+  --namespace AWS/ECS --metric-name CPUUtilization --dimensions Name=ClusterName,Value="$CLUSTER" Name=ServiceName,Value="$SERVICE" \
+  --statistic Average --period 300 --evaluation-periods 2 --threshold 80 \
+  --comparison-operator GreaterThanThreshold --treat-missing-data notBreaching --alarm-actions "$TOPIC_ARN"
 
 say "5. API key in SSM Parameter Store (encrypted)"
 if ! aws ssm get-parameter --name /masteryloop/api-key >/dev/null 2>&1; then

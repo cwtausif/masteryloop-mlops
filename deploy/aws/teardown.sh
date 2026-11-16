@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Stop everything that costs money after a demo:  bash deploy/aws/teardown.sh [--all]
-#   default: delete the ECS service and cluster, ECR images and the log group (the billable parts)
+#   default: delete the ECS service and cluster, ECR images, alarms, SNS topic and the log group (the billable parts)
 #   --all:   also delete the S3 bucket, the security group, the API key and the IAM roles
 set -euo pipefail
 export AWS_DEFAULT_REGION="${AWS_REGION:-ap-south-1}"
@@ -16,8 +16,10 @@ aws ecs delete-cluster --cluster masteryloop >/dev/null 2>&1 || true
 echo "== ECR repository and images"
 aws ecr delete-repository --repository-name masteryloop-api --force >/dev/null 2>&1 || true
 
-echo "== CloudWatch log group"
+echo "== CloudWatch alarms, log group (and its metric filters), SNS topic"
+aws cloudwatch delete-alarms --alarm-names masteryloop-api-5xx masteryloop-api-slow masteryloop-api-cpu 2>/dev/null || true
 aws logs delete-log-group --log-group-name /ecs/masteryloop-api 2>/dev/null || true
+aws sns delete-topic --topic-arn "arn:aws:sns:${AWS_DEFAULT_REGION}:${ACCOUNT}:masteryloop-alerts" 2>/dev/null || true
 
 if [ "${1:-}" = "--all" ]; then
   echo "== S3 bucket ${BUCKET} (all versions)"
@@ -28,7 +30,7 @@ if [ "${1:-}" = "--all" ]; then
   VPC=$(aws ec2 describe-vpcs --filters Name=isDefault,Values=true --query 'Vpcs[0].VpcId' --output text)
   SG=$(aws ec2 describe-security-groups --filters Name=group-name,Values=masteryloop-api "Name=vpc-id,Values=${VPC}" \
     --query 'SecurityGroups[0].GroupId' --output text)
-  [ "$SG" != "None" ] && aws ec2 delete-security-group --group-id "$SG" || true
+  if [ "$SG" != "None" ]; then aws ec2 delete-security-group --group-id "$SG" || true; fi
   aws ssm delete-parameter --name /masteryloop/api-key 2>/dev/null || true
   for r in masteryloop-ecs-execution masteryloop-ecs-task masteryloop-github-deploy; do
     for p in $(aws iam list-role-policies --role-name "$r" --query PolicyNames --output text 2>/dev/null); do
