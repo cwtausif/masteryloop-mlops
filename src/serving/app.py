@@ -20,7 +20,9 @@ Optional auth: set MASTERYLOOP_API_KEY and send it as the X-API-Key header on PO
 from __future__ import annotations
 
 import json
+import logging
 import os
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -54,6 +56,14 @@ LIVE_AUC = Gauge("masteryloop_live_auc", "AUC of the production model on graded 
 LIVE_ROWS = Gauge("masteryloop_monitor_live_rows", "Live attempts covered by the last monitoring run")
 DQ_FAIL = Gauge("masteryloop_data_quality_failed", "1 if live data failed validation in the last monitoring run")
 RETRAIN_REQ = Counter("masteryloop_retrain_requests_total", "Retraining requests received from alerts", ["result"])
+
+log = logging.getLogger("masteryloop.api")
+if not log.handlers:  # plain message lines on stdout -> docker logs / CloudWatch
+    _handler = logging.StreamHandler(sys.stdout)
+    _handler.setFormatter(logging.Formatter("%(message)s"))
+    log.addHandler(_handler)
+    log.setLevel(os.environ.get("LOG_LEVEL", "INFO"))
+    log.propagate = False
 
 ALLOWED_IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 LIVE_ATTEMPTS = "data/live/attempts_live.csv"
@@ -98,8 +108,16 @@ def create_app() -> Flask:
     @app.after_request
     def _record(resp):
         ep = request.url_rule.rule if request.url_rule else "unknown"
+        seconds = time.time() - getattr(request, "_t0", time.time())
         REQUESTS.labels(ep, resp.status_code).inc()
-        LATENCY.labels(ep).observe(time.time() - getattr(request, "_t0", time.time()))
+        LATENCY.labels(ep).observe(seconds)
+        if ep != "/metrics":  # Prometheus scrapes every few seconds; keep the log readable
+            # One JSON line per request (CloudWatch metric filters match on these fields).
+            # Safe logging: no request body, student ids, answers or API keys are written.
+            log.info(json.dumps({"event": "request", "method": request.method, "endpoint": ep,
+                                 "status": resp.status_code, "latency_ms": round(seconds * 1000, 1),
+                                 "model": (state["mastery"] or {}).get("name", "none"),
+                                 "model_trained_at": (state["mastery"] or {}).get("trained_at", "none")}))
         return resp
 
     @app.errorhandler(400)

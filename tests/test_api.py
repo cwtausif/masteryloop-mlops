@@ -32,6 +32,27 @@ def test_predict(client):
     assert 0 <= r.json["predictions"]["C9-U05-S01"] <= 1
 
 
+def test_request_log_is_safe(client):
+    """Every request writes one JSON log line with status, latency and model, but never the payload."""
+    import json
+    import logging
+
+    records = []
+    handler = logging.Handler()
+    handler.emit = records.append
+    log = logging.getLogger("masteryloop.api")
+    log.addHandler(handler)
+    try:
+        client.post("/predict", json={"student_id": "SECRET-STUDENT", "skills": ["C9-U05-S01"],
+                                      "history": [{"skill_id": "C9-U05-S01", "correct": 1}]})
+    finally:
+        log.removeHandler(handler)
+    line = json.loads(records[-1].getMessage())
+    assert line["endpoint"] == "/predict" and line["status"] == 200 and line["model"] != "none"
+    assert line["latency_ms"] >= 0
+    assert "SECRET-STUDENT" not in records[-1].getMessage()
+
+
 @pytest.mark.parametrize("body", [{"history": "nope"}, {"history": [{"skill_id": "C9-U05-S01", "correct": 5}]},
                                   {"history": [], "skills": ["FAKE"]}])
 def test_predict_rejects_bad_input(client, body):
