@@ -58,7 +58,15 @@ dvc push      # after dvc repro, share new data and models
 For MLflow on DagsHub, copy `.env.example` to `.env` and fill in the token.
 
 Line endings are fixed to LF by `.gitattributes`, so `dvc repro` gives the same hashes on Windows,
-macOS and Linux. If you cloned before this was added, run `git add --renormalize .` once.
+macOS and Linux. If you cloned before this was added, files on disk may still have CRLF endings and
+`dvc status` will report changed dependencies. Rewrite them once (in Git Bash, with no uncommitted changes
+to those files):
+
+```bash
+git ls-files --eol | grep "w/crlf"                     # lists affected files; empty = nothing to do
+files=$(git ls-files --eol | grep "w/crlf" | awk '{print $NF}')
+rm $files && git checkout -- $files                    # same content, LF endings
+```
 
 ## API
 
