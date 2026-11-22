@@ -130,6 +130,16 @@ an API key and a Grafana password and keeps MLflow, Prometheus, Alertmanager and
 MASTERYLOOP_API_KEY=... GRAFANA_PASSWORD=... make stack-prod
 ```
 
+**Docker Hub.** The images are published as `tauseeftausee/masteryloop-api` and `tauseeftausee/masteryloop-ml`
+(tags: `latest` and the git commit). On Windows, `scripts/docker_hub.ps1` builds, pushes, runs the DVC pipeline
+inside the ML image, and starts the stack from the published API image (after `docker login`):
+
+```powershell
+.\scripts\docker_hub.ps1 -User <dockerhub-user> -Action build      # or push / pipeline / stack / all
+```
+
+To run the stack from Docker Hub without building: `API_IMAGE=tauseeftausee/masteryloop-api:latest docker compose up -d --no-build`.
+
 ## Kubernetes (Docker Desktop)
 
 Enable it in Docker Desktop: Settings, Kubernetes, Enable Kubernetes. Then:
