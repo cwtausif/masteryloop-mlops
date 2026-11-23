@@ -1,0 +1,35 @@
+# Production-like overrides for the local stack (development settings stay in docker-compose.yml).
+#
+#   MASTERYLOOP_API_KEY=... GRAFANA_PASSWORD=... \
+#     docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Differences from development:
+#   - an API key and a Grafana password are required (no default demo passwords)
+#   - only the API is published to the network; MLflow, Prometheus, Alertmanager and Grafana listen on
+#     127.0.0.1 only (reach them through an SSH tunnel or a VPN in a real deployment)
+#   - no Airflow default credentials; Airflow is not part of the production profile
+# The AWS deployment (deploy/aws/task-definition.json) is the real production configuration: the API key
+# comes from SSM Parameter Store and logs go to CloudWatch.
+
+services:
+  api:
+    environment:
+      MASTERYLOOP_API_KEY: ${MASTERYLOOP_API_KEY:?set MASTERYLOOP_API_KEY for production}
+      AIRFLOW_URL: ${AIRFLOW_URL:-}
+      AIRFLOW_PASSWORD: ${AIRFLOW_PASSWORD:-}
+      LOG_LEVEL: INFO
+
+  mlflow:
+    ports: !override ["127.0.0.1:5001:5001"]
+
+  prometheus:
+    ports: !override ["127.0.0.1:9090:9090"]
+
+  alertmanager:
+    ports: !override ["127.0.0.1:9093:9093"]
+
+  grafana:
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set GRAFANA_PASSWORD for production}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports: !override ["127.0.0.1:3000:3000"]

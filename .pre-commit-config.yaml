@@ -1,0 +1,22 @@
+# Local quality checks before every commit (the same lint CI runs).
+#   pip install pre-commit && pre-commit install
+#   pre-commit run --all-files
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^(src|tests|scripts|feature_store|pipelines)/
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+        args: [--allow-multiple-documents, --unsafe]   # --unsafe: compose files use the !override tag
+      - id: check-json
+      - id: check-merge-conflict      # catches leftover <<<<<<< markers, including in .dvc files and dvc.lock
+      - id: detect-private-key        # never commit keys
+      - id: check-added-large-files   # data and models belong in DVC, not git
+        args: [--maxkb=1024]
+      - id: end-of-file-fixer
+        exclude: ^(data/|reports/|pipelines/kubeflow/compiled_pipeline.yaml)

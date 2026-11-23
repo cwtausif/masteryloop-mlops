@@ -11,7 +11,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    image: masteryloop-api:local
+    image: ${API_IMAGE:-masteryloop-api:local}   # e.g. API_IMAGE=<dockerhub-user>/masteryloop-api:latest
     ports: ["5000:5000"]
     environment:
       MASTERYLOOP_API_KEY: ${MASTERYLOOP_API_KEY:-}
