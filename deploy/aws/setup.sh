@@ -16,7 +16,7 @@
 set -euo pipefail
 
 REGION="${AWS_REGION:-ap-south-1}"
-GITHUB_REPO="${GITHUB_REPO:-TauseefTausee/masteryloop1}"
+GITHUB_REPO="${GITHUB_REPO:-cwtausif/masteryloop-mlops}"
 BUDGET_USD="${BUDGET_USD:-10}"
 ALLOW_FROM="${ALLOW_FROM:-anywhere}"   # anywhere | me
 : "${BUDGET_EMAIL:?set BUDGET_EMAIL to the address that should get budget alerts}"
