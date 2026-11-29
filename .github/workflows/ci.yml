@@ -160,7 +160,7 @@ jobs:
           dvc remote modify --local deploy endpointurl "https://dagshub.com/${DAGSHUB_REPO}.s3"
           dvc remote modify --local deploy access_key_id "$DAGSHUB_TOKEN"
           dvc remote modify --local deploy secret_access_key "$DAGSHUB_TOKEN"
-          dvc pull -r deploy models/production/mastery_model.joblib models/production/mark_detector.joblib
+          dvc pull --force -r deploy models/production/mastery_model.joblib models/production/mark_detector.joblib
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
