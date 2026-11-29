@@ -403,6 +403,6 @@ REPORT.md             architecture, results, risks, contributions
 |---|---|
 | Data and ML engineering | Muhammad Tauseef |
 | Model and pipeline (MLflow, orchestration, monitoring) |Abdul Rehman|
-| Platform (Docker, CI/CD, AWS, Kubernetes) | Tauseef Ur Rehman |
+| Platform (Docker, CI/CD, AWS, Kubernetes) | Tausif Ul Rahman |
 
 Everyone must be able to explain the whole loop at the demo.
