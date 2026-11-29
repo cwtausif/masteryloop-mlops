@@ -89,7 +89,7 @@ def build() -> str:
 <div class="sub">Adaptive paper generation and photo grading for Class 9 and 10 Mathematics — an end-to-end,
 reproducible, tested, deployed and monitored ML system.</div>
 {table(["Item", "Link / value"], [
-    ["Team", "Muhammad Tauseef · Abdul Rehman · Tausif Ul Rahman"],
+    ["Team", "Muhammad Touseef (i248024) · Tausif Ul Rahman (23L-8072) · Abdul Rehman (l24-8010)"],
     ["Live application (AWS)", link(LIVE) + " — dashboard " + link(LIVE + "/ui", "/ui") + ", API docs " + link(LIVE + "/docs", "/docs")],
     ["GitHub repository", link(GITHUB)],
     ["CI/CD runs", link(GITHUB + "/actions")],
@@ -336,10 +336,10 @@ conditional publish step did not execute locally; on a Kubeflow cluster the same
 
     # 15
     s.append("<h2>15. Individual contributions</h2>")
-    s.append(table(["Member", "Primary responsibilities"], [
-        ["Muhammad Tauseef", "Data and ML engineering: curriculum, question bank, simulation, validation, features, models, MLflow, DVC"],
-        ["Abdul Rehman", "MLOps and automation: Feast, Optuna, Airflow, Kubeflow, monitoring, tests, CI"],
-        ["Tausif Ul Rahman", "Deployment and reliability: Flask API and dashboard, BentoML, Docker, Compose, Kubernetes, AWS (EC2, ECR, S3, CloudWatch, IAM/OIDC), CI/CD deployment, security"],
+    s.append(table(["Member", "Roll no.", "Primary responsibilities"], [
+        ["Muhammad Touseef", "i248024", "Data and ML engineering: curriculum, question bank, simulation, validation, features, models, MLflow, DVC"],
+        ["Abdul Rehman", "l24-8010", "MLOps and automation: Feast, Optuna, Airflow, Kubeflow, monitoring, tests, CI"],
+        ["Tausif Ul Rahman", "23L-8072", "Deployment and reliability: Flask API and dashboard, BentoML, Docker, Compose, Kubernetes, AWS (EC2, ECR, S3, CloudWatch, IAM/OIDC), CI/CD deployment, security"],
     ]))
     s.append("<p>All three members reviewed each other's work and can run and explain every part of the system.</p>")
 

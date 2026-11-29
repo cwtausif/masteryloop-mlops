@@ -429,10 +429,10 @@ REPORT.md             architecture, results, risks, contributions
 
 ## Team
 
-| Role | Owner |
-|---|---|
-| Data and ML engineering | Muhammad Tauseef |
-| Model and pipeline (MLflow, orchestration, monitoring) |Abdul Rehman|
-| Platform (Docker, CI/CD, AWS, Kubernetes) | Tausif Ul Rahman |
+| Role | Owner | Roll no. |
+|---|---|---|
+| Data and ML engineering | Muhammad Touseef | i248024 |
+| Model and pipeline (MLflow, orchestration, monitoring) | Abdul Rehman | l24-8010 |
+| Platform (Docker, CI/CD, AWS, Kubernetes) | Tausif Ul Rahman | 23L-8072 |
 
 Everyone must be able to explain the whole loop at the demo.
