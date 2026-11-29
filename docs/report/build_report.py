@@ -222,10 +222,13 @@ are typed artifacts passed between components.</p>""")
 smoke test. A failure in any job stops everything after it. <code>rollback.yml</code> redeploys any earlier ECR tag.</p>
 <p class="ok"><b>Verified end to end.</b> Run #8 (merge of PR #2) passed every gate, waited for approval, logged in to AWS through OIDC,
 pushed the arm64 image to ECR, stored the model artifacts in S3 and deployed to EC2 over Systems Manager; the live
-<code>/model-info</code> then reported git commit <code>46daf74</code>, the commit that was deployed. Students and results on the server were kept.</p>""")
+<code>/model-info</code> then reported git commit <code>46daf74</code>, the commit that was deployed. Students and results on the server were kept.
+Run #12 then deployed again with the DVC-versioned models pulled from DagsHub (mark detector <code>logreg</code>,
+mastery <code>xgboost_tuned</code>, AUC 0.731), so production serves exactly the promoted models.</p>""")
     s.append(fig("ci-approval.png", "Approval gate: the deploy waits for a required reviewer on <code>production</code>.", wide=False))
     s.append(fig("ci-approval-email.png", "GitHub notifies the reviewer that production is waiting for review.", wide=False))
     s.append(fig("ci-deploy-success.png", "Run #8: lint, tests, security, image build and the approved deploy to ECR and EC2 all succeeded."))
+    s.append(fig("ci-run12-dagshub-models.png", "Run #12: second successful deploy, now shipping the promoted models from DagsHub (17m 14s)."))
     s.append(fig("tests.png", "Full test suite: 90 passed."))
 
     # 8
