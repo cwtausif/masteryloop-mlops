@@ -43,6 +43,27 @@ personalized paper P261114-B4862E: {'skill_gap': 11, 'practice': 5, 'retention_c
 
 To grade a real photo of a printed paper: `python scripts/demo_loop.py --photo sheet.jpg --paper-id P...`
 
+### Web page
+
+After `make serve`, open http://localhost:5000. The landing page links to the dashboard, which needs a sign-in:
+**teacher / masteryloop** by default. Set `MASTERYLOOP_USER` and `MASTERYLOOP_PASSWORD` to change it.
+
+The dashboard (http://localhost:5000/ui) has a sidebar with:
+
+- **Dashboard**: totals, latest results, students who need help, recent papers.
+- **Papers**: make standard, board-pattern or personalized papers; download the paper and answer key as PDFs.
+- **Take test**: answer the MCQs on screen. **Grade photo**: upload a photo of page 1 of a printed, filled sheet.
+- **History**: every graded test, by roll number and class.
+- **Students**: the class by roll number (add one, or roll numbers 1 to N at once); each student's skills, tests and papers.
+
+Students are identified by roll number per class. A skill gets a level (weak, developing, strong) once the student has
+answered 2 questions on it (`min_attempts_for_evidence` in `configs/model_params.yaml`). Personalized papers ask about
+those skills first and never repeat a question the student has answered. The page starts in light mode; the sun/moon
+button switches to dark.
+
+Everything is stored in local files (no database): papers in `artifacts/papers/`, graded answers in
+`data/live/attempts_live.csv`, the roster in `data/live/students.json`.
+
 ### DagsHub credentials (once per laptop)
 
 Data and models live on DagsHub's S3-compatible storage. Your token goes in `.dvc/config.local`,
@@ -79,6 +100,16 @@ rm $files && git checkout -- $files                    # same content, LF ending
 | POST | `/papers` | `{"mode": "standard", "board" or "personalized", "class": 9 or 10, "student_id", "units", "n_mcq", "n_short"}` |
 | GET | `/papers/<id>/paper.pdf`, `/answer_key.pdf`, `/layout` | Downloads and bubble positions |
 | POST | `/grade` | Multipart: `image`, `paper_id`, optional `student_id` → marks read, graded, stored |
+| GET | `/` | Landing page |
+| GET/POST | `/login`, GET `/logout` | Static sign-in for the dashboard |
+| GET | `/ui` | Dashboard (needs sign-in) |
+| GET, POST | `/students` | Students by roll number (`?class=`); POST adds to the roster `{"student_id", "name", "class"}` |
+| DELETE | `/students/<class>/<roll>` | Remove a student from the roster (their graded answers are kept) |
+| GET | `/history` | Graded tests, newest first (`?student_id=`, `?class=`) |
+| GET | `/curriculum` | Units and skills for a class (`?class=9`) |
+| GET | `/papers` | Recent papers (`?student_id=`, `?limit=`) |
+| GET | `/papers/<id>/questions` | Questions and options without answers, for taking the test on screen |
+| POST | `/papers/<id>/submit` | `{"answers": {"Q1": "A"}, "student_id"}` → graded and stored like a scan |
 | GET | `/metrics` | Prometheus metrics (requests, latency, graded questions, scan failures) |
 
 Set `MASTERYLOOP_API_KEY` to require an `X-API-Key` header on POST requests.

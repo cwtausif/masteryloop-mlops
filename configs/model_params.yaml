@@ -23,7 +23,7 @@ mastery_bands:
   # Probability of answering the next question on a skill correctly.
   weak: 0.55
   strong: 0.80
-  min_attempts_for_evidence: 3
+  min_attempts_for_evidence: 2   # answers on a skill before it gets a level
 
 mark_detector:
   crop_size: 32

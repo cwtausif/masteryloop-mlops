@@ -64,3 +64,15 @@ def test_personalized_infers_class_from_profile():
     profile = {s: {"p_correct": 0.2, "band": "weak"} for s in skills}
     p = generate_personalized(profile, n_mcq=8, n_short=0, seed=7)
     assert p["class"] == 10 and all(q["skill_ids"][0].startswith("C10-") for q in p["questions"])
+
+
+def test_personalized_revisits_started_skills_first():
+    """Skills with one answer get another question before brand-new skills, so they reach a level sooner."""
+    from src.papers.generator import generate_personalized
+    from src.papers.question_bank import load_bank
+
+    skills = sorted({q["skill_ids"][0] for q in load_bank(9) if q["type"] == "mcq"})
+    started = set(skills[:5])
+    profile = {s: {"p_correct": 0.5, "band": "insufficient_evidence", "attempts": 1 if s in started else 0} for s in skills}
+    paper = generate_personalized(profile, n_mcq=5, n_short=0, seed=1, class_level=9)
+    assert {q["skill_ids"][0] for q in paper["questions"]} == started

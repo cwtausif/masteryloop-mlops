@@ -30,6 +30,7 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, roc_auc_score
 
 from src.common.config import ROOT, model_cfg, path, pipeline_cfg
+from src.data.simulate import ID_DTYPES
 from src.data.validate import validate
 from src.features.build import build_features
 
@@ -113,9 +114,9 @@ def main() -> dict:
     ap.add_argument("--live", default=LIVE_PATH)
     ap.add_argument("--reference", default=pipeline_cfg()["data"]["training_path"])
     a = ap.parse_args()
-    reference = pd.read_csv(ROOT / a.reference, parse_dates=["timestamp"])
+    reference = pd.read_csv(ROOT / a.reference, parse_dates=["timestamp"], dtype=ID_DTYPES)
     live_file = ROOT / a.live
-    live = pd.read_csv(live_file, parse_dates=["timestamp"]) if live_file.exists() else reference.head(0)
+    live = pd.read_csv(live_file, parse_dates=["timestamp"], dtype=ID_DTYPES) if live_file.exists() else reference.head(0)
     report = monitor(reference, live)
     with open(path(REPORT_PATH), "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, indent=2)

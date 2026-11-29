@@ -32,6 +32,8 @@ if [ "${1:-}" = "--all" ]; then
     --query 'SecurityGroups[0].GroupId' --output text)
   if [ "$SG" != "None" ]; then aws ec2 delete-security-group --group-id "$SG" || true; fi
   aws ssm delete-parameter --name /masteryloop/api-key 2>/dev/null || true
+  aws ssm delete-parameter --name /masteryloop/ui-password 2>/dev/null || true
+  aws ssm delete-parameter --name /masteryloop/session-secret 2>/dev/null || true
   for r in masteryloop-ecs-execution masteryloop-ecs-task masteryloop-github-deploy; do
     for p in $(aws iam list-role-policies --role-name "$r" --query PolicyNames --output text 2>/dev/null); do
       aws iam delete-role-policy --role-name "$r" --policy-name "$p"; done

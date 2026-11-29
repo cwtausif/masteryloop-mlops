@@ -23,6 +23,14 @@
         {
           "name": "MASTERYLOOP_API_KEY",
           "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/masteryloop/api-key"
+        },
+        {
+          "name": "MASTERYLOOP_PASSWORD",
+          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/masteryloop/ui-password"
+        },
+        {
+          "name": "MASTERYLOOP_SECRET_KEY",
+          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/masteryloop/session-secret"
         }
       ],
       "healthCheck": {
@@ -51,6 +59,10 @@
         {
           "name": "MODEL_SOURCE",
           "value": "local"
+        },
+        {
+          "name": "MASTERYLOOP_USER",
+          "value": "teacher"
         }
       ],
       "readonlyRootFilesystem": false
