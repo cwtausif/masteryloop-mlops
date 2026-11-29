@@ -12,7 +12,7 @@
 # After the presentation: EC2 console > Instance state > Terminate (deletes everything).
 set -euo pipefail
 
-IMAGE="DOCKERHUB_USER/masteryloop-api:latest"       # <-- the image on Docker Hub
+IMAGE="tausifharaj/masteryloop-api:latest"          # <-- the image on Docker Hub
 DASHBOARD_PASSWORD="CHANGE_THIS_PASSWORD"            # <-- dashboard sign-in password (user: teacher)
 
 dnf install -y docker
