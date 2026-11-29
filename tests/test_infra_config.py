@@ -1,5 +1,7 @@
 """Static checks on deployment and monitoring configuration (deeper checks run in CI with promtool/amtool)."""
 import json
+import os
+import subprocess
 
 import yaml
 
@@ -50,3 +52,36 @@ def test_grafana_dashboard_queries_known_metrics():
     for metric in ("masteryloop_requests_total", "masteryloop_request_seconds_bucket", "masteryloop_drift_detected",
                    "masteryloop_live_auc", "masteryloop_model_info", "masteryloop_predictions_total"):
         assert metric in exprs
+
+
+def test_ec2_deploy_trust_matches_immutable_production_subject():
+    setup = (ROOT / "deploy/ec2/aws-setup.sh").read_text(encoding="utf-8")
+    assignment = next(line for line in setup.splitlines() if line.startswith("GITHUB_OIDC_REPO="))
+    trust = setup.split("cat > /tmp/ml-gh-trust.json <<EOF\n", 1)[1].split("\nEOF", 1)[0]
+    env = {**os.environ, "GITHUB_REPO": "example/project", "GITHUB_OWNER_ID": "123",
+           "GITHUB_REPO_ID": "456", "OIDC_ARN": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"}
+    policy = json.loads(subprocess.check_output(
+        ["bash", "-c", f'{assignment}\ncat <<EOF\n{trust}\nEOF'], env=env, text=True
+    ))
+    statement = policy["Statement"][0]
+    assert statement["Principal"]["Federated"] == env["OIDC_ARN"]
+    assert "sts:AssumeRoleWithWebIdentity" in statement["Action"]
+    assert statement["Condition"] == {"StringEquals": {
+        "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+        "token.actions.githubusercontent.com:sub": "repo:example@123/project@456:environment:production",
+    }}
+    for path, job in [(".github/workflows/ci.yml", "push-and-deploy"),
+                      (".github/workflows/rollback.yml", "rollback")]:
+        assert _docs(path)[0]["jobs"][job]["environment"] == "production"
+
+
+def test_ec2_setup_rejects_invalid_oidc_identity():
+    valid = {"GITHUB_REPO": "example/project", "GITHUB_OWNER_ID": "123",
+             "GITHUB_REPO_ID": "456", "ALERT_EMAIL": "test@example.com"}
+    for invalid in ({"GITHUB_REPO": "example/*"}, {"GITHUB_OWNER_ID": "1*"},
+                    {"GITHUB_REPO_ID": ""}):
+        env = {**os.environ, **valid, **invalid}
+        result = subprocess.run(["bash", str(ROOT / "deploy/ec2/aws-setup.sh")],
+                                env=env, capture_output=True, text=True)
+        assert result.returncode != 0
+        assert "GitHub" in result.stdout + result.stderr
