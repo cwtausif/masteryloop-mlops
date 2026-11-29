@@ -349,3 +349,11 @@ def test_grade_without_paper_rejects_unreadable_photo(client):
     blank = cv2.imencode(".jpg", (255 * __import__("numpy").ones((400, 300, 3), "uint8")))[1].tobytes()
     r = client.post("/grade", data={"image": (io.BytesIO(blank), "blank.jpg")})
     assert r.status_code == 422 and "QR" in r.json["error"]
+
+
+def test_landing_screenshots_are_served(client):
+    for name in ("dashboard", "student", "grading", "class-sets"):
+        r = client.get(f"/static/screen-{name}.webp")
+        assert r.status_code == 200 and r.mimetype == "image/webp"
+        assert f"/static/screen-{name}.webp".encode() in client.get("/").data
+    assert client.get("/static/../app.py").status_code == 404

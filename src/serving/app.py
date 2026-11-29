@@ -54,7 +54,7 @@ import cv2
 import joblib
 import numpy as np
 import pandas as pd
-from flask import Flask, abort, jsonify, redirect, request, send_file, session
+from flask import Flask, abort, jsonify, redirect, request, send_file, send_from_directory, session
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, Info, generate_latest
 
 from src.common.config import ROOT, model_cfg, path, pipeline_cfg
@@ -489,6 +489,11 @@ def create_app() -> Flask:
         for k, v in fill.items():
             html = html.replace("{{" + k + "}}", v)
         return html, 200, {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store"}
+
+    @app.get("/static/<path:name>")
+    def static_file(name):
+        """Images for the public pages (screenshots). Cached for a day."""
+        return send_from_directory(UI_DIR / "static", name, max_age=86400)
 
     @app.get("/")
     def landing():
