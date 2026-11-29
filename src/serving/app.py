@@ -924,6 +924,8 @@ def create_app() -> Flask:
         """Alertmanager webhook. Firing alerts labelled action=retrain start the retraining DAG."""
         from src.monitoring.retrain_trigger import handle_alerts
 
+import utils.transport
+import utils.session
         body = request.get_json(silent=True)
         if not isinstance(body, dict) or not isinstance(body.get("alerts"), list):
             abort(400, "expected an Alertmanager webhook payload")
