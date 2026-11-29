@@ -432,7 +432,7 @@ REPORT.md             architecture, results, risks, contributions
 | Role | Owner | Roll no. |
 |---|---|---|
 | Data and ML engineering | Muhammad Touseef | i248024 |
-| Model and pipeline (MLflow, orchestration, monitoring) | Abdul Rehman | l24-8010 |
+| Model and pipeline (MLflow, orchestration, monitoring) | Abdul Rehman | 24L-8010 |
 | Platform (Docker, CI/CD, AWS, Kubernetes) | Tausif Ul Rahman | 23L-8072 |
 
 Everyone must be able to explain the whole loop at the demo.

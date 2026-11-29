@@ -1,6 +1,6 @@
 # MasteryLoop: technical report
 
-MLOps course term project, FAST-NUCES Lahore. Team: Muhammad Touseef (i248024), Tausif Ul Rahman (23L-8072), Abdul Rehman (l24-8010).
+MLOps course term project, FAST-NUCES Lahore. Team: Muhammad Touseef (i248024), Tausif Ul Rahman (23L-8072), Abdul Rehman (24L-8010).
 
 ## 1. Problem
 
@@ -204,7 +204,7 @@ keeping the current model. `make drift-demo` creates a controlled drift event fo
 | Member | Roll no. | Main responsibilities |
 |---|---|---|
 | Muhammad Touseef | i248024 | Data and ML engineering: curriculum, question bank, simulation, validation, features, models, MLflow, DVC |
-| Abdul Rehman | l24-8010 | Pipelines: Feast, Optuna, Airflow, Kubeflow, monitoring, tests, CI |
+| Abdul Rehman | 24L-8010 | Pipelines: Feast, Optuna, Airflow, Kubeflow, monitoring, tests, CI |
 | Tausif Ul Rahman | 23L-8072 | Platform: Flask API, BentoML, Docker, Compose, Kubernetes, AWS, security |
 
 Every pull request is reviewed by another member, and all three members can run and explain every part of the system.
