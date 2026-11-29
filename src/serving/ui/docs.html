@@ -127,6 +127,21 @@ function curl(e, base) {
   return parts.join(" \\\n  ");
 }
 
+// Copy text to the clipboard. The Clipboard API only works on https or localhost, so on a plain-http
+// server fall back to selecting a hidden textarea and using the copy command.
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+  return ok;
+}
 fetch("/docs/endpoints.json").then((r) => r.json()).then(({ base_url, auth_required, endpoints }) => {
   document.getElementById("base").textContent = base_url;
   document.getElementById("quick").textContent =
@@ -159,7 +174,7 @@ fetch("/docs/endpoints.json").then((r) => r.json()).then(({ base_url, auth_requi
 document.addEventListener("click", (e) => {
   const c = e.target.closest(".copy");
   if (c) {
-    navigator.clipboard?.writeText(c.nextElementSibling.textContent).then(() => { c.textContent = "Copied"; setTimeout(() => (c.textContent = "Copy"), 1200); });
+    copyText(c.nextElementSibling.textContent).then((ok) => { c.textContent = ok ? "Copied" : "Copy failed"; setTimeout(() => (c.textContent = "Copy"), 1200); });
     return;
   }
   const h = e.target.closest(".ep-head");
