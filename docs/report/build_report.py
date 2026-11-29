@@ -220,12 +220,12 @@ are typed artifacts passed between components.</p>""")
 (6) <b>deploy</b> — only on <code>main</code>, only after a reviewer approves the <code>production</code> environment: OIDC login to AWS
 (no stored keys), arm64 image pushed to <b>Amazon ECR</b>, model artifacts to <b>S3</b>, deploy to EC2 through Systems Manager, public
 smoke test. A failure in any job stops everything after it. <code>rollback.yml</code> redeploys any earlier ECR tag.</p>
-<p class="note"><b>Status of the automated deploy step.</b> The quality gates, the approval gate and the AWS resources (ECR, S3, roles)
-work; the deploy job's final OIDC login (<code>sts:AssumeRoleWithWebIdentity</code>) is still rejected by AWS and is being finalized.
-The release currently live on EC2 was installed by the same on-instance script (<code>deploy/ec2/remote-deploy.sh</code>, with
-health-check auto-rollback) sent through AWS Systems Manager from CloudShell, which is the exact path the CI job uses after login.</p>""")
+<p class="ok"><b>Verified end to end.</b> Run #8 (merge of PR #2) passed every gate, waited for approval, logged in to AWS through OIDC,
+pushed the arm64 image to ECR, stored the model artifacts in S3 and deployed to EC2 over Systems Manager; the live
+<code>/model-info</code> then reported git commit <code>46daf74</code>, the commit that was deployed. Students and results on the server were kept.</p>""")
     s.append(fig("ci-approval.png", "Approval gate: the deploy waits for a required reviewer on <code>production</code>.", wide=False))
     s.append(fig("ci-approval-email.png", "GitHub notifies the reviewer that production is waiting for review.", wide=False))
+    s.append(fig("ci-deploy-success.png", "Run #8: lint, tests, security, image build and the approved deploy to ECR and EC2 all succeeded."))
     s.append(fig("tests.png", "Full test suite: 90 passed."))
 
     # 8
@@ -250,7 +250,7 @@ OpenAPI/Swagger at {link(LIVE + '/docs')} and a Postman collection. <b>BentoML</
         ["Model artifacts", "Amazon S3 <code>masteryloop-artifacts-&lt;account&gt;-ap-south-1</code> (private, encrypted, versioned)"],
         ["Logs and alarms", "CloudWatch Logs <code>/masteryloop/api</code> (14 days); metric filters on request logs; alarms on 5xx, latency, CPU and status checks; SNS email"],
         ["Credentials", "IAM instance role (least privilege) and a GitHub OIDC deploy role restricted to this repository; no access keys anywhere"],
-        ["Automated deployment", "GitHub Actions (approval-gated) → ECR → Systems Manager Run Command; health-checked with automatic rollback (CI login step being finalized; see Section 7)"],
+        ["Automated deployment", "GitHub Actions (approval-gated) → ECR → Systems Manager Run Command; health-checked with automatic rollback"],
         ["Cost control", "AWS Budgets alert at 80%; smallest practical instance; teardown script"],
     ]))
     s.append("""<p><b>Access control:</b> the security group allows only HTTP (port 80); the dashboard needs a sign-in (password set at launch);
