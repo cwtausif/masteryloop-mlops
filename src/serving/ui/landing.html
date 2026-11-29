@@ -161,10 +161,40 @@
   .footnote { color: var(--muted); font-size: 13px; margin-top: 16px; }
   @media (max-width: 900px) { .numbers { grid-template-columns: 1fr 1fr; } }
 
-  /* stack */
-  .stack { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
-  .chip small { color: var(--muted); font-weight: 500; margin-left: 4px; }
+  /* MLOps loop */
+  .loop-wrap { display: grid; grid-template-columns: 560px 1fr; gap: 56px; align-items: center; }
+  .ring { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; margin: 0 auto; }
+  .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ring-center { position: absolute; inset: 30%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .ring-center b { font-size: 44px; letter-spacing: -.02em; line-height: 1; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ring-center span { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .node { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; padding: 7px 13px 7px 7px; border-radius: 999px;
+          border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+          box-shadow: 0 2px 8px rgba(20, 26, 36, .06); transition: transform .2s, border-color .2s, box-shadow .2s; white-space: nowrap; }
+  .node .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: var(--accent-soft); color: var(--accent); }
+  .node:hover, .node:focus-visible { border-color: var(--accent); outline: none; }
+  .node.active { transform: translate(-50%, -50%) scale(1.08); border-color: transparent; color: #fff;
+                 background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .node.active .n { background: rgba(255,255,255,.22); color: #fff; }
+  .detail { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px; box-shadow: var(--shadow); min-height: 330px; }
+  .detail .stage { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .detail h3 { font-size: 28px; margin: 6px 0 10px; letter-spacing: -.01em; }
+  .detail p { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+  .detail .fact { display: flex; align-items: baseline; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--bg2); margin-bottom: 18px; }
+  .detail .fact b { font-size: 30px; letter-spacing: -.02em; color: var(--accent); }
+  .detail .fact span { color: var(--muted); font-size: 14px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tool { padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; }
+  .detail-anim { animation: fadeUp .35s ease both; }
+  .loop-hint { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
+  @media (max-width: 1100px) { .loop-wrap { grid-template-columns: 1fr; gap: 28px; } }
+  @media (max-width: 620px) {
+    .node { padding: 4px; } .node .t { display: none; } .node .n { width: 30px; height: 30px; font-size: 14px; }
+    .ring-center b { font-size: 30px; } .ring-center span { font-size: 12px; }
+    .detail { padding: 22px; min-height: 0; } .detail h3 { font-size: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .detail-anim { animation: none; } .ring .dot { display: none; } }
 
   /* final cta */
   .final { text-align: center; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-radius: 24px; padding: 56px 24px; }
@@ -310,7 +340,7 @@
         <div class="number"><b>99.6%</b><span>of questions read correctly on 900 held-out photographed answers</span></div>
         <div class="number"><b id="auc">0.73</b><span>AUC of the mastery model, against 0.57 for a frequency baseline</span></div>
         <div class="number"><b>4</b><span>mastery models compared: baseline, BKT, PFA and XGBoost</span></div>
-        <div class="number"><b>89</b><span>automated tests, from data checks to the full grading loop</span></div>
+        <div class="number"><b>90</b><span>automated tests, from data checks to the full grading loop</span></div>
       </div>
       <p class="footnote">Mark detector measured on synthetic phone photos; mastery model on simulated Class 9 and 10 students.</p>
     </div>
@@ -319,15 +349,23 @@
   <section id="stack">
     <div class="wrap">
       <div class="kicker">Under the hood</div>
-      <h2>A full MLOps pipeline</h2>
-      <p class="sub">From versioned data to monitored production: retraining starts on its own when the data drifts.</p>
-      <div class="stack">
-        <span class="chip">DVC <small>data &amp; pipeline</small></span><span class="chip">MLflow <small>experiments &amp; registry</small></span>
-        <span class="chip">Optuna <small>tuning</small></span><span class="chip">Feast <small>feature store</small></span>
-        <span class="chip">XGBoost <small>mastery model</small></span><span class="chip">OpenCV <small>sheet reading</small></span>
-        <span class="chip">Flask &amp; BentoML <small>serving</small></span><span class="chip">Prometheus &amp; Grafana <small>monitoring</small></span>
-        <span class="chip">Airflow <small>retraining</small></span><span class="chip">Docker &amp; Kubernetes <small>deployment</small></span>
-        <span class="chip">AWS <small>cloud</small></span><span class="chip">GitHub Actions <small>CI/CD</small></span>
+      <h2>The MLOps loop behind every paper</h2>
+      <p class="sub">Ten stages, wired together: a commit is tested and gated, a promoted model is shipped, and drift found in production starts retraining on its own.</p>
+      <div class="loop-wrap">
+        <div class="ring" id="ring">
+          <svg viewBox="0 0 560 560" aria-hidden="true">
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2457C5"/><stop offset="1" stop-color="#6A43D8"/></linearGradient></defs>
+            <circle cx="280" cy="280" r="215" fill="none" stroke="url(#ringGrad)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".55"/>
+            <circle cx="280" cy="280" r="215" fill="none" stroke="url(#ringGrad)" stroke-width="3" opacity=".18"/>
+            <path id="ringPath" d="M280,65 a215,215 0 1,1 -0.1,0" fill="none"/>
+            <circle class="dot" r="7" fill="url(#ringGrad)"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#ringPath"/></animateMotion></circle>
+          </svg>
+          <div class="ring-center"><b>10</b><span>stages, one loop</span></div>
+        </div>
+        <div>
+          <div class="detail" id="detail" aria-live="polite"></div>
+          <p class="loop-hint">Click a stage, or watch the loop go round.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -367,6 +405,60 @@
       document.querySelectorAll("[data-theme-toggle]").forEach(function (x) { x.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode"); });
     });
   });
+</script>
+
+<script>
+  // The MLOps loop: 10 stages around a ring; the detail card shows the selected one.
+  (function () {
+    var stages = [
+      { t: "Version data", d: "Every dataset and trained model is a DVC output stored on a DagsHub S3 remote, so one command rebuilds exactly the same thing on any machine.", f: ["dvc repro", "rebuilds the whole pipeline"], tools: ["DVC", "DagsHub S3", "Git"] },
+      { t: "Validate", d: "A validation stage checks columns, nulls, answer values and skill IDs against the curriculum, and stops the pipeline before bad data reaches training.", f: ["0", "errors in the last run"], tools: ["DVC stage", "pandas", "curriculum map"] },
+      { t: "Features", d: "Feast serves the same features to training and to the live API. A test proves there is no training–serving skew.", f: ["3", "feature views in one feature service"], tools: ["Feast", "Parquet", "SQLite online store"] },
+      { t: "Experiment", d: "Five candidate models are compared on held-out students. Every MLflow run records its data version and git commit; Optuna tunes XGBoost.", f: ["25", "Optuna trials per tuning run"], tools: ["MLflow", "Optuna", "XGBoost", "BKT", "PFA"] },
+      { t: "Quality gate", d: "A model is promoted only if it beats the baseline and is never worse than production. The winner gets the alias champion in the registry.", f: ["0.731", "AUC of the model in production"], tools: ["MLflow Registry", "quality gate", "rollback"] },
+      { t: "CI/CD", d: "Every push runs lint, the quick pipeline, the full test suite, security scans and a smoke test. Production deploys need a human approval.", f: ["90", "automated tests on every push"], tools: ["GitHub Actions", "pytest", "ruff", "bandit", "pip-audit", "Trivy"] },
+      { t: "Package", d: "One Docker image holds the API, the dashboard and both trained models. It runs as a non-root user with a health check.", f: ["1", "image from laptop to cloud"], tools: ["Docker", "Docker Hub", "BentoML", "gunicorn"] },
+      { t: "Deploy", d: "Live on AWS today; the same image also runs on ECS Fargate with automatic rollback, or on Kubernetes with autoscaling from 2 to 6 pods.", f: ["AWS", "EC2, ECS Fargate, Kubernetes"], tools: ["AWS EC2", "ECS Fargate", "ECR", "Kubernetes HPA"] },
+      { t: "Monitor", d: "The API exposes metrics for requests, latency, grading and live model accuracy. Alerts fire on errors, slow responses and drift.", f: ["7", "alert rules with runbooks"], tools: ["Prometheus", "Grafana", "Alertmanager", "CloudWatch"] },
+      { t: "Retrain", d: "When live answers drift (PSI, z-test, live AUC), an alert starts the retraining DAG. The new model still has to pass the quality gate.", f: ["↺", "back to the start of the loop"], tools: ["Airflow", "Kubeflow", "drift monitor"] }
+    ];
+    var ring = document.getElementById("ring"), detail = document.getElementById("detail");
+    if (!ring || !detail) return;
+    var buttons = [], current = 0, timer = null;
+    stages.forEach(function (st, i) {
+      var a = (i / stages.length) * 2 * Math.PI - Math.PI / 2;       // start at the top, go clockwise
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "node";
+      b.style.left = (50 + 38.4 * Math.cos(a)) + "%";
+      b.style.top = (50 + 38.4 * Math.sin(a)) + "%";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = String(i + 1);
+      var t = document.createElement("span"); t.className = "t"; t.textContent = st.t;
+      b.append(n, t);
+      b.setAttribute("aria-label", "Stage " + (i + 1) + ": " + st.t);
+      b.addEventListener("click", function () { stop(); show(i); });
+      ring.appendChild(b); buttons.push(b);
+    });
+    function show(i) {
+      current = i; var st = stages[i];
+      buttons.forEach(function (b, k) { b.classList.toggle("active", k === i); b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      detail.replaceChildren();
+      var box = document.createElement("div"); box.className = "detail-anim";
+      var s1 = document.createElement("div"); s1.className = "stage"; s1.textContent = "Stage " + (i + 1) + " of " + stages.length;
+      var h = document.createElement("h3"); h.textContent = st.t;
+      var p = document.createElement("p"); p.textContent = st.d;
+      var f = document.createElement("div"); f.className = "fact";
+      var fb = document.createElement("b"); fb.textContent = st.f[0];
+      var fs = document.createElement("span"); fs.textContent = st.f[1];
+      f.append(fb, fs);
+      var tl = document.createElement("div"); tl.className = "tools";
+      st.tools.forEach(function (x) { var c = document.createElement("span"); c.className = "tool"; c.textContent = x; tl.appendChild(c); });
+      box.append(s1, h, p, f, tl); detail.appendChild(box);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    show(0);
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) timer = setInterval(function () { show((current + 1) % stages.length); }, 4200);
+  })();
 </script>
 </body>
 </html>
