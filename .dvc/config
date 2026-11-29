@@ -2,8 +2,8 @@
     autostage = true
     remote = dagshub
 ['remote "origin"']
-    url = https://dagshub.com/TauseefTausee/masteryloop1.dvc
+    url = https://dagshub.com/cwtausif/masteryloop.dvc
     auth = basic
 ['remote "dagshub"']
     url = s3://dvc
-    endpointurl = https://dagshub.com/TauseefTausee/masteryloop1.s3
+    endpointurl = https://dagshub.com/cwtausif/masteryloop.s3
