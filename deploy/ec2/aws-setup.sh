@@ -2,7 +2,7 @@
 # One-time AWS setup for the EC2 deployment. Run it in AWS CloudShell (AWS console > CloudShell icon), which
 # uses your console sign-in, so no access keys are created or stored anywhere:
 #
-#   GITHUB_REPO=owner/repo ALERT_EMAIL=you@example.com bash aws-setup.sh
+#   GITHUB_REPO=owner/repo GITHUB_OWNER_ID=123 GITHUB_REPO_ID=456 ALERT_EMAIL=you@example.com bash aws-setup.sh
 #
 # Optional: INSTANCE_ID (default: the running instance named masteryloop-demo), BUDGET_USD (default 150,
 # account-wide monthly budget, email at 80%), AWS_REGION (default ap-south-1).
@@ -17,7 +17,13 @@ set -euo pipefail
 
 REGION="${AWS_REGION:-ap-south-1}"
 : "${GITHUB_REPO:?set GITHUB_REPO=owner/repo (the GitHub repository that deploys)}"
+: "${GITHUB_OWNER_ID:?set GITHUB_OWNER_ID to the numeric GitHub owner ID}"
+: "${GITHUB_REPO_ID:?set GITHUB_REPO_ID to the numeric GitHub repository ID}"
 : "${ALERT_EMAIL:?set ALERT_EMAIL to the address for budget and alarm emails}"
+[[ "$GITHUB_REPO" =~ ^[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+$ && "$GITHUB_OWNER_ID" =~ ^[0-9]+$ && "$GITHUB_REPO_ID" =~ ^[0-9]+$ ]] || {
+  echo "Invalid GitHub repository name or numeric IDs"; exit 1;
+}
+GITHUB_OIDC_REPO="${GITHUB_REPO%%/*}@${GITHUB_OWNER_ID}/${GITHUB_REPO#*/}@${GITHUB_REPO_ID}"
 BUDGET_USD="${BUDGET_USD:-150}"
 export AWS_DEFAULT_REGION="$REGION"
 
@@ -131,7 +137,7 @@ elif [[ "$ATTACHED" != *"instance-profile/$EC2_ROLE" ]]; then
   echo "The instance already has another role ($ATTACHED); not replacing it. Attach $EC2_ROLE by hand if intended."; exit 1
 fi
 
-say "6. GitHub deploy role $DEPLOY_ROLE (OIDC, only workflows of $GITHUB_REPO; deploys also need the production approval)"
+say "6. GitHub deploy role $DEPLOY_ROLE (OIDC, only $GITHUB_REPO environment 'production')"
 OIDC_ARN="arn:aws:iam::${ACCOUNT}:oidc-provider/token.actions.githubusercontent.com"
 aws iam get-open-id-connect-provider --open-id-connect-provider-arn "$OIDC_ARN" >/dev/null 2>&1 || \
   aws iam create-open-id-connect-provider --url https://token.actions.githubusercontent.com \
@@ -139,8 +145,8 @@ aws iam get-open-id-connect-provider --open-id-connect-provider-arn "$OIDC_ARN" 
 cat > /tmp/ml-gh-trust.json <<EOF
 {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Federated":"${OIDC_ARN}"},
  "Action":["sts:AssumeRoleWithWebIdentity","sts:TagSession"],
- "Condition":{"StringEquals":{"token.actions.githubusercontent.com:aud":"sts.amazonaws.com"},
-   "StringLike":{"token.actions.githubusercontent.com:sub":"repo:${GITHUB_REPO}:*"}}}]}
+ "Condition":{"StringEquals":{"token.actions.githubusercontent.com:aud":"sts.amazonaws.com",
+   "token.actions.githubusercontent.com:sub":"repo:${GITHUB_OIDC_REPO}:environment:production"}}}]}
 EOF
 cat > /tmp/ml-gh-policy.json <<EOF
 {"Version":"2012-10-17","Statement":[
