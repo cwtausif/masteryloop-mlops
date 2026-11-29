@@ -60,7 +60,7 @@ jobs:
           docker run --rm -v "$PWD/monitoring/alertmanager:/etc/alertmanager:ro" --entrypoint amtool
           prom/alertmanager:v0.27.0 check-config /etc/alertmanager/alertmanager.yml
       - name: AWS setup scripts (shellcheck)
-        run: shellcheck deploy/aws/*.sh
+        run: shellcheck deploy/aws/*.sh deploy/ec2/*.sh
       - name: Kubernetes manifests (kubeconform)
         run: >
           docker run --rm -v "$PWD/k8s:/k8s:ro" ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary
@@ -134,56 +134,57 @@ jobs:
           docker logs api
 
   push-and-deploy:
-    name: Push to ECR and deploy to ECS
+    name: Push to ECR and deploy to EC2
     needs: build-image
     # Only from main, and only once AWS is configured (repo variable DEPLOY_ENABLED=true).
     if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
-    environment: production   # add required reviewers here = manual approval gate
+    environment: production   # required reviewers on this environment = manual approval gate
+    env:
+      EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      PUBLIC_URL: ${{ vars.PUBLIC_URL || 'http://3.6.252.236' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: reports-and-models
-      - name: Use the promoted model from DVC (DagsHub) when a token is configured
+      - name: Use the promoted models from DVC (DagsHub) when a token is configured
         env:
           DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
+          DAGSHUB_REPO: ${{ vars.DAGSHUB_REPO || 'cwtausif/masteryloop' }}
         run: |
-          if [ -z "$DAGSHUB_TOKEN" ]; then echo "No DAGSHUB_TOKEN: deploying the model trained in CI"; exit 0; fi
+          if [ -z "$DAGSHUB_TOKEN" ]; then echo "No DAGSHUB_TOKEN: deploying the models trained and gated in this run"; exit 0; fi
           pip install "dvc[s3]==3.67.1"
-          dvc remote modify dagshub --local access_key_id "$DAGSHUB_TOKEN"
-          dvc remote modify dagshub --local secret_access_key "$DAGSHUB_TOKEN"
-          dvc pull models/production/mastery_model.joblib models/production/mark_detector.joblib
+          dvc remote add --local -f deploy s3://dvc
+          dvc remote modify --local deploy endpointurl "https://dagshub.com/${DAGSHUB_REPO}.s3"
+          dvc remote modify --local deploy access_key_id "$DAGSHUB_TOKEN"
+          dvc remote modify --local deploy secret_access_key "$DAGSHUB_TOKEN"
+          dvc pull -r deploy models/production/mastery_model.joblib models/production/mark_detector.joblib
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
-      - name: Fill account id and region in the task definition
-        run: |
-          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
-          sed -i "s/<ACCOUNT_ID>/${ACCOUNT}/g; s/<REGION>/${AWS_REGION}/g" deploy/aws/task-definition.json
       - id: ecr
         uses: aws-actions/amazon-ecr-login@v2
-      - name: Build and push
+      - uses: docker/setup-qemu-action@v3      # the EC2 instance is Arm (t4g): build for linux/arm64
+      - uses: docker/setup-buildx-action@v3
+      - name: Build (arm64) and push to ECR
         env:
-          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
         run: |
-          docker build -f docker/Dockerfile -t "$IMAGE" .
-          docker push "$IMAGE"
+          IMAGE="$REGISTRY/$ECR_REPOSITORY:${GITHUB_SHA::7}"
+          docker buildx build --platform linux/arm64 -f docker/Dockerfile \
+            -t "$IMAGE" -t "$REGISTRY/$ECR_REPOSITORY:latest" --push .
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
-      - name: Render task definition
-        id: taskdef
-        uses: aws-actions/amazon-ecs-render-task-definition@v1
-        with:
-          task-definition: deploy/aws/task-definition.json
-          container-name: masteryloop-api
-          image: ${{ env.IMAGE }}
-      - name: Deploy to ECS (rolls back automatically if the new tasks fail health checks)
-        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
-        with:
-          task-definition: ${{ steps.taskdef.outputs.task-definition }}
-          service: masteryloop-api
-          cluster: masteryloop
-          wait-for-service-stability: true
-      - name: Show the endpoint
-        run: bash deploy/aws/endpoint.sh || true
+      - name: Store the deployed model artifacts in S3
+        run: |
+          aws s3 cp models/production "s3://$S3_BUCKET/models/${GITHUB_SHA::7}/" --recursive --exclude ".gitkeep"
+          aws s3 cp dvc.lock "s3://$S3_BUCKET/models/${GITHUB_SHA::7}/dvc.lock"
+          aws s3 cp reports "s3://$S3_BUCKET/models/${GITHUB_SHA::7}/reports/" --recursive --exclude "*" --include "*evaluation*.json"
+      - name: Deploy to EC2 (SSM Run Command; rolls back by itself if /health fails)
+        run: bash deploy/ec2/ssm-deploy.sh "$IMAGE"
+      - name: Check the public endpoint
+        run: |
+          for i in $(seq 1 20); do curl -sf "$PUBLIC_URL/health" && break; sleep 5; done
+          curl -sf "$PUBLIC_URL/model-info" | head -c 600; echo
