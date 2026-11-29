@@ -153,11 +153,16 @@ def generate_personalized(profile: dict, n_mcq: int | None = None, n_short: int 
             for q in got:
                 reasons[q["question_id"]] = reason
             chosen += got
-        if len(chosen) < n:  # gather evidence on skills we know little about
-            got = _spread_pick([q for q in pool(unknown, qtype) if q not in chosen], n - len(chosen), rng)
-            for q in got:
-                reasons[q["question_id"]] = "diagnostic"
-            chosen += got
+        # gather evidence on skills we know little about: first the skills already started (one more answer
+        # can give them a level), then skills the student has never been asked about
+        started = [s for s in unknown if profile[s].get("attempts", 0) > 0]
+        fresh = [s for s in unknown if profile[s].get("attempts", 0) == 0]
+        for group in (started, fresh):
+            if len(chosen) < n:
+                got = _spread_pick([q for q in pool(group, qtype) if q not in chosen], n - len(chosen), rng)
+                for q in got:
+                    reasons[q["question_id"]] = "diagnostic"
+                chosen += got
         if len(chosen) < n:  # still short: fill for coverage
             rest = [q for q in bank if q["type"] == qtype and q not in chosen]
             chosen += _spread_pick(rest, n - len(chosen), rng)

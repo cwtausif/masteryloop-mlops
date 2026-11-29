@@ -2,6 +2,7 @@
 # One-time AWS setup for MasteryLoop. Run from the repo root in WSL/Ubuntu or macOS:
 #
 #   BUDGET_EMAIL=you@example.com bash deploy/aws/setup.sh
+#   BUDGET_EMAIL=you@example.com ALLOW_FROM=me bash deploy/aws/setup.sh   # only your current IP can connect
 #
 # Needs: AWS CLI v2 logged in as your IAM admin user (aws configure), Docker running, and a trained
 # model in models/production/ (dvc pull or dvc repro). Safe to re-run: existing resources are kept.
@@ -9,13 +10,15 @@
 # Creates (smallest practical sizes):
 #   budget alert, private S3 bucket, ECR repository (scan on push), CloudWatch log group (14 days),
 #   CloudWatch alarms (5xx errors, slow requests, CPU) emailing BUDGET_EMAIL through SNS,
-#   API key in SSM Parameter Store, two ECS task roles, GitHub OIDC deploy role (least privilege),
-#   ECS Fargate cluster + service (0.5 vCPU / 1 GB, 1 task), security group open only to your IP.
+#   API key, dashboard password and session secret in SSM Parameter Store, two ECS task roles,
+#   GitHub OIDC deploy role (least privilege), ECS Fargate cluster + service (0.5 vCPU / 1 GB, 1 task),
+#   security group on port 5000: open to anyone (default, for demos) or only your IP (ALLOW_FROM=me).
 set -euo pipefail
 
 REGION="${AWS_REGION:-ap-south-1}"
-GITHUB_REPO="${GITHUB_REPO:-TauseefTausee/masteryloop1}"
+GITHUB_REPO="${GITHUB_REPO:-cwtausif/masteryloop-mlops}"
 BUDGET_USD="${BUDGET_USD:-10}"
+ALLOW_FROM="${ALLOW_FROM:-anywhere}"   # anywhere | me
 : "${BUDGET_EMAIL:?set BUDGET_EMAIL to the address that should get budget alerts}"
 
 export AWS_DEFAULT_REGION="$REGION"
@@ -106,6 +109,17 @@ if ! aws ssm get-parameter --name /masteryloop/api-key >/dev/null 2>&1; then
   echo "   New API key (store it in your password manager; it is not shown again): ${API_KEY}"
 fi
 
+say "5b. Dashboard sign-in password and session secret in SSM (encrypted)"
+if ! aws ssm get-parameter --name /masteryloop/ui-password >/dev/null 2>&1; then
+  UI_PASSWORD=$(openssl rand -base64 18 | tr -dc 'A-Za-z0-9' | cut -c1-16)
+  aws ssm put-parameter --name /masteryloop/ui-password --type SecureString --value "$UI_PASSWORD" >/dev/null
+  echo "   Dashboard sign-in: username 'teacher', password ${UI_PASSWORD}"
+  echo "   (read it again later: aws ssm get-parameter --name /masteryloop/ui-password --with-decryption --query Parameter.Value --output text)"
+fi
+if ! aws ssm get-parameter --name /masteryloop/session-secret >/dev/null 2>&1; then
+  aws ssm put-parameter --name /masteryloop/session-secret --type SecureString --value "$(openssl rand -hex 32)" >/dev/null
+fi
+
 say "6. IAM roles"
 role() {  # name, trust file, inline policy file (optional), managed policy ARN (optional)
   aws iam get-role --role-name "$1" >/dev/null 2>&1 || \
@@ -130,21 +144,22 @@ say "7. First image: build locally and push to ECR"
 REGISTRY="${ACCOUNT}.dkr.ecr.${REGION}.amazonaws.com"
 IMAGE="${REGISTRY}/${REPO_NAME}:initial-$(git rev-parse --short HEAD)"
 aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
-docker build -f docker/Dockerfile -t "$IMAGE" .
+# Fargate runs X86_64 (task-definition.json); build for it explicitly so Apple Silicon Macs work too.
+docker build --platform linux/amd64 -f docker/Dockerfile -t "$IMAGE" .
 docker push "$IMAGE"
 
-say "8. Network: default VPC, security group open only to your IP on port 5000"
+say "8. Network: default VPC, security group on port 5000 (${ALLOW_FROM})"
 VPC=$(aws ec2 describe-vpcs --filters Name=isDefault,Values=true --query 'Vpcs[0].VpcId' --output text)
 SUBNETS=$(aws ec2 describe-subnets --filters "Name=vpc-id,Values=${VPC}" "Name=default-for-az,Values=true" \
   --query 'Subnets[].SubnetId' --output text | tr '\t' ',')
-MY_IP="$(curl -s https://checkip.amazonaws.com)/32"
+if [ "$ALLOW_FROM" = "me" ]; then CIDR="$(curl -s https://checkip.amazonaws.com)/32"; else CIDR="0.0.0.0/0"; fi
 SG=$(aws ec2 describe-security-groups --filters "Name=group-name,Values=masteryloop-api" "Name=vpc-id,Values=${VPC}" \
   --query 'SecurityGroups[0].GroupId' --output text)
 if [ "$SG" = "None" ]; then
   SG=$(aws ec2 create-security-group --group-name masteryloop-api --description "MasteryLoop API" \
     --vpc-id "$VPC" --query GroupId --output text)
 fi
-aws ec2 authorize-security-group-ingress --group-id "$SG" --protocol tcp --port 5000 --cidr "$MY_IP" 2>/dev/null || true
+aws ec2 authorize-security-group-ingress --group-id "$SG" --protocol tcp --port 5000 --cidr "$CIDR" 2>/dev/null || true
 
 say "9. ECS Fargate cluster, task definition and service"
 # shellcheck disable=SC2016  # backticks below are JMESPath literals for --query, not shell

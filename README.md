@@ -43,6 +43,27 @@ personalized paper P261114-B4862E: {'skill_gap': 11, 'practice': 5, 'retention_c
 
 To grade a real photo of a printed paper: `python scripts/demo_loop.py --photo sheet.jpg --paper-id P...`
 
+### Web page
+
+After `make serve`, open http://localhost:5000. The landing page links to the dashboard, which needs a sign-in:
+**teacher / masteryloop** by default. Set `MASTERYLOOP_USER` and `MASTERYLOOP_PASSWORD` to change it.
+
+The dashboard (http://localhost:5000/ui) has a sidebar with:
+
+- **Dashboard**: totals, latest results, students who need help, recent papers.
+- **Papers**: make standard, board-pattern or personalized papers; download the paper and answer key as PDFs.
+- **Take test**: answer the MCQs on screen. **Grade photo**: upload a photo of page 1 of a printed, filled sheet.
+- **History**: every graded test, by roll number and class.
+- **Students**: the class by roll number (add one, or roll numbers 1 to N at once); each student's skills, tests and papers.
+
+Students are identified by roll number per class. A skill gets a level (weak, developing, strong) once the student has
+answered 2 questions on it (`min_attempts_for_evidence` in `configs/model_params.yaml`). Personalized papers ask about
+those skills first and never repeat a question the student has answered. The page starts in light mode; the sun/moon
+button switches to dark.
+
+Everything is stored in local files (no database): papers in `artifacts/papers/`, graded answers in
+`data/live/attempts_live.csv`, the roster in `data/live/students.json`.
+
 ### DagsHub credentials (once per laptop)
 
 Data and models live on DagsHub's S3-compatible storage. Your token goes in `.dvc/config.local`,
@@ -79,6 +100,16 @@ rm $files && git checkout -- $files                    # same content, LF ending
 | POST | `/papers` | `{"mode": "standard", "board" or "personalized", "class": 9 or 10, "student_id", "units", "n_mcq", "n_short"}` |
 | GET | `/papers/<id>/paper.pdf`, `/answer_key.pdf`, `/layout` | Downloads and bubble positions |
 | POST | `/grade` | Multipart: `image`, `paper_id`, optional `student_id` → marks read, graded, stored |
+| GET | `/` | Landing page |
+| GET/POST | `/login`, GET `/logout` | Static sign-in for the dashboard |
+| GET | `/ui` | Dashboard (needs sign-in) |
+| GET, POST | `/students` | Students by roll number (`?class=`); POST adds to the roster `{"student_id", "name", "class"}` |
+| DELETE | `/students/<class>/<roll>` | Remove a student from the roster (their graded answers are kept) |
+| GET | `/history` | Graded tests, newest first (`?student_id=`, `?class=`) |
+| GET | `/curriculum` | Units and skills for a class (`?class=9`) |
+| GET | `/papers` | Recent papers (`?student_id=`, `?limit=`) |
+| GET | `/papers/<id>/questions` | Questions and options without answers, for taking the test on screen |
+| POST | `/papers/<id>/submit` | `{"answers": {"Q1": "A"}, "student_id"}` → graded and stored like a scan |
 | GET | `/metrics` | Prometheus metrics (requests, latency, graded questions, scan failures) |
 
 Set `MASTERYLOOP_API_KEY` to require an `X-API-Key` header on POST requests.
@@ -130,7 +161,7 @@ an API key and a Grafana password and keeps MLflow, Prometheus, Alertmanager and
 MASTERYLOOP_API_KEY=... GRAFANA_PASSWORD=... make stack-prod
 ```
 
-**Docker Hub.** The images are published as `tauseeftausee/masteryloop-api` and `tauseeftausee/masteryloop-ml`
+**Docker Hub.** The API image is published as `tausifharaj/masteryloop-api` (arm64; earlier builds: `tauseeftausee/masteryloop-api` and `tauseeftausee/masteryloop-ml`)
 (tags: `latest` and the git commit). On Windows, `scripts/docker_hub.ps1` builds, pushes, runs the DVC pipeline
 inside the ML image, and starts the stack from the published API image (after `docker login`):
 
@@ -138,7 +169,7 @@ inside the ML image, and starts the stack from the published API image (after `d
 .\scripts\docker_hub.ps1 -User <dockerhub-user> -Action build      # or push / pipeline / stack / all
 ```
 
-To run the stack from Docker Hub without building: `API_IMAGE=tauseeftausee/masteryloop-api:latest docker compose up -d --no-build`.
+To run the stack from Docker Hub without building: `API_IMAGE=tausifharaj/masteryloop-api:latest docker compose up -d --no-build`.
 
 ## Kubernetes (Docker Desktop)
 
@@ -279,24 +310,42 @@ versioned test set.
 
 ## AWS deployment
 
-Services: ECR (images, scanned on push), ECS Fargate (API, 0.5 vCPU / 1 GB, one task), S3 (models, private,
-encrypted, versioned), CloudWatch (logs for 14 days; alarms on 5xx errors, slow requests and CPU, emailed
-through SNS), SSM Parameter Store (API key), IAM (least-privilege task roles and a GitHub OIDC deploy role),
-AWS Budgets (alert at 80% of the monthly limit).
+**Live:** http://3.6.252.236 (dashboard `/ui`, API docs `/docs`). One EC2 `t4g.small` (Arm, Amazon Linux 2023)
+in ap-south-1 behind an Elastic IP; the security group allows only HTTP (port 80).
+
+| Capability | Service |
+|---|---|
+| Container images | **Amazon ECR** `masteryloop-api` (scan on push, last 15 images kept), tag = short git commit |
+| API hosting | **EC2** t4g.small, Docker + systemd; data on the instance disk survives restarts |
+| Model artifacts | **S3** `masteryloop-artifacts-<account>-<region>` (private, encrypted, versioned): models, `dvc.lock` and evaluation reports per deployed commit |
+| Logs and alarms | **CloudWatch Logs** `/masteryloop/api` (14 days) via Docker's awslogs driver; metric filters on the JSON request logs (requests, 5xx, latency); **alarms** on 5xx errors, latency, CPU and status checks, emailed through **SNS** |
+| Access | **IAM**: instance role (pull from ECR, write logs, read S3, Systems Manager) and a GitHub **OIDC** deploy role limited to this repository's `production` environment; no access keys anywhere |
+| Deployment | **GitHub Actions** (after manual approval) → Arm image → ECR → S3 → **Systems Manager Run Command** on the instance |
+| Cost control | **AWS Budgets** alert at 80% of the monthly limit; smallest practical instance |
 
 ```bash
-# once, from WSL/Ubuntu or Git Bash, with the AWS CLI logged in (aws configure) and Docker running
-BUDGET_EMAIL=you@example.com bash deploy/aws/setup.sh       # prints the endpoint and the GitHub settings
-bash deploy/aws/endpoint.sh                                 # endpoint of the running task + /health
-curl -X POST http://<ip>:5000/predict -H "X-API-Key: <key>" -H "Content-Type: application/json" \
+# 1. Launch the instance (console): Amazon Linux 2023 Arm, t4g.small, HTTP only, user data = deploy/ec2/user-data.sh
+# 2. In AWS CloudShell (console sign-in, no keys): upload deploy/ec2/{aws-setup.sh,remote-deploy.sh,ssm_params.py}, then
+GITHUB_REPO=<owner>/<repo> ALERT_EMAIL=you@example.com bash aws-setup.sh
+# 3. Add the printed secret/variables to GitHub and a "production" environment with a required reviewer.
+```
+
+Every merge to `main` then runs the quality gates, builds and scans the image and, once a reviewer approves the
+`production` environment, deploys it. On the instance, `deploy/ec2/remote-deploy.sh` pulls the image, restarts the
+service and waits for `/health`; **if the new version is unhealthy it rolls back to the previous image by itself**
+and the workflow fails. **Manual rollback:** Actions → *Roll back the deployment* → enter an earlier image tag.
+
+```bash
+curl http://3.6.252.236/health
+curl -X POST http://3.6.252.236/predict -H "X-API-Key: <key from Settings>" -H "Content-Type: application/json" \
      -d '{"history":[{"skill_id":"C9-U05-S01","correct":1}],"skills":["C9-U05-S01"]}'
 ```
 
-After that, every merge to `main` deploys through GitHub Actions once a reviewer approves the
-`production` environment. ECS rolls back automatically if new tasks fail their health checks.
-The endpoint accepts traffic only from the IP that ran `setup.sh` (security group) and POSTs need the
-API key from SSM. **Cleanup:** `bash deploy/aws/teardown.sh` (add `--all` to also delete the bucket, roles
-and key).
+**Cleanup:** `bash deploy/ec2/aws-teardown.sh` in CloudShell, then terminate the instance and release the Elastic IP.
+
+**Alternative: ECS Fargate.** `deploy/aws/` holds a complete ECS Fargate setup (ECR, ECS service with automatic
+rollback, SSM Parameter Store, CloudWatch, S3, budget): `BUDGET_EMAIL=... bash deploy/aws/setup.sh`, undone by
+`deploy/aws/teardown.sh`. It needs AWS CLI admin credentials, which is why the live demo uses the EC2 path.
 
 ## Environment variables
 
@@ -312,13 +361,16 @@ Names only; values live in `.env`, `.dvc/config.local`, GitHub secrets or SSM, n
 | `KFP_HOST` | Airflow | run training on Kubeflow instead of DVC |
 | `MODEL_BUCKET` | Kubeflow publish step | upload promoted models to S3 |
 | `GRAFANA_PASSWORD` | Compose | Grafana admin password |
-| `AWS_REGION`, `BUDGET_EMAIL`, `BUDGET_USD`, `GITHUB_REPO` | `deploy/aws/setup.sh` | AWS setup |
-| GitHub secrets `AWS_ROLE_ARN`, `DAGSHUB_TOKEN`; variables `AWS_REGION`, `DEPLOY_ENABLED` | CI/CD | deploy to AWS |
+| `MASTERYLOOP_USER`, `MASTERYLOOP_PASSWORD`, `MASTERYLOOP_SECRET_KEY` | API | dashboard sign-in and session signing |
+| `GITHUB_REPO`, `ALERT_EMAIL`, `BUDGET_USD`, `INSTANCE_ID`, `AWS_REGION` | `deploy/ec2/aws-setup.sh` | AWS setup (EC2) |
+| `AWS_REGION`, `BUDGET_EMAIL`, `BUDGET_USD`, `GITHUB_REPO` | `deploy/aws/setup.sh` | AWS setup (ECS alternative) |
+| GitHub secrets `AWS_ROLE_ARN`, `DAGSHUB_TOKEN`; variables `AWS_REGION`, `EC2_INSTANCE_ID`, `S3_BUCKET`, `DEPLOY_ENABLED`, `PUBLIC_URL`, `DAGSHUB_REPO` | CI/CD | deploy to AWS |
 
 ## Cleanup
 
 ```bash
-bash deploy/aws/teardown.sh          # AWS: everything billable
+bash deploy/ec2/aws-teardown.sh      # AWS (in CloudShell); then terminate the instance, release the Elastic IP
+bash deploy/aws/teardown.sh          # only if the ECS alternative was set up
 make stack-down                      # Compose stack (add -v to docker compose down to drop volumes)
 make k8s-down                        # Kubernetes namespace
 ```
@@ -342,10 +394,11 @@ pipelines/kubeflow/   KFP components, pipeline definition, compiled YAML, submit
 monitoring/           Prometheus config + alert rules, Alertmanager, Grafana provisioning + dashboard
 k8s/                  namespace, Deployment (probes), Service, HPA
 docker/               API image, ML image for KFP pods
-deploy/aws/           setup, endpoint, teardown scripts; IAM policies; ECS task definition
+deploy/ec2/           live EC2 deployment: user data, CloudShell setup/teardown, on-instance deploy with auto-rollback
+deploy/aws/           ECS Fargate alternative: setup, endpoint, teardown scripts; IAM policies; task definition
 tests/                pytest suite
 docs/                 reproducibility, merge conflicts, evidence
-.github/workflows/    CI/CD: lint, pipeline, tests, security, config checks, image scan, ECR push, ECS deploy
+.github/workflows/    CI/CD: lint, pipeline, tests, security, config checks, image scan, ECR push, EC2 deploy; rollback
 dvc.yaml              reproducible pipeline
 REPORT.md             architecture, results, risks, contributions
 ```
@@ -360,7 +413,7 @@ REPORT.md             architecture, results, risks, contributions
 | Airflow DAGs (retries, branching, schedule, alert trigger) + Kubeflow pipeline | Done |
 | Tests, CI quality gates, bandit, pip-audit, Trivy | Done |
 | Flask API, BentoML, Docker, Compose (dev + prod) | Done |
-| AWS: ECR, ECS Fargate, S3, CloudWatch logs + alarms, SSM, budget | Scripts done; run `setup.sh` for the demo |
+| AWS: EC2 (live), ECR, S3, CloudWatch logs + alarms, SNS, IAM/OIDC, budget, CI deploy + rollback | Done (ECS Fargate alternative scripted) |
 | Kubernetes: replicas, probes, HPA, rollback | Done |
 | Prometheus, Grafana, Alertmanager, drift monitor, alert-driven retraining | Done |
 | Evidence screenshots | In progress (`docs/evidence/README.md`) |
@@ -372,6 +425,6 @@ REPORT.md             architecture, results, risks, contributions
 |---|---|
 | Data and ML engineering | Muhammad Tauseef |
 | Model and pipeline (MLflow, orchestration, monitoring) |Abdul Rehman|
-| Platform (Docker, CI/CD, AWS, Kubernetes) | Tauseef Ur Rehman |
+| Platform (Docker, CI/CD, AWS, Kubernetes) | Tausif Ul Rahman |
 
 Everyone must be able to explain the whole loop at the demo.

@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import time
 from datetime import UTC, datetime
+from pathlib import Path
 
 import joblib
 import mlflow
@@ -113,6 +114,7 @@ def main() -> dict:
             joblib.dump(model, tmp)
             mlflow.pyfunc.log_model(name=name, python_model=MasteryPyfunc(), artifacts={"model": str(tmp)},
                                     code_paths=[str(ROOT / "src")])
+            ensure_run_artifacts(run.info.run_id, name, tmp)
             results[name] = {**metrics, "run_id": run.info.run_id}
             fitted[name] = model
             print(f"{name:9s} auc={metrics['auc']:.4f} logloss={metrics['logloss']:.4f} "
@@ -146,10 +148,7 @@ def main() -> dict:
                      "git_commit": commit, "curriculum_version": load_curriculum().version,
                      "trained_at": report["evaluated_at"]}, path(PROD))
         try:  # MLflow Model Registry: new version, alias "champion" points at production
-            mv = mlflow.register_model(f"runs:/{results[best]['run_id']}/{best}", REGISTRY_NAME)
-            client = mlflow.MlflowClient()
-            client.set_model_version_tag(REGISTRY_NAME, mv.version, "auc", f"{b_auc:.4f}")
-            client.set_registered_model_alias(REGISTRY_NAME, "champion", mv.version)
+            mv = register_champion(results[best]["run_id"], best, b_auc)
             print(f"Registered {REGISTRY_NAME} v{mv.version} as 'champion'")
         except Exception as e:
             print(f"(model registry skipped: {e})")
@@ -158,6 +157,39 @@ def main() -> dict:
         failed = [k for k, v in checks.items() if not v]
         print(f"NOT promoted: {best} failed {failed}. Production model unchanged.")
     return report
+
+
+def ensure_run_artifacts(run_id: str, name: str, model_file: Path) -> None:
+    """MLflow 3 stores logged models outside the run. Tracking servers without the logged-model API
+    (e.g. DagsHub) then show no model under the run, so also save the pyfunc model as plain run artifacts."""
+    import tempfile
+
+    client = mlflow.MlflowClient()
+    if client.list_artifacts(run_id, name):
+        return
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / name
+        mlflow.pyfunc.save_model(str(out), python_model=MasteryPyfunc(), artifacts={"model": str(model_file)},
+                                 code_paths=[str(ROOT / "src")])
+        client.log_artifacts(run_id, str(out), artifact_path=name)
+
+
+def register_champion(run_id: str, name: str, auc: float):
+    """Register the run's model and point the alias 'champion' at it. Falls back to the classic
+    create_model_version call on servers that cannot resolve MLflow 3 logged models (e.g. DagsHub)."""
+    client = mlflow.MlflowClient()
+    try:
+        mv = mlflow.register_model(f"runs:/{run_id}/{name}", REGISTRY_NAME)
+    except Exception:
+        try:
+            client.get_registered_model(REGISTRY_NAME)
+        except Exception:
+            client.create_registered_model(REGISTRY_NAME)
+        source = f"{client.get_run(run_id).info.artifact_uri}/{name}"
+        mv = client.create_model_version(REGISTRY_NAME, source=source, run_id=run_id)
+    client.set_model_version_tag(REGISTRY_NAME, mv.version, "auc", f"{auc:.4f}")
+    client.set_registered_model_alias(REGISTRY_NAME, "champion", mv.version)
+    return mv
 
 
 def rollback() -> None:

@@ -1,0 +1,36 @@
+name: Roll back the deployment
+
+# Redeploy an earlier image from ECR (its tag is the short git commit). Needs the same approval as a deploy.
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "ECR image tag to deploy (short git commit, e.g. 3da6dbc)"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'ap-south-1' }}
+      EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+      PUBLIC_URL: ${{ vars.PUBLIC_URL || 'http://3.6.252.236' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Check the image exists
+        run: aws ecr describe-images --repository-name masteryloop-api --image-ids "imageTag=${{ inputs.image_tag }}" >/dev/null
+      - name: Deploy it
+        run: bash deploy/ec2/ssm-deploy.sh "${{ steps.ecr.outputs.registry }}/masteryloop-api:${{ inputs.image_tag }}"
+      - name: Check the public endpoint
+        run: curl -sf "$PUBLIC_URL/model-info" | head -c 600

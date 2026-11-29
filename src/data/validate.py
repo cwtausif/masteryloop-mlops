@@ -11,13 +11,13 @@ import sys
 import pandas as pd
 
 from src.common.config import ROOT, path, pipeline_cfg
-from src.data.simulate import COLUMNS
+from src.data.simulate import COLUMNS, ID_DTYPES
 from src.papers.question_bank import load_curriculum
 
 
 def load_raw() -> pd.DataFrame:
     """The training dataset written by the ingest stage (base data + validated live answers)."""
-    return pd.read_csv(ROOT / pipeline_cfg()["data"]["training_path"], parse_dates=["timestamp"])
+    return pd.read_csv(ROOT / pipeline_cfg()["data"]["training_path"], parse_dates=["timestamp"], dtype=ID_DTYPES)
 
 
 def validate(df: pd.DataFrame, check_curriculum: bool = True) -> dict:

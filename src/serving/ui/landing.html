@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MasteryLoop</title>
+<meta name="description" content="Adaptive maths papers and photo grading for Class 9 and 10.">
+<script>
+  // Light by default; the sun/moon button switches and remembers the choice (shared by every page).
+  (function () { var t = "light"; try { t = localStorage.getItem("ml_theme") || "light"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t); })();
+</script>
+<style>
+  :root {
+    --bg: #f7f8fb; --bg2: #eef2fb; --card: #ffffff; --text: #141a24; --muted: #5a6677; --line: #e2e6ee;
+    --accent: #2457c5; --accent2: #6a43d8; --accent-text: #ffffff; --accent-soft: #e6edfc;
+    --ok: #1f8a46; --ok-soft: #e2f5e8; --bad: #c0362c; --bad-soft: #fbe6e4; --warn: #9a6400; --warn-soft: #fdf0d5;
+    --shadow: 0 1px 2px rgba(20,26,36,.05), 0 12px 32px rgba(20,26,36,.08);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1116; --bg2: #121827; --card: #171b23; --text: #e9edf3; --muted: #9aa6b6; --line: #262c37;
+    --accent: #7ea6ff; --accent2: #b39bff; --accent-text: #0b1222; --accent-soft: #1c2742;
+    --ok: #6fd18c; --ok-soft: #15301f; --bad: #ff8d84; --bad-soft: #391b19; --warn: #f2c063; --warn-soft: #382c12;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.35);
+  }
+  .theme-btn { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+               color: var(--text); display: inline-grid; place-items: center; cursor: pointer; padding: 0; }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .theme-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-btn .i-sun, :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+  :root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* nav */
+  header { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+           background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 18px; text-decoration: none; }
+  .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent2));
+               display: grid; place-items: center; color: #fff; }
+  .logo-mark svg { width: 18px; height: 18px; }
+  .nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-links a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-weight: 650;
+         text-decoration: none; border: 1px solid transparent; font-size: 15px; transition: transform .15s, box-shadow .15s; white-space: nowrap; }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .btn.primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .btn.ghost { border-color: var(--line); background: var(--card); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--accent); }
+  .btn.small { padding: 8px 14px; font-size: 14px; }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  @media (max-width: 760px) { .nav-links { display: none; } .nav-actions { margin-left: auto; } }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 84px 0 72px; }
+  .hero::before { content: ""; position: absolute; inset: -40% -10% auto -10%; height: 640px; z-index: -1;
+                  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+                              radial-gradient(closest-side at 80% 40%, color-mix(in srgb, var(--accent2) 20%, transparent), transparent 70%); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft);
+             color: var(--accent); font-size: 13px; font-weight: 650; }
+  h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.06; letter-spacing: -.025em; margin: 18px 0 18px; }
+  h1 .grad { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 540px; margin: 0 0 30px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .trust { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 34px; color: var(--muted); font-size: 14px; }
+  .trust b { display: block; color: var(--text); font-size: 22px; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 44px; } .hero { padding-top: 48px; } }
+
+  /* hero visual: answer sheet + result */
+  .visual { position: relative; min-height: 440px; }
+  .sheet { position: absolute; left: 0; top: 0; width: 78%; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+           box-shadow: var(--shadow); padding: 22px 22px 18px; transform: rotate(-2.5deg); }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .sheet-head .t { font-weight: 700; font-size: 14px; }
+  .sheet-head .s { font-size: 12px; color: var(--muted); }
+  .qr { width: 38px; height: 38px; border-radius: 4px; background:
+        conic-gradient(from 90deg at 30% 30%, var(--text) 25%, transparent 0) 0 0 / 12px 12px; opacity: .8; }
+  .qrow { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--line); font-size: 13px; }
+  .qrow .n { width: 24px; color: var(--muted); font-weight: 600; }
+  .bub { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--muted); display: grid; place-items: center;
+         font-size: 10px; color: var(--muted); position: relative; }
+  .bub.fill { background: var(--text); border-color: var(--text); color: var(--card); }
+  .bub.tick::after { content: "✓"; position: absolute; font-size: 17px; color: var(--accent); font-weight: 800; top: -6px; left: 4px; }
+  .bub.cross::after { content: "✕"; position: absolute; font-size: 16px; color: var(--accent2); font-weight: 800; top: -3px; left: 3px; }
+  .corner { position: absolute; width: 12px; height: 12px; background: var(--text); }
+  .result { position: absolute; right: 0; bottom: 6px; width: 62%; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+            box-shadow: var(--shadow); padding: 18px 20px; transform: rotate(1.5deg); }
+  .result .score { font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+  .result .score small { font-size: 14px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+  .skill { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; font-size: 13px; margin-top: 10px; }
+  .bar { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 4px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill.weak { background: var(--bad-soft); color: var(--bad); } .pill.dev { background: var(--warn-soft); color: var(--warn); }
+  .pill.strong { background: var(--ok-soft); color: var(--ok); }
+  .float-chip { position: absolute; right: 6%; top: 8%; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+                box-shadow: var(--shadow); padding: 10px 14px; font-size: 13px; display: flex; gap: 10px; align-items: center; animation: bob 5s ease-in-out infinite; }
+  .float-chip .ic { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--ok-soft); color: var(--ok); font-weight: 800; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .float-chip { animation: none; } html { scroll-behavior: auto; } }
+  @media (max-width: 520px) { .visual { min-height: 470px; } .sheet { width: 92%; } .result { width: 80%; } .float-chip { display: none; } }
+
+  /* sections */
+  section { padding: 84px 0; }
+  section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kicker { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -.02em; margin: 8px 0 12px; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 0 44px; }
+
+  /* loop steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; position: relative; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; position: relative; }
+  .step .num { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; color: #fff;
+               background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-bottom: 14px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .step:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 30px; color: var(--muted); font-size: 18px; z-index: 1; }
+  .loopback { margin-top: 18px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; }
+  .loopback b { color: var(--text); }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } .step::after { display: none; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+  /* screenshots */
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .shot { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .shot.big { grid-column: 1 / -1; }
+  .frame { display: block; text-decoration: none; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card);
+           box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
+  .frame:hover { transform: translateY(-3px); }
+  .frame-bar { height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--bg2); }
+  .frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .frame-bar span { margin-left: 10px; font-size: 12px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+  .shot figcaption b { display: block; font-size: 17px; }
+  .shot figcaption span { color: var(--muted); font-size: 15px; }
+  .shots-note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  @media (max-width: 900px) { .shots { grid-template-columns: 1fr; } }
+
+  /* features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .feature .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
+  .feature .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .feature h3 { margin: 0 0 6px; font-size: 18px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 900px) { .features { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+
+  /* numbers */
+  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .number { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .number b { display: block; font-size: 38px; letter-spacing: -.02em; line-height: 1.1;
+              background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .number span { color: var(--muted); font-size: 14px; }
+  .footnote { color: var(--muted); font-size: 13px; margin-top: 16px; }
+  @media (max-width: 900px) { .numbers { grid-template-columns: 1fr 1fr; } }
+
+  /* MLOps loop */
+  .loop-wrap { display: grid; grid-template-columns: 560px 1fr; gap: 56px; align-items: center; }
+  .ring { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; margin: 0 auto; }
+  .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ring-center { position: absolute; inset: 30%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .ring-center b { font-size: 44px; letter-spacing: -.02em; line-height: 1; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ring-center span { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .node { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; padding: 7px 13px 7px 7px; border-radius: 999px;
+          border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+          box-shadow: 0 2px 8px rgba(20, 26, 36, .06); transition: transform .2s, border-color .2s, box-shadow .2s; white-space: nowrap; }
+  .node .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: var(--accent-soft); color: var(--accent); }
+  .node:hover, .node:focus-visible { border-color: var(--accent); outline: none; }
+  .node.active { transform: translate(-50%, -50%) scale(1.08); border-color: transparent; color: #fff;
+                 background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .node.active .n { background: rgba(255,255,255,.22); color: #fff; }
+  .detail { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px; box-shadow: var(--shadow); min-height: 330px; }
+  .detail .stage { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .detail h3 { font-size: 28px; margin: 6px 0 10px; letter-spacing: -.01em; }
+  .detail p { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+  .detail .fact { display: flex; align-items: baseline; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--bg2); margin-bottom: 18px; }
+  .detail .fact b { font-size: 30px; letter-spacing: -.02em; color: var(--accent); }
+  .detail .fact span { color: var(--muted); font-size: 14px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tool { padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; }
+  .detail-anim { animation: fadeUp .35s ease both; }
+  .loop-hint { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
+  @media (max-width: 1100px) { .loop-wrap { grid-template-columns: 1fr; gap: 28px; } }
+  @media (max-width: 620px) {
+    .node { padding: 4px; } .node .t { display: none; } .node .n { width: 30px; height: 30px; font-size: 14px; }
+    .ring-center b { font-size: 30px; } .ring-center span { font-size: 12px; }
+    .detail { padding: 22px; min-height: 0; } .detail h3 { font-size: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .detail-anim { animation: none; } .ring .dot { display: none; } }
+
+  /* final cta */
+  .final { text-align: center; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-radius: 24px; padding: 56px 24px; }
+  .final h2 { color: #fff; }
+  .final p { opacity: .9; font-size: 18px; margin: 0 auto 26px; max-width: 560px; }
+  .final .btn { background: #fff; color: #1a2340; }
+  footer { padding: 34px 0 44px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span>MasteryLoop</a>
+    <nav class="nav-links"><a href="#how">How it works</a><a href="#screens">Screenshots</a><a href="#features">Features</a><a href="#results">Results</a><a href="#stack">Under the hood</a></nav>
+    <div class="nav-actions"><button type="button" class="theme-btn" data-theme-toggle aria-label="Switch to dark mode" title="Switch theme"><svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn primary small" id="nav-cta" href="/login">Sign in</a></div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Class 9 &amp; 10 Mathematics · Punjab curriculum</span>
+        <h1>Every paper <span class="grad">learns</span> from the last one.</h1>
+        <p class="lead">Print a paper, photograph the answer sheet, and MasteryLoop grades it in seconds. Then it builds each student's next paper around the skills they still need.</p>
+        <div class="cta">
+          <a class="btn primary" id="hero-cta" href="/login">Open the dashboard</a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+        <div class="trust">
+          <div><b>99.6%</b>answers read correctly</div>
+          <div><b>119</b>skills mapped</div>
+          <div><b>2</b>classes covered</div>
+        </div>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <div class="sheet">
+          <span class="corner" style="left:8px;top:8px"></span><span class="corner" style="right:8px;top:8px"></span>
+          <span class="corner" style="left:8px;bottom:8px"></span><span class="corner" style="right:8px;bottom:8px"></span>
+          <div class="sheet-head"><div><div class="t">Mathematics · Class 9</div><div class="s">Roll # 14 · Paper P261129-4C1E</div></div><div class="qr"></div></div>
+          <div class="qrow"><span class="n">Q1</span><span class="bub">A</span><span class="bub fill">B</span><span class="bub">C</span><span class="bub">D</span></div>
+          <div class="qrow"><span class="n">Q2</span><span class="bub">A</span><span class="bub">B</span><span class="bub tick">C</span><span class="bub">D</span></div>
+          <div class="qrow"><span class="n">Q3</span><span class="bub cross">A</span><span class="bub">B</span><span class="bub">C</span><span class="bub">D</span></div>
+          <div class="qrow"><span class="n">Q4</span><span class="bub">A</span><span class="bub">B</span><span class="bub">C</span><span class="bub fill">D</span></div>
+          <div class="qrow"><span class="n">Q5</span><span class="bub">A</span><span class="bub fill">B</span><span class="bub">C</span><span class="bub">D</span></div>
+          <div class="qrow"><span class="n">Q6</span><span class="bub">A</span><span class="bub">B</span><span class="bub">C</span><span class="bub tick">D</span></div>
+        </div>
+        <div class="float-chip"><span class="ic">✓</span><div><b>Sheet read</b><br><span style="color:var(--muted)">15 answers marked</span></div></div>
+        <div class="result">
+          <div class="score">12/15<small>80%</small></div>
+          <div class="skill"><span>Laws of indices</span><span class="pill weak">Weak</span><div class="bar"><i style="width:34%;background:var(--bad)"></i></div></div>
+          <div class="skill"><span>Factorization</span><span class="pill dev">Developing</span><div class="bar"><i style="width:63%;background:var(--warn)"></i></div></div>
+          <div class="skill"><span>Linear equations</span><span class="pill strong">Strong</span><div class="bar"><i style="width:88%;background:var(--ok)"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="alt" id="how">
+    <div class="wrap">
+      <div class="kicker">How it works</div>
+      <h2>A loop, not a one-off test</h2>
+      <p class="sub">Each graded paper teaches the system something about the student, and the next paper uses it.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Make a paper</h3><p>Pick units, a board-pattern paper, or a personalized paper for one roll number. Download it as a PDF with its answer key.</p></div>
+        <div class="step"><div class="num">2</div><h3>Students answer</h3><p>On paper, by circling, ticking, crossing or filling a bubble. Or right on screen.</p></div>
+        <div class="step"><div class="num">3</div><h3>Snap and grade</h3><p>Photograph page 1. The QR code and corner markers line up the sheet, and every bubble is read and marked.</p></div>
+        <div class="step"><div class="num">4</div><h3>See every skill</h3><p>Each student's skills are rated weak, developing or strong, with the chance they get the next question right.</p></div>
+      </div>
+      <div class="loopback">↺ <span>Then the <b>next personalized paper</b> puts that student's weak skills first and skips questions they have already answered.</span></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="kicker">See it in action</div>
+      <h2>The teacher’s dashboard</h2>
+      <p class="sub">Everything a teacher needs on one screen: papers, grading, and each student’s progress skill by skill.</p>
+      <div class="shots">
+        <figure class="shot big">
+          <a class="frame" href="/static/screen-dashboard.webp" target="_blank" rel="noopener" aria-label="Open the the whole class at a glance screenshot full size">
+            <div class="frame-bar"><i></i><i></i><i></i><span>/ui#dashboard</span></div>
+            <img src="/static/screen-dashboard.webp" alt="Dashboard with totals, an average-score line chart, a score distribution, accuracy by unit and students sorted by accuracy" width="1600" height="1000" loading="lazy">
+          </a>
+          <figcaption><b>The whole class at a glance</b><span>Average score over time, score bands, accuracy by unit, and the students who need help first.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="frame" href="/static/screen-class-sets.webp" target="_blank" rel="noopener" aria-label="Open the a paper for every student screenshot full size">
+            <div class="frame-bar"><i></i><i></i><i></i><span>/ui#papers</span></div>
+            <img src="/static/screen-class-sets.webp" alt="Papers page listing class sets and one personalized paper per roll number" width="1600" height="1000" loading="lazy">
+          </a>
+          <figcaption><b>A paper for every student</b><span>Class sets print from one PDF; personalized sets give each student a different paper.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="frame" href="/static/screen-grading.webp" target="_blank" rel="noopener" aria-label="Open the a stack of photos, graded at once screenshot full size">
+            <div class="frame-bar"><i></i><i></i><i></i><span>/ui#grade</span></div>
+            <img src="/static/screen-grading.webp" alt="Grade photo page showing five sheets graded and matched to roll numbers" width="1600" height="1000" loading="lazy">
+          </a>
+          <figcaption><b>A stack of photos, graded at once</b><span>Each sheet’s QR code finds its paper and its student.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="frame" href="/static/screen-student.webp" target="_blank" rel="noopener" aria-label="Open the every skill, for every student screenshot full size">
+            <div class="frame-bar"><i></i><i></i><i></i><span>/ui#student</span></div>
+            <img src="/static/screen-student.webp" alt="Student page with score per test, skill levels and accuracy by unit" width="1600" height="1000" loading="lazy">
+          </a>
+          <figcaption><b>Every skill, for every student</b><span>Score per test, skill levels from the mastery model, and the next paper in one click.</span></figcaption>
+        </figure>
+      </div>
+      <p class="shots-note">Screenshots show a demo class graded through the system.</p>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="kicker">Features</div>
+      <h2>Built for a real classroom</h2>
+      <p class="sub">No scanner, no special answer sheets, no typing in marks.</p>
+      <div class="features">
+        <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+          <h3>Grades from a phone photo</h3><p>A trained mark detector reads circles, ticks, crosses and fills, even on tilted, shadowed photos.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9L22 10l-5.5 4.7L18 22l-6-3.6L6 22l1.5-7.3L2 10l7.1-1.1z"/></svg></div>
+          <h3>Personalized papers</h3><p>Weak skills first, some practice and a few retention checks, and never the same question twice.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>Skill-level progress</h3><p>A mastery model predicts each student's chance of success on every skill in the syllabus.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+          <h3>Board-pattern papers</h3><p>Full papers that follow the official pairing scheme, ready to print with an answer key.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Roll-number roster</h3><p>Add a whole class in one click, then follow each roll number's tests, papers and skills.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Flags what needs a teacher</h3><p>Double-marked or faint answers are never guessed: they are flagged for the teacher to check.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="results">
+    <div class="wrap">
+      <div class="kicker">Results</div>
+      <h2>Measured, not promised</h2>
+      <p class="sub">Every model is compared against simpler baselines and must pass a quality gate before it is used.</p>
+      <div class="numbers">
+        <div class="number"><b>99.6%</b><span>of questions read correctly on 900 held-out photographed answers</span></div>
+        <div class="number"><b id="auc">0.73</b><span>AUC of the mastery model, against 0.57 for a frequency baseline</span></div>
+        <div class="number"><b>4</b><span>mastery models compared: baseline, BKT, PFA and XGBoost</span></div>
+        <div class="number"><b>90</b><span>automated tests, from data checks to the full grading loop</span></div>
+      </div>
+      <p class="footnote">Mark detector measured on synthetic phone photos; mastery model on simulated Class 9 and 10 students.</p>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="kicker">Under the hood</div>
+      <h2>The MLOps loop behind every paper</h2>
+      <p class="sub">Ten stages, wired together: a commit is tested and gated, a promoted model is shipped, and drift found in production starts retraining on its own.</p>
+      <div class="loop-wrap">
+        <div class="ring" id="ring">
+          <svg viewBox="0 0 560 560" aria-hidden="true">
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2457C5"/><stop offset="1" stop-color="#6A43D8"/></linearGradient></defs>
+            <circle cx="280" cy="280" r="215" fill="none" stroke="url(#ringGrad)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".55"/>
+            <circle cx="280" cy="280" r="215" fill="none" stroke="url(#ringGrad)" stroke-width="3" opacity=".18"/>
+            <path id="ringPath" d="M280,65 a215,215 0 1,1 -0.1,0" fill="none"/>
+            <circle class="dot" r="7" fill="url(#ringGrad)"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#ringPath"/></animateMotion></circle>
+          </svg>
+          <div class="ring-center"><b>10</b><span>stages, one loop</span></div>
+        </div>
+        <div>
+          <div class="detail" id="detail" aria-live="polite"></div>
+          <p class="loop-hint">Click a stage, or watch the loop go round.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="final">
+        <h2>Ready to make the first paper?</h2>
+        <p>Sign in, add your class by roll number, and grade your first sheet in under a minute.</p>
+        <a class="btn" id="final-cta" href="/login">Open the dashboard</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>MasteryLoop · MLOps term project, FAST-NUCES Lahore</span><span>Class 9 &amp; 10 Mathematics</span></div></footer>
+
+<script>
+  // Signed-in visitors go straight to the dashboard.
+  if ({{signed_in}}) {
+    document.getElementById("nav-cta").textContent = "Open dashboard";
+    for (const id of ["nav-cta", "hero-cta", "final-cta"]) document.getElementById(id).href = "/ui";
+  }
+  fetch("/model-info").then((r) => r.json()).then((m) => {
+    const auc = m && m.mastery_model && m.mastery_model.metrics && m.mastery_model.metrics.auc;
+    if (typeof auc === "number") document.getElementById("auc").textContent = auc.toFixed(2);
+  }).catch(() => {});
+</script>
+<script>
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+    var label = function () { b.setAttribute("aria-label", document.documentElement.getAttribute("data-theme") === "dark" ? "Switch to light mode" : "Switch to dark mode"); };
+    label();
+    b.addEventListener("click", function () {
+      var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      try { localStorage.setItem("ml_theme", t); } catch (e) {}
+      document.querySelectorAll("[data-theme-toggle]").forEach(function (x) { x.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode"); });
+    });
+  });
+</script>
+
+<script>
+  // The MLOps loop: 10 stages around a ring; the detail card shows the selected one.
+  (function () {
+    var stages = [
+      { t: "Version data", d: "Every dataset and trained model is a DVC output stored on a DagsHub S3 remote, so one command rebuilds exactly the same thing on any machine.", f: ["dvc repro", "rebuilds the whole pipeline"], tools: ["DVC", "DagsHub S3", "Git"] },
+      { t: "Validate", d: "A validation stage checks columns, nulls, answer values and skill IDs against the curriculum, and stops the pipeline before bad data reaches training.", f: ["0", "errors in the last run"], tools: ["DVC stage", "pandas", "curriculum map"] },
+      { t: "Features", d: "Feast serves the same features to training and to the live API. A test proves there is no training–serving skew.", f: ["3", "feature views in one feature service"], tools: ["Feast", "Parquet", "SQLite online store"] },
+      { t: "Experiment", d: "Five candidate models are compared on held-out students. Every MLflow run records its data version and git commit; Optuna tunes XGBoost.", f: ["25", "Optuna trials per tuning run"], tools: ["MLflow", "Optuna", "XGBoost", "BKT", "PFA"] },
+      { t: "Quality gate", d: "A model is promoted only if it beats the baseline and is never worse than production. The winner gets the alias champion in the registry.", f: ["0.731", "AUC of the model in production"], tools: ["MLflow Registry", "quality gate", "rollback"] },
+      { t: "CI/CD", d: "Every push runs lint, the quick pipeline, the full test suite, security scans and a smoke test. Production deploys need a human approval.", f: ["90", "automated tests on every push"], tools: ["GitHub Actions", "pytest", "ruff", "bandit", "pip-audit", "Trivy"] },
+      { t: "Package", d: "One Docker image holds the API, the dashboard and both trained models. It runs as a non-root user with a health check.", f: ["1", "image from laptop to cloud"], tools: ["Docker", "Docker Hub", "BentoML", "gunicorn"] },
+      { t: "Deploy", d: "Live on AWS today; the same image also runs on ECS Fargate with automatic rollback, or on Kubernetes with autoscaling from 2 to 6 pods.", f: ["AWS", "EC2, ECS Fargate, Kubernetes"], tools: ["AWS EC2", "ECS Fargate", "ECR", "Kubernetes HPA"] },
+      { t: "Monitor", d: "The API exposes metrics for requests, latency, grading and live model accuracy. Alerts fire on errors, slow responses and drift.", f: ["7", "alert rules with runbooks"], tools: ["Prometheus", "Grafana", "Alertmanager", "CloudWatch"] },
+      { t: "Retrain", d: "When live answers drift (PSI, z-test, live AUC), an alert starts the retraining DAG. The new model still has to pass the quality gate.", f: ["↺", "back to the start of the loop"], tools: ["Airflow", "Kubeflow", "drift monitor"] }
+    ];
+    var ring = document.getElementById("ring"), detail = document.getElementById("detail");
+    if (!ring || !detail) return;
+    var buttons = [], current = 0, timer = null;
+    stages.forEach(function (st, i) {
+      var a = (i / stages.length) * 2 * Math.PI - Math.PI / 2;       // start at the top, go clockwise
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "node";
+      b.style.left = (50 + 38.4 * Math.cos(a)) + "%";
+      b.style.top = (50 + 38.4 * Math.sin(a)) + "%";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = String(i + 1);
+      var t = document.createElement("span"); t.className = "t"; t.textContent = st.t;
+      b.append(n, t);
+      b.setAttribute("aria-label", "Stage " + (i + 1) + ": " + st.t);
+      b.addEventListener("click", function () { stop(); show(i); });
+      ring.appendChild(b); buttons.push(b);
+    });
+    function show(i) {
+      current = i; var st = stages[i];
+      buttons.forEach(function (b, k) { b.classList.toggle("active", k === i); b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      detail.replaceChildren();
+      var box = document.createElement("div"); box.className = "detail-anim";
+      var s1 = document.createElement("div"); s1.className = "stage"; s1.textContent = "Stage " + (i + 1) + " of " + stages.length;
+      var h = document.createElement("h3"); h.textContent = st.t;
+      var p = document.createElement("p"); p.textContent = st.d;
+      var f = document.createElement("div"); f.className = "fact";
+      var fb = document.createElement("b"); fb.textContent = st.f[0];
+      var fs = document.createElement("span"); fs.textContent = st.f[1];
+      f.append(fb, fs);
+      var tl = document.createElement("div"); tl.className = "tools";
+      st.tools.forEach(function (x) { var c = document.createElement("span"); c.className = "tool"; c.textContent = x; tl.appendChild(c); });
+      box.append(s1, h, p, f, tl); detail.appendChild(box);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    show(0);
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) timer = setInterval(function () { show((current + 1) % stages.length); }, 4200);
+  })();
+</script>
+</body>
+</html>

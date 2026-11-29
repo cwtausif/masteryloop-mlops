@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API docs · MasteryLoop</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui.css">
+<style>
+  body { margin: 0; background: #f6f7fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e1e5ec; }
+  .top-in { max-width: 1460px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 17px; color: #151b25; text-decoration: none; }
+  .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #2457c5, #6a43d8); display: grid; place-items: center; color: #fff; }
+  .logo span.sub { color: #5d6879; font-weight: 500; }
+  .spacer { flex: 1; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 9px; border: 1px solid #e1e5ec; background: #fff;
+         color: #151b25; text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .btn:hover { border-color: #2457c5; }
+  .btn.primary { background: linear-gradient(135deg, #2457c5, #6a43d8); color: #fff; border-color: transparent; }
+  @media (max-width: 720px) { .hide-sm { display: none; } }
+  #swagger { max-width: 1460px; margin: 0 auto; padding: 0 4px 60px; }
+  .swagger-ui .topbar { display: none; }
+  .swagger-ui .info { margin: 28px 0 18px; }
+  .swagger-ui .info .title { font-family: inherit; }
+  .swagger-ui .scheme-container { background: transparent; box-shadow: none; padding: 10px 0; }
+  .swagger-ui .opblock-tag { font-family: inherit; }
+  .fallback { max-width: 760px; margin: 60px auto; padding: 0 20px; color: #5d6879; display: none; }
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <a class="logo" href="/"><span class="logo-mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span>MasteryLoop <span class="sub">API</span></a>
+  <span class="spacer"></span>
+  <a class="btn hide-sm" href="/docs/guide">Quick guide</a>
+  <a class="btn hide-sm" href="/docs/openapi.json" download="masteryloop-openapi.json">Download OpenAPI file</a>
+  <a class="btn primary" href="/docs/postman.json" download>Postman collection</a>
+  <a class="btn hide-sm" href="/ui">Dashboard</a>
+</div></div>
+<div id="swagger"></div>
+<div class="fallback" id="fallback">
+  <h2 style="color:#151b25">Swagger UI could not load</h2>
+  <p>It is loaded from cdn.jsdelivr.net, so it needs an internet connection. Offline, use the
+    <a href="/docs/guide">quick guide</a>, the <a href="/docs/openapi.json">OpenAPI JSON</a> or the
+    <a href="/docs/postman.json">Postman collection</a>.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
+<script>
+  if (!window.SwaggerUIBundle) {
+    document.getElementById("fallback").style.display = "block";
+  } else {
+    window.ui = SwaggerUIBundle({
+      url: "/docs/openapi.json",
+      dom_id: "#swagger",
+      deepLinking: true,
+      persistAuthorization: true,      // the API key survives a page reload
+      displayRequestDuration: true,
+      docExpansion: "list",
+      defaultModelsExpandDepth: -1,
+      tryItOutEnabled: false,
+      filter: true,
+      syntaxHighlight: { activate: true, theme: "agate" },
+    });
+  }
+</script>
+</body>
+</html>

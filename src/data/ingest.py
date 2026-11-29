@@ -14,7 +14,7 @@ import json
 import pandas as pd
 
 from src.common.config import ROOT, path, pipeline_cfg
-from src.data.simulate import COLUMNS, load_assistments
+from src.data.simulate import COLUMNS, ID_DTYPES, load_assistments
 from src.papers.question_bank import load_curriculum
 
 LIVE_PATH = "data/live/attempts_live.csv"
@@ -24,7 +24,7 @@ def load_base() -> pd.DataFrame:
     cfg = pipeline_cfg()["data"]
     if cfg["source"] == "assistments":
         return load_assistments(str(ROOT / cfg["assistments_path"]))
-    return pd.read_csv(ROOT / cfg["simulated_path"], parse_dates=["timestamp"])
+    return pd.read_csv(ROOT / cfg["simulated_path"], parse_dates=["timestamp"], dtype=ID_DTYPES)
 
 
 def clean_live(live: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
@@ -40,7 +40,7 @@ def ingest() -> tuple[pd.DataFrame, dict]:
     live_file = ROOT / LIVE_PATH
     summary = {"base_rows": int(len(base)), "live_rows": 0, "live_used": 0, "live_dropped": 0}
     if live_file.exists():
-        live = pd.read_csv(live_file, parse_dates=["timestamp"])
+        live = pd.read_csv(live_file, parse_dates=["timestamp"], dtype=ID_DTYPES)
         live, info = clean_live(live)
         summary.update(info)
         base = pd.concat([base, live], ignore_index=True)

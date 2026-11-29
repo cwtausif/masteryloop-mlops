@@ -1,6 +1,6 @@
 # MasteryLoop: technical report
 
-MLOps course term project, FAST-NUCES Lahore. Team: Muhammad Tauseef, Abdul Rehman, Tauseef Ur Rehman.
+MLOps course term project, FAST-NUCES Lahore. Team: Muhammad Tauseef, Abdul Rehman, Tausif Ul Rahman.
 
 ## 1. Problem
 
@@ -184,7 +184,7 @@ keeping the current model. `make drift-demo` creates a controlled drift event fo
 |---|---|---|---|
 | 1 | **Simulated training data does not match real students** (sim-to-real gap) | Wrong mastery estimates -> papers target the wrong skills | Drift monitoring and live-AUC alerts on real graded answers; retraining on live data through the same gate; switch to ASSISTments or pilot data before real use |
 | 2 | **Misread answer sheets** (poor photos, unusual marks) | A student is marked wrong for a right answer; the profile is corrupted | Double or weak marks are flagged for teacher review instead of guessed; scan-failure alert; real pilot scans become a separate DVC-versioned test set |
-| 3 | **Unfair results across groups** (schools with poor cameras or lighting, Class 9 vs Class 10, low-attempt students) | Some students systematically get worse papers | Per-class and per-attempt-band metrics (planned); `insufficient_evidence` band instead of a guess below 3 attempts; teachers see and can override profiles |
+| 3 | **Unfair results across groups** (schools with poor cameras or lighting, Class 9 vs Class 10, low-attempt students) | Some students systematically get worse papers | Per-class and per-attempt-band metrics (planned); `insufficient_evidence` band instead of a guess below 2 attempts (`min_attempts_for_evidence`); teachers see and can override profiles |
 | 4 | **Student data exposure** | Privacy harm to minors | Pseudonymous IDs, no payload logging, private encrypted S3, API key, IP-restricted security group, 14-day log retention |
 | 5 | **Leaked credentials or a compromised dependency** | Cloud bill, data theft | OIDC instead of keys, least-privilege IAM, budget alert, pip-audit, Trivy, pre-commit `detect-private-key`, review of every PR |
 | 6 | **Copyright of textbook questions** | Legal | The textbook is used only for the skill map; all questions are original and marked `draft` until a teacher approves them |
@@ -205,7 +205,7 @@ keeping the current model. `make drift-demo` creates a controlled drift event fo
 |---|---|---|
 | Muhammad Tauseef | Data and ML engineering: curriculum, question bank, simulation, validation, features, models, MLflow, DVC | _fill in_ |
 | Abdul Rehman | Pipelines: Feast, Optuna, Airflow, Kubeflow, monitoring, tests, CI | _fill in_ |
-| Tauseef Ur Rehman | Platform: Flask API, BentoML, Docker, Compose, Kubernetes, AWS, security | _fill in_ |
+| Tausif Ul Rahman | Platform: Flask API, BentoML, Docker, Compose, Kubernetes, AWS, security | _fill in_ |
 
 Every pull request is reviewed by another member, and all three members can run and explain every part of the system.
 

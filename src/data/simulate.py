@@ -28,6 +28,9 @@ import pandas as pd
 from src.common.config import path, pipeline_cfg
 from src.papers.question_bank import load_bank
 
+# IDs are text even when they look like numbers (roll numbers "1", "2"...), so pandas must not read them as ints.
+ID_DTYPES = {"student_id": str, "school_id": str, "paper_id": str, "question_id": str, "skill_id": str, "unit_id": str}
+
 COLUMNS = ["student_id", "school_id", "paper_id", "question_id", "skill_id", "unit_id", "difficulty",
            "timestamp", "correct"]
 
