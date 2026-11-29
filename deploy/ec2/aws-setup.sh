@@ -131,7 +131,7 @@ elif [[ "$ATTACHED" != *"instance-profile/$EC2_ROLE" ]]; then
   echo "The instance already has another role ($ATTACHED); not replacing it. Attach $EC2_ROLE by hand if intended."; exit 1
 fi
 
-say "6. GitHub deploy role $DEPLOY_ROLE (OIDC, only $GITHUB_REPO environment 'production')"
+say "6. GitHub deploy role $DEPLOY_ROLE (OIDC, only workflows of $GITHUB_REPO; deploys also need the production approval)"
 OIDC_ARN="arn:aws:iam::${ACCOUNT}:oidc-provider/token.actions.githubusercontent.com"
 aws iam get-open-id-connect-provider --open-id-connect-provider-arn "$OIDC_ARN" >/dev/null 2>&1 || \
   aws iam create-open-id-connect-provider --url https://token.actions.githubusercontent.com \
@@ -139,8 +139,8 @@ aws iam get-open-id-connect-provider --open-id-connect-provider-arn "$OIDC_ARN" 
 cat > /tmp/ml-gh-trust.json <<EOF
 {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Federated":"${OIDC_ARN}"},
  "Action":"sts:AssumeRoleWithWebIdentity",
- "Condition":{"StringEquals":{"token.actions.githubusercontent.com:aud":"sts.amazonaws.com",
-   "token.actions.githubusercontent.com:sub":"repo:${GITHUB_REPO}:environment:production"}}}]}
+ "Condition":{"StringEquals":{"token.actions.githubusercontent.com:aud":"sts.amazonaws.com"},
+   "StringLike":{"token.actions.githubusercontent.com:sub":"repo:${GITHUB_REPO}:*"}}}]}
 EOF
 cat > /tmp/ml-gh-policy.json <<EOF
 {"Version":"2012-10-17","Statement":[
