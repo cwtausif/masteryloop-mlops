@@ -326,7 +326,8 @@ in ap-south-1 behind an Elastic IP; the security group allows only HTTP (port 80
 ```bash
 # 1. Launch the instance (console): Amazon Linux 2023 Arm, t4g.small, HTTP only, user data = deploy/ec2/user-data.sh
 # 2. In AWS CloudShell (console sign-in, no keys): upload deploy/ec2/{aws-setup.sh,remote-deploy.sh,ssm_params.py}, then
-GITHUB_REPO=<owner>/<repo> ALERT_EMAIL=you@example.com bash aws-setup.sh
+GITHUB_REPO=cwtausif/masteryloop-mlops GITHUB_OWNER_ID=11017485 GITHUB_REPO_ID=1476523283 \
+  ALERT_EMAIL=you@example.com bash aws-setup.sh
 # 3. Add the printed secret/variables to GitHub and a "production" environment with a required reviewer.
 ```
 
@@ -334,6 +335,13 @@ Every merge to `main` then runs the quality gates, builds and scans the image an
 `production` environment, deploys it. On the instance, `deploy/ec2/remote-deploy.sh` pulls the image, restarts the
 service and waits for `/health`; **if the new version is unhealthy it rolls back to the previous image by itself**
 and the workflow fails. **Manual rollback:** Actions → *Roll back the deployment* → enter an earlier image tag.
+
+The deploy role trusts the repository's immutable GitHub OIDC subject (owner and repository IDs) and the
+`production` environment. For another repository, look up its owner and repository IDs in the GitHub API and
+use its actual OIDC subject format; the setup script expects immutable subjects. If the role already exists,
+upload the updated setup files and rerun the command above in CloudShell to update its trust policy before
+retrying the deployment. Rerunning the full setup can also redeploy `CURRENT_IMAGE` (default
+`tausifharaj/masteryloop-api:latest`) to configure logging.
 
 ```bash
 curl http://3.6.252.236/health
@@ -362,7 +370,7 @@ Names only; values live in `.env`, `.dvc/config.local`, GitHub secrets or SSM, n
 | `MODEL_BUCKET` | Kubeflow publish step | upload promoted models to S3 |
 | `GRAFANA_PASSWORD` | Compose | Grafana admin password |
 | `MASTERYLOOP_USER`, `MASTERYLOOP_PASSWORD`, `MASTERYLOOP_SECRET_KEY` | API | dashboard sign-in and session signing |
-| `GITHUB_REPO`, `ALERT_EMAIL`, `BUDGET_USD`, `INSTANCE_ID`, `AWS_REGION` | `deploy/ec2/aws-setup.sh` | AWS setup (EC2) |
+| `GITHUB_REPO`, `GITHUB_OWNER_ID`, `GITHUB_REPO_ID`, `ALERT_EMAIL`, `BUDGET_USD`, `INSTANCE_ID`, `AWS_REGION` | `deploy/ec2/aws-setup.sh` | AWS setup (EC2) |
 | `AWS_REGION`, `BUDGET_EMAIL`, `BUDGET_USD`, `GITHUB_REPO` | `deploy/aws/setup.sh` | AWS setup (ECS alternative) |
 | GitHub secrets `AWS_ROLE_ARN`, `DAGSHUB_TOKEN`; variables `AWS_REGION`, `EC2_INSTANCE_ID`, `S3_BUCKET`, `DEPLOY_ENABLED`, `PUBLIC_URL`, `DAGSHUB_REPO` | CI/CD | deploy to AWS |
 
