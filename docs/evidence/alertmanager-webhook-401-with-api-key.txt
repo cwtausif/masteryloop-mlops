@@ -1,0 +1,2 @@
+ts=2026-11-29T11:24:58.299Z caller=dispatch.go:353 level=error component=dispatcher msg="Notify for alerts failed" num_alerts=1 err="retrain-webhook/webhook[0]: notify retry canceled due to unrecoverable error after 1 attempts: unexpected status code 401: http://api:5000/hooks/alertmanager: {\"error\":\"missing or wrong X-API-Key\"}\n"
+{"event": "request", "method": "POST", "endpoint": "/hooks/alertmanager", "status": 401, "latency_ms": 34.3, "model": "xgboost_tuned", "model_trained_at": "2026-11-29T04:44:48+00:00"}

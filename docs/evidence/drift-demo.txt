@@ -1,0 +1,25 @@
+$ curl -s http://127.0.0.1:5080/metrics | grep -E '^masteryloop_(drift|live_auc|monitor)'
+masteryloop_drift_detected 0.0
+masteryloop_drift_score 0.0
+masteryloop_live_auc 0.0
+masteryloop_monitor_live_rows 0.0
+
+$ make drift-demo
+python -m src.data.simulate --n-students 200 --seed 102 --prefix W --cohort-shift -1.2 --out data/live/attempts_live.csv
+11695 attempts, 200 students, 116 skills, accuracy 0.380 -> data/live/attempts_live.csv
+python -m src.monitoring.monitor
+{
+  "status": "ok",
+  "rows_live": 11695,
+  "drift_detected": true,
+  "drift_score": 3.253,
+  "performance_drop": false,
+  "retrain_recommended": true
+}
+
+$ curl -s http://127.0.0.1:5080/metrics | grep -E '^masteryloop_(drift|live_auc|monitor)'
+masteryloop_drift_detected 1.0
+masteryloop_drift_score 3.253
+masteryloop_live_auc 0.7122
+masteryloop_monitor_live_rows 11695.0
+

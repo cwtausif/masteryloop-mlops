@@ -1,0 +1,104 @@
+# Note: the scratch working directory path is shown as $SCRATCH (path shortened, output otherwise unchanged).
+$ python $SCRATCH/kfpwrap/run_local_with_container_outputs.py    # = pipelines/kubeflow/run_local.py + output-registration shim
+15:56:19.154 - INFO - Running pipeline: [95m'masteryloop-training'[0m
+/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/orchestrator/task_executor.py:100: UserWarning: Task 'preprocess': settings ['display_name', 'cpu_limit', 'memory_limit'] have no effect in the current local runner and will be ignored.
+  _warn_local_only_noops(task_name, task_spec, executor_spec.container)
+--------------------------------------------------------------------------------
+15:56:19.157 - INFO - Executing task [96m'preprocess'[0m
+15:56:19.158 - INFO - Streamed logs:
+
+    Found image 'masteryloop-ml:local'
+
+    59452 attempts, 1000 students, 116 skills, accuracy 0.545 -> data/raw/attempts_simulated.csv
+    {"base_rows": 59452, "live_rows": 0, "live_used": 0, "live_dropped": 0, "training_rows": 59452}
+    59452 rows x 10 features -> data/processed/attempts_features.parquet
+15:56:22.844 - INFO - Task [96m'preprocess'[0m finished with status [92mSUCCESS[0m
+15:56:22.846 - INFO - Task [96m'preprocess'[0m outputs:
+    features: Dataset( name='features',
+                       uri='$SCRATCH/evidence-repo/local_outputs/masteryloop-training-2026-11-29-15-56-19-154159/preprocess/features',
+                       metadata={} )
+    quality_report: Artifact( name='quality_report',
+                              uri='$SCRATCH/evidence-repo/local_outputs/masteryloop-training-2026-11-29-15-56-19-154159/preprocess/quality_report',
+                              metadata={} )
+/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/orchestrator/task_executor.py:100: UserWarning: Task 'tune': settings ['display_name', 'cpu_limit', 'memory_limit'] have no effect in the current local runner and will be ignored.
+  _warn_local_only_noops(task_name, task_spec, executor_spec.container)
+--------------------------------------------------------------------------------
+15:56:22.847 - INFO - Executing task [96m'tune'[0m
+15:56:22.848 - INFO - Streamed logs:
+
+    Found image 'masteryloop-ml:local'
+
+    /usr/local/lib/python3.13/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+      color_warning(
+    2026/11/29 10:56:27 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+    2026/11/29 10:56:27 INFO mlflow.store.db.utils: Updating database tables
+    2026/11/29 10:56:28 INFO mlflow.tracking.fluent: Experiment with name 'masteryloop-mastery-model' does not exist. Creating a new experiment.
+    best val AUC 0.7210 (defaults 0.7194) with {'n_estimators': 516, 'max_depth': 2, 'learning_rate': 0.03880233965925825, 'subsample': 0.8855788673220262, 'min_child_weight': 2.6870577590167506, 'reg_lambda': 5.322725161523128}
+15:56:38.805 - INFO - Task [96m'tune'[0m finished with status [92mSUCCESS[0m
+15:56:38.811 - INFO - Task [96m'tune'[0m outputs:
+    tuned_params: Artifact( name='tuned_params',
+                            uri='$SCRATCH/evidence-repo/local_outputs/masteryloop-training-2026-11-29-15-56-19-154159/tune/tuned_params',
+                            metadata={} )
+/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/orchestrator/task_executor.py:100: UserWarning: Task 'train-and-evaluate': settings ['display_name', 'cpu_limit', 'memory_limit'] have no effect in the current local runner and will be ignored.
+  _warn_local_only_noops(task_name, task_spec, executor_spec.container)
+--------------------------------------------------------------------------------
+15:56:38.816 - INFO - Executing task [96m'train-and-evaluate'[0m
+15:56:38.816 - INFO - Streamed logs:
+
+    Found image 'masteryloop-ml:local'
+
+    /usr/local/lib/python3.13/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+      color_warning(
+    2026/11/29 10:56:42 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+    2026/11/29 10:56:42 INFO mlflow.store.db.utils: Updating database tables
+    2026/11/29 10:56:43 INFO mlflow.tracking.fluent: Experiment with name 'masteryloop-mastery-model' does not exist. Creating a new experiment.
+    2026/11/29 10:56:43 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+    
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1869.12it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1592.98it/s]
+    baseline  auc=0.5736 logloss=0.6840 acc=0.5591 (0.02s)
+    2026/11/29 10:57:01 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+    
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 108.08it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 104.04it/s]
+    bkt       auc=0.7100 logloss=0.6201 acc=0.6502 (13.64s)
+    2026/11/29 10:57:04 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+    
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 2169.84it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1811.79it/s]
+    pfa       auc=0.7089 logloss=0.6218 acc=0.6429 (0.34s)
+    2026/11/29 10:57:08 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+    
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 973.61it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 897.95it/s]
+    xgboost   auc=0.7302 logloss=0.6063 acc=0.6618 (0.43s)
+    2026/11/29 10:57:11 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+    
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1545.43it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1074.36it/s]
+    xgboost_tuned auc=0.7311 logloss=0.6053 acc=0.6660 (0.47s)
+    Successfully registered model 'masteryloop-mastery'.
+    2026/11/29 10:57:14 WARNING mlflow.tracking._model_registry.fluent: Run with id 08fb414c85e64f45926973d33dac926c has no artifacts at artifact path 'xgboost_tuned', registering model based on models:/m-4f7fdf21c2f94d7798ed34fb5149df58 instead
+    Created version '1' of model 'masteryloop-mastery'.
+    Registered masteryloop-mastery v1 as 'champion'
+    Promoted xgboost_tuned (AUC 0.7311, baseline 0.5736) -> models/production/mastery_model.joblib
+15:57:15.581 - INFO - Task [96m'train-and-evaluate'[0m finished with status [92mSUCCESS[0m
+15:57:15.588 - INFO - Task [96m'train-and-evaluate'[0m outputs:
+    promoted: 'true'
+    model: Model( name='model',
+                  uri='$SCRATCH/evidence-repo/local_outputs/masteryloop-training-2026-11-29-15-56-19-154159/train-and-evaluate/model',
+                  metadata={} )
+    evaluation: Artifact( name='evaluation',
+                          uri='$SCRATCH/evidence-repo/local_outputs/masteryloop-training-2026-11-29-15-56-19-154159/train-and-evaluate/evaluation',
+                          metadata={} )
+WARNING:root:Could not resolve parent input: train-and-evaluate-promoted
+WARNING:root:Could not resolve CEL parameter: pipelinechannel--train-and-evaluate-promoted
+--------------------------------------------------------------------------------
+15:57:15.593 - INFO - Pipeline [95m'masteryloop-training'[0m finished with status [92mSUCCESS[0m
+pipeline finished: <kfp.dsl.pipeline_task.PipelineTask object at 0x10b12f820>
+

@@ -1,0 +1,25 @@
+"""Scratch wrapper (not part of the repo): runs pipelines/kubeflow/run_local.py unchanged, but first
+teaches KFP 2.18 local mode to register the output artifacts of *container* components.
+
+In KFP local mode only lightweight Python components write executor_output.json; for container
+components the files are written to the artifact paths but never registered, so the next task fails
+with "Tried to get output 'features' from task 'preprocess', but task 'preprocess' not found".
+This shim registers every declared output artifact (whose file the container wrote) after the task.
+"""
+import runpy
+import sys
+
+from kfp.local import executor_output_utils as eou
+
+
+def get_outputs_for_task(executor_input, component_spec):
+    eo = eou.load_executor_output(executor_input.outputs.output_file)
+    for key, artifact_list in executor_input.outputs.artifacts.items():
+        if key not in eo.artifacts:
+            eo.artifacts[key].CopyFrom(artifact_list)
+    return eou.get_outputs_from_executor_output(eo, executor_input, component_spec)
+
+
+eou.get_outputs_for_task = get_outputs_for_task
+sys.argv = ["pipelines/kubeflow/run_local.py", *sys.argv[1:]]
+runpy.run_path("pipelines/kubeflow/run_local.py", run_name="__main__")

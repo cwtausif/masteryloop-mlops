@@ -1,0 +1,56 @@
+$ bentoml serve src.serving.bentoml_service:MasteryService --port 3010 &     # port 3000 is used by Grafana in the compose stack
+2026-11-29T15:54:44+0500 [INFO] [cli] Starting production HTTP BentoServer from "src.serving.bentoml_service:MasteryService" listening on http://localhost:3010 (Press CTRL+C to quit)
+2026-11-29T15:54:47+0500 [INFO] [entry_service:masteryloop_mastery:1] Service masteryloop_mastery initialized
+
+$ curl -s -i http://127.0.0.1:3010/readyz
+HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 10:54:55 GMT
+content-length: 1
+content-type: text/plain; charset=utf-8
+
+
+
+$ curl -s -X POST http://127.0.0.1:3010/model_info -H 'Content-Type: application/json' -d '{}' | python -m json.tool
+{
+    "name": "xgboost_tuned",
+    "version": null,
+    "trained_at": "2026-11-29T04:44:48+00:00",
+    "data_version": "c9115ced2cecaa9b5b0c835195d44c06",
+    "git_commit": "d9fcf8b",
+    "curriculum_version": "PCTB-Math9-NC2023-2025-26+PECTAA-Math10-NC2023-ExpEd-2026",
+    "source": "models/production/mastery_model.joblib",
+    "metrics": {
+        "auc": 0.7308717101832257,
+        "logloss": 0.6055956482887268,
+        "accuracy": 0.6660651370628169,
+        "train_seconds": 0.41,
+        "run_id": "02e5cab058124906beedaa0422c8e42f"
+    }
+}
+
+$ curl -s -X POST http://127.0.0.1:3010/predict -H 'Content-Type: application/json' -d '{"skills": ["C10-U02-S05", "C10-U01-S01"], "history": [{"skill_id": "C10-U02-S05", "correct": 0}]}'; echo
+{"predictions": {"C10-U02-S05": 0.3264, "C10-U01-S01": 0.5293}, "model": "xgboost_tuned", "model_source": "models/production/mastery_model.joblib"}
+
+$ curl -s -o /dev/null -w 'HTTP %{http_code}' -X POST http://127.0.0.1:3010/predict -H 'Content-Type: application/json' -d '{"skills": ["C10-U02-S05"], "history": [{"skill_id": "C10-U02-S05", "correct": 5}]}'; echo
+HTTP 400
+
+$ curl -s -X POST http://127.0.0.1:3010/predict -H 'Content-Type: application/json' -d '{"skills": ["C10-U02-S05"], "history": [{"skill_id": "C10-U02-S05", "correct": 5}]}' | python -m json.tool
+{
+    "error": "1 validation error for Input",
+    "detail": [
+        {
+            "type": "less_than_equal",
+            "loc": [
+                "history",
+                0,
+                "correct"
+            ],
+            "msg": "Input should be less than or equal to 1",
+            "url": "https://errors.pydantic.dev/2.14/v/less_than_equal"
+        }
+    ]
+}
+
+$ bentoml --version
+bentoml, version 1.4.40
+

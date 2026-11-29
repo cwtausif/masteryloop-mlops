@@ -1,0 +1,33 @@
+"""Print the task graph of a compiled KFP v2 pipeline YAML: tasks, images, data flow, conditions."""
+import sys
+import yaml
+
+spec = yaml.safe_load(open(sys.argv[1]))
+print(f"pipeline: {spec['pipelineInfo']['name']}  (sdk {spec.get('sdkVersion')})")
+print(f"description: {spec['pipelineInfo'].get('description')}\n")
+images = {k: v["container"]["image"] for k, v in spec["deploymentSpec"]["executors"].items()}
+comps = spec["components"]
+
+def walk(dag, indent="  ", scope="root"):
+    for name, t in dag["tasks"].items():
+        comp = comps[t["componentRef"]["name"]]
+        disp = t.get("taskInfo", {}).get("name", name)
+        deps = t.get("dependentTasks", [])
+        ex = comp.get("executorLabel")
+        print(f"{indent}[{name}]  display='{disp}'" + (f"  image={images.get(ex)}" if ex else "  (sub-DAG)"))
+        if deps: print(f"{indent}    after: {', '.join(deps)}")
+        for k, v in t.get("inputs", {}).get("artifacts", {}).items():
+            src = v.get("taskOutputArtifact") or v.get("componentInputArtifact")
+            print(f"{indent}    input artifact {k} <- {src['producerTask'] + '.' + src['outputArtifactKey'] if isinstance(src, dict) else src}")
+        for k, v in t.get("inputs", {}).get("parameters", {}).items():
+            src = v.get("taskOutputParameter") or v.get("componentInputParameter") or v.get("runtimeValue")
+            print(f"{indent}    input param    {k} <- {src}")
+        if "triggerPolicy" in t: print(f"{indent}    CONDITION: {t['triggerPolicy']['condition']}")
+        if "retryPolicy" in t: print(f"{indent}    retry: max {t['retryPolicy'].get('maxRetryCount')}")
+        outs = comp.get("outputDefinitions", {})
+        o = list(outs.get("artifacts", {})) + list(outs.get("parameters", {}))
+        if o and ex: print(f"{indent}    outputs: {', '.join(o)}")
+        if "dag" in comp:
+            print(f"{indent}    contains:"); walk(comp["dag"], indent + "      ", name)
+
+walk(spec["root"]["dag"])

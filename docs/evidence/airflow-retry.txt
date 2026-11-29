@@ -1,0 +1,242 @@
+b4fa82c39a9d
+*** Found local files:
+***   * /opt/airflow/logs/dag_id=masteryloop_retraining/run_id=scheduled__2026-11-22T00:00:00+00:00/task_id=run_dvc_pipeline/attempt=1.log
+[2026-11-29T11:34:16.710+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-29T11:34:16.717+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [queued]>
+[2026-11-29T11:34:16.720+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [queued]>
+[2026-11-29T11:34:16.720+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 3
+[2026-11-29T11:34:16.727+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): run_dvc_pipeline> on 2026-11-22 00:00:00+00:00
+[2026-11-29T11:34:16.734+0000] {standard_task_runner.py:72} INFO - Started process 158 to run task
+[2026-11-29T11:34:16.749+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'masteryloop_retraining', 'run_dvc_pipeline', 'scheduled__2026-11-22T00:00:00+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/masteryloop_dags.py', '--cfg-path', '/tmp/tmps4_lb9jn']
+[2026-11-29T11:34:16.756+0000] {standard_task_runner.py:105} INFO - Job 5: Subtask run_dvc_pipeline
+[2026-11-29T11:34:16.798+0000] {task_command.py:467} INFO - Running <TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [running]> on host b4fa82c39a9d
+[2026-11-29T11:34:16.840+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='masteryloop' AIRFLOW_CTX_DAG_ID='masteryloop_retraining' AIRFLOW_CTX_TASK_ID='run_dvc_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2026-11-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-22T00:00:00+00:00'
+[2026-11-29T11:34:16.841+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-11-29T11:34:16.850+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-11-29T11:34:16.852+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/masteryloop && /opt/ml-venv/bin/dvc repro train_mastery']
+[2026-11-29T11:34:16.867+0000] {subprocess.py:99} INFO - Output:
+[2026-11-29T11:34:18.984+0000] {subprocess.py:106} INFO - Stage 'simulate' didn't change, skipping
+[2026-11-29T11:34:18.999+0000] {subprocess.py:106} INFO - Running stage 'ingest':
+[2026-11-29T11:34:18.999+0000] {subprocess.py:106} INFO - > python -m src.data.ingest
+[2026-11-29T11:34:21.904+0000] {subprocess.py:106} INFO - {"base_rows": 59452, "live_rows": 11695, "live_used": 11695, "live_dropped": 0, "training_rows": 71147}
+[2026-11-29T11:34:22.128+0000] {subprocess.py:106} INFO - Updating lock file 'dvc.lock'
+[2026-11-29T11:34:22.142+0000] {subprocess.py:106} INFO - 
+[2026-11-29T11:34:22.168+0000] {subprocess.py:106} INFO - Stage 'validate' is cached - skipping run, checking out outputs
+[2026-11-29T11:34:22.230+0000] {subprocess.py:106} INFO - Updating lock file 'dvc.lock'
+[2026-11-29T11:34:22.242+0000] {subprocess.py:106} INFO - 
+[2026-11-29T11:34:22.267+0000] {subprocess.py:106} INFO - Stage 'features' is cached - skipping run, checking out outputs
+[2026-11-29T11:34:22.348+0000] {subprocess.py:106} INFO - Updating lock file 'dvc.lock'
+[2026-11-29T11:34:22.360+0000] {subprocess.py:106} INFO - 
+[2026-11-29T11:34:22.395+0000] {subprocess.py:106} INFO - Running stage 'tune':
+[2026-11-29T11:34:22.395+0000] {subprocess.py:106} INFO - > python -m src.models.tune
+[2026-11-29T11:34:28.237+0000] {subprocess.py:106} INFO - /opt/ml-venv/lib/python3.12/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+[2026-11-29T11:34:28.241+0000] {subprocess.py:106} INFO -   color_warning(
+[2026-11-29T11:34:58.784+0000] {subprocess.py:106} INFO - 🏃 View run trial-00 at: http://mlflow:5001/#/experiments/1/runs/949b4e5e869b4cd190827e79a3596d87
+[2026-11-29T11:34:58.805+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.808+0000] {subprocess.py:106} INFO - 🏃 View run trial-01 at: http://mlflow:5001/#/experiments/1/runs/ad43024e79fa40b896b63e7a9a0c4de0
+[2026-11-29T11:34:58.810+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.810+0000] {subprocess.py:106} INFO - 🏃 View run trial-02 at: http://mlflow:5001/#/experiments/1/runs/fa4c8888a5e749f7bb8cdb3bb6de0e45
+[2026-11-29T11:34:58.813+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.814+0000] {subprocess.py:106} INFO - 🏃 View run trial-03 at: http://mlflow:5001/#/experiments/1/runs/d483e86f26ca41668c8f4f40ce6bf895
+[2026-11-29T11:34:58.815+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.815+0000] {subprocess.py:106} INFO - 🏃 View run trial-04 at: http://mlflow:5001/#/experiments/1/runs/2716da03e0af4903a8b19c0930f273c1
+[2026-11-29T11:34:58.816+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.816+0000] {subprocess.py:106} INFO - 🏃 View run trial-05 at: http://mlflow:5001/#/experiments/1/runs/1b151f79a2094568a662e828bf887950
+[2026-11-29T11:34:58.817+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.817+0000] {subprocess.py:106} INFO - 🏃 View run trial-06 at: http://mlflow:5001/#/experiments/1/runs/f1564995b5804c44992dbbb823690a5c
+[2026-11-29T11:34:58.817+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.817+0000] {subprocess.py:106} INFO - 🏃 View run trial-07 at: http://mlflow:5001/#/experiments/1/runs/e26bb8fdccc1424eb5b3af23f949aee4
+[2026-11-29T11:34:58.817+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.817+0000] {subprocess.py:106} INFO - 🏃 View run trial-08 at: http://mlflow:5001/#/experiments/1/runs/4e2a1f71f67d4ea4992b89f9ac8abf5b
+[2026-11-29T11:34:58.817+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.818+0000] {subprocess.py:106} INFO - 🏃 View run trial-09 at: http://mlflow:5001/#/experiments/1/runs/c8bf14a7261b4a718297b6747eac0695
+[2026-11-29T11:34:58.818+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.818+0000] {subprocess.py:106} INFO - 🏃 View run trial-10 at: http://mlflow:5001/#/experiments/1/runs/f8999a7e68e34c11accc7954121480db
+[2026-11-29T11:34:58.818+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.818+0000] {subprocess.py:106} INFO - 🏃 View run trial-11 at: http://mlflow:5001/#/experiments/1/runs/3668a1d514f343a9a6089d426934ed3f
+[2026-11-29T11:34:58.818+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.818+0000] {subprocess.py:106} INFO - 🏃 View run trial-12 at: http://mlflow:5001/#/experiments/1/runs/a9592f9cf4664eddb452c3783ed90043
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🏃 View run trial-13 at: http://mlflow:5001/#/experiments/1/runs/71b1ca330925445f81a9588784bcdf8c
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🏃 View run trial-14 at: http://mlflow:5001/#/experiments/1/runs/b48bf4467690494fbfb3db665284fc65
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🏃 View run trial-15 at: http://mlflow:5001/#/experiments/1/runs/1438aa044f0b46288af8dbda0e247921
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🏃 View run trial-16 at: http://mlflow:5001/#/experiments/1/runs/b11c4bb1c7e3418198a47e5c15587fdd
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🏃 View run trial-17 at: http://mlflow:5001/#/experiments/1/runs/3539ab6c5334474c937d7ad3bfdf01b6
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🏃 View run trial-18 at: http://mlflow:5001/#/experiments/1/runs/2bebbd65254c49eb97e9f56e04e5787b
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🏃 View run trial-19 at: http://mlflow:5001/#/experiments/1/runs/765e927c4aa34f208e7ee2ce9168f40f
+[2026-11-29T11:34:58.819+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.820+0000] {subprocess.py:106} INFO - 🏃 View run trial-20 at: http://mlflow:5001/#/experiments/1/runs/3bc3eebbfb51406f9b5094f831a40527
+[2026-11-29T11:34:58.820+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.820+0000] {subprocess.py:106} INFO - 🏃 View run trial-21 at: http://mlflow:5001/#/experiments/1/runs/01f1f422655b4c848677773c9f7a9b35
+[2026-11-29T11:34:58.820+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.820+0000] {subprocess.py:106} INFO - 🏃 View run trial-22 at: http://mlflow:5001/#/experiments/1/runs/620f72688cb74784a35e7a046e0665e1
+[2026-11-29T11:34:58.820+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.821+0000] {subprocess.py:106} INFO - 🏃 View run trial-23 at: http://mlflow:5001/#/experiments/1/runs/becc105025764988b4c694467a180f5e
+[2026-11-29T11:34:58.821+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.821+0000] {subprocess.py:106} INFO - 🏃 View run trial-24 at: http://mlflow:5001/#/experiments/1/runs/439e1b22483b49d5a89644a457723fec
+[2026-11-29T11:34:58.821+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.821+0000] {subprocess.py:106} INFO - 🏃 View run xgboost-tuning at: http://mlflow:5001/#/experiments/1/runs/429f46208cc043ee9e9a03899940c879
+[2026-11-29T11:34:58.821+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:34:58.825+0000] {subprocess.py:106} INFO - best val AUC 0.7370 (defaults 0.7353) with {'n_estimators': 148, 'max_depth': 4, 'learning_rate': 0.0338188544022816, 'subsample': 0.8697560378018954, 'min_child_weight': 8.71563498579563, 'reg_lambda': 1.9020992575314846}
+[2026-11-29T11:35:00.341+0000] {subprocess.py:106} INFO - Updating lock file 'dvc.lock'
+[2026-11-29T11:35:00.368+0000] {subprocess.py:106} INFO - 
+[2026-11-29T11:35:00.884+0000] {subprocess.py:106} INFO - Running stage 'train_mastery':
+[2026-11-29T11:35:00.885+0000] {subprocess.py:106} INFO - > python -m src.models.train
+[2026-11-29T11:35:22.915+0000] {subprocess.py:106} INFO - /opt/ml-venv/lib/python3.12/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+[2026-11-29T11:35:22.943+0000] {subprocess.py:106} INFO -   color_warning(
+[2026-11-29T11:35:33.541+0000] {subprocess.py:106} INFO - 2026/11/29 11:35:33 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+[2026-11-29T11:35:33.675+0000] {subprocess.py:106} INFO - 
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 113.54it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 80.08it/s]
+[2026-11-29T11:36:21.380+0000] {subprocess.py:106} INFO - 2026/11/29 11:36:21 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+[2026-11-29T11:36:21.396+0000] {subprocess.py:106} INFO - baseline  auc=0.5896 logloss=0.6795 acc=0.5697 (0.1s)
+[2026-11-29T11:36:21.397+0000] {subprocess.py:106} INFO - 🏃 View run baseline at: http://mlflow:5001/#/experiments/1/runs/83280d890e8b4e4387cd6a8bd86eac87
+[2026-11-29T11:36:21.397+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:36:21.398+0000] {subprocess.py:106} INFO - 
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 206.51it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 199.59it/s]
+[2026-11-29T11:36:33.179+0000] {subprocess.py:106} INFO - 2026/11/29 11:36:33 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+[2026-11-29T11:36:33.211+0000] {subprocess.py:106} INFO - bkt       auc=0.7118 logloss=0.6199 acc=0.6546 (25.38s)
+[2026-11-29T11:36:33.212+0000] {subprocess.py:106} INFO - 🏃 View run bkt at: http://mlflow:5001/#/experiments/1/runs/71cd31cdb1fb4f7b90d7ad31356ce6b1
+[2026-11-29T11:36:33.213+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:36:33.216+0000] {subprocess.py:106} INFO - 
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 299.96it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 284.59it/s]
+[2026-11-29T11:36:41.328+0000] {subprocess.py:106} INFO - 2026/11/29 11:36:41 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+[2026-11-29T11:36:41.336+0000] {subprocess.py:106} INFO - pfa       auc=0.7144 logloss=0.6184 acc=0.6539 (0.85s)
+[2026-11-29T11:36:41.337+0000] {subprocess.py:106} INFO - 🏃 View run pfa at: http://mlflow:5001/#/experiments/1/runs/382fc1e043604d3cbf14ac01d51cbf91
+[2026-11-29T11:36:41.337+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:36:41.341+0000] {subprocess.py:106} INFO - 
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 201.79it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 194.49it/s]
+[2026-11-29T11:36:50.891+0000] {subprocess.py:106} INFO - 2026/11/29 11:36:50 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+[2026-11-29T11:36:50.940+0000] {subprocess.py:106} INFO - xgboost   auc=0.7307 logloss=0.6070 acc=0.6714 (0.92s)
+[2026-11-29T11:36:50.941+0000] {subprocess.py:106} INFO - 🏃 View run xgboost at: http://mlflow:5001/#/experiments/1/runs/e556fc07639940cbb8fea3d59f29d57d
+[2026-11-29T11:36:50.941+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:36:50.953+0000] {subprocess.py:106} INFO - 
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 80.97it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 79.72it/s]
+[2026-11-29T11:36:58.242+0000] {subprocess.py:106} INFO - xgboost_tuned auc=0.7316 logloss=0.6064 acc=0.6697 (1.29s)
+[2026-11-29T11:36:58.250+0000] {subprocess.py:106} INFO - 🏃 View run xgboost_tuned at: http://mlflow:5001/#/experiments/1/runs/df1fa3a2cb014037a8ae8b2a60990d65
+[2026-11-29T11:36:58.251+0000] {subprocess.py:106} INFO - 🧪 View experiment at: http://mlflow:5001/#/experiments/1
+[2026-11-29T11:36:58.251+0000] {subprocess.py:106} INFO - NOT promoted: xgboost_tuned failed ['not_worse_than_production']. Production model unchanged.
+[2026-11-29T11:37:00.390+0000] {subprocess.py:106} INFO - Updating lock file 'dvc.lock'
+[2026-11-29T11:37:01.120+0000] {subprocess.py:106} INFO - ERROR: unexpected error - /opt/masteryloop is not a git repository
+[2026-11-29T11:37:01.121+0000] {subprocess.py:106} INFO - 
+[2026-11-29T11:37:01.123+0000] {subprocess.py:106} INFO - Having any troubles? Hit us up at https://dvc.org/support, we are always happy to help!
+[2026-11-29T11:37:02.267+0000] {subprocess.py:110} INFO - Command exited with return code 255
+[2026-11-29T11:37:02.549+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 762, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 417, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 255.
+[2026-11-29T11:37:02.682+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=masteryloop_retraining, task_id=run_dvc_pipeline, run_id=scheduled__2026-11-22T00:00:00+00:00, execution_date=20261122T000000, start_date=20261129T113416, end_date=20261129T113702
+[2026-11-29T11:37:02.774+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-11-29T11:37:02.777+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 5 for task run_dvc_pipeline (Bash command failed. The command returned a non-zero exit code 255.; 158)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3005, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3159, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3183, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 762, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 417, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 255.
+[2026-11-29T11:37:02.869+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-11-29T11:37:02.991+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-11-29T11:37:02.992+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+b4fa82c39a9d
+*** Found local files:
+***   * /opt/airflow/logs/dag_id=masteryloop_retraining/run_id=scheduled__2026-11-22T00:00:00+00:00/task_id=run_dvc_pipeline/attempt=2.log
+[2026-11-29T11:39:53.769+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-29T11:39:53.778+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [queued]>
+[2026-11-29T11:39:53.782+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [queued]>
+[2026-11-29T11:39:53.782+0000] {taskinstance.py:2866} INFO - Starting attempt 2 of 3
+[2026-11-29T11:39:53.791+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): run_dvc_pipeline> on 2026-11-22 00:00:00+00:00
+[2026-11-29T11:39:53.808+0000] {standard_task_runner.py:72} INFO - Started process 422 to run task
+[2026-11-29T11:39:53.813+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'masteryloop_retraining', 'run_dvc_pipeline', 'scheduled__2026-11-22T00:00:00+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/masteryloop_dags.py', '--cfg-path', '/tmp/tmpzdqbze6s']
+[2026-11-29T11:39:53.814+0000] {standard_task_runner.py:105} INFO - Job 6: Subtask run_dvc_pipeline
+[2026-11-29T11:39:53.981+0000] {task_command.py:467} INFO - Running <TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [running]> on host b4fa82c39a9d
+[2026-11-29T11:39:54.090+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='masteryloop' AIRFLOW_CTX_DAG_ID='masteryloop_retraining' AIRFLOW_CTX_TASK_ID='run_dvc_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2026-11-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-22T00:00:00+00:00'
+[2026-11-29T11:39:54.091+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-11-29T11:39:54.105+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-11-29T11:39:54.106+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/masteryloop && /opt/ml-venv/bin/dvc repro train_mastery']
+[2026-11-29T11:39:54.125+0000] {subprocess.py:99} INFO - Output:
+[2026-11-29T11:39:55.685+0000] {subprocess.py:106} INFO - Stage 'simulate' didn't change, skipping
+[2026-11-29T11:39:55.706+0000] {subprocess.py:106} INFO - Running stage 'ingest':
+[2026-11-29T11:39:55.707+0000] {subprocess.py:106} INFO - > python -m src.data.ingest
+[2026-11-29T11:39:57.864+0000] {subprocess.py:106} INFO - {"base_rows": 59452, "live_rows": 11695, "live_used": 11695, "live_dropped": 0, "training_rows": 71147}
+[2026-11-29T11:39:58.100+0000] {subprocess.py:106} INFO - 
+[2026-11-29T11:39:58.117+0000] {subprocess.py:106} INFO - Stage 'validate' didn't change, skipping
+[2026-11-29T11:39:58.128+0000] {subprocess.py:106} INFO - Stage 'features' didn't change, skipping
+[2026-11-29T11:39:58.144+0000] {subprocess.py:106} INFO - Stage 'tune' didn't change, skipping
+[2026-11-29T11:39:58.160+0000] {subprocess.py:106} INFO - Stage 'train_mastery' didn't change, skipping
+[2026-11-29T11:39:58.163+0000] {subprocess.py:106} INFO - Use `dvc push` to send your updates to remote storage.
+[2026-11-29T11:39:58.384+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-11-29T11:39:58.531+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-11-29T11:39:58.534+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=masteryloop_retraining, task_id=run_dvc_pipeline, run_id=scheduled__2026-11-22T00:00:00+00:00, execution_date=20261122T000000, start_date=20261129T113953, end_date=20261129T113958
+[2026-11-29T11:39:58.600+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-29T11:39:58.647+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-11-29T11:39:58.650+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

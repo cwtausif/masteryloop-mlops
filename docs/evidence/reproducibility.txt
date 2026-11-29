@@ -1,0 +1,232 @@
+# PART 1 - docs/reproducibility.md step 2 at the old commit 8a3fc6b (fresh worktree)
+$ git switch --detach 8a3fc6b
+Previous HEAD position was 2ef963d Deploy to EC2 through ECR and GitHub Actions; register models on DagsHub
+HEAD is now at 8a3fc6b Use masteryloop1 DagsHub remotes and make the pipeline byte-identical on Windows
+
+$ git log --oneline -1
+8a3fc6b Use masteryloop1 DagsHub remotes and make the pipeline byte-identical on Windows
+
+$ dvc pull -r mine
+WARNING: Some of the cache files do not exist neither locally nor on remote. Missing cache files:
+md5: 4df1758bc2ba753cc58d204d76675d9c
+md5: 8c23a437db67bbac1ccd6f9c686ae00e
+md5: 639b9b5ff09aa7ab8a1a84b6a5218682
+md5: d3672ef8242e41ac893843977b2a7cb9
+md5: e783e591f83533b85b894b5ce3efcf97
+D       data/processed/feast/
+D       data/raw/attempts_training.csv
+2 files deleted
+ERROR: failed to pull data from the cloud - Checkout failed for following targets:
+data/processed/attempts_features.parquet
+data/processed/student_skill_features.parquet
+models/production/mark_detector.joblib
+models/production/mastery_model.joblib
+data/processed/mark_crops.npz
+Is your cache up to date?
+<https://error.dvc.org/missing-files>
+
+$ dvc repro      # old outputs were never pushed to the remote, so rebuild them from this commit's code + seeded params
+Stage 'simulate' didn't change, skipping
+Stage 'validate' didn't change, skipping
+Running stage 'features':
+> python -m src.features.build
+59452 rows x 10 features -> data/processed/attempts_features.parquet
+Updating lock file 'dvc.lock'
+
+Running stage 'train_mastery':
+> python -m src.models.train
+/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+  color_warning(
+2026/11/29 15:59:46 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/11/29 15:59:46 INFO mlflow.store.db.utils: Updating database tables
+2026/11/29 15:59:46 INFO mlflow.tracking.fluent: Experiment with name 'masteryloop-mastery-model' does not exist. Creating a new experiment.
+2026/11/29 15:59:47 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 2695.57it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 2066.16it/s]
+2026/11/29 16:00:11 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+baseline  auc=0.5736 logloss=0.6840 acc=0.5591 (0.02s)
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 845.97it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 684.45it/s]
+2026/11/29 16:00:16 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+bkt       auc=0.7100 logloss=0.6201 acc=0.6502 (18.64s)
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 460.66it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 383.15it/s]
+2026/11/29 16:00:20 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+pfa       auc=0.7089 logloss=0.6218 acc=0.6429 (0.46s)
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 844.60it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 737.40it/s]
+Successfully registered model 'masteryloop-mastery'.
+2026/11/29 16:00:22 WARNING mlflow.tracking._model_registry.fluent: Run with id 89323a521c54444a9b762ca50fc8edc3 has no artifacts at artifact path 'xgboost', registering model based on models:/m-fe0f26e8b4f24a518443be45f569c497 instead
+Created version '1' of model 'masteryloop-mastery'.
+xgboost   auc=0.7302 logloss=0.6063 acc=0.6618 (0.62s)
+Registered masteryloop-mastery v1 as 'champion'
+Promoted xgboost (AUC 0.7302, baseline 0.5736) -> models/production/mastery_model.joblib
+Updating lock file 'dvc.lock'
+
+Running stage 'mark_data':
+> python -m src.grading.train_marks --make-data
+train: 160 sheets, 9600 bubbles, 2363 marked
+test: 60 sheets, 3600 bubbles, 896 marked
+Updating lock file 'dvc.lock'
+
+Running stage 'train_marks':
+> python -m src.grading.train_marks
+2026/11/29 16:01:39 INFO mlflow.tracking.fluent: Experiment with name 'masteryloop-mark-detector' does not exist. Creating a new experiment.
+ink_threshold  bubble_acc=0.9978 question_acc=0.9900 false_flags=0
+logreg         bubble_acc=0.9989 question_acc=0.9956 false_flags=0
+mlp            bubble_acc=0.9967 question_acc=0.9878 false_flags=3
+Promoted logreg to models/production/mark_detector.joblib
+Updating lock file 'dvc.lock'
+Use `dvc push` to send your updates to remote storage.
+
+$ dvc status
+Data and pipelines are up to date.
+
+$ git diff --cached --stat dvc.lock; git diff --cached dvc.lock | grep -E '^[-+] *md5|path:' | head -30
+ dvc.lock | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
+     - path: data/processed/attempts_features.parquet
+-      md5: e783e591f83533b85b894b5ce3efcf97
++      md5: c9115ced2cecaa9b5b0c835195d44c06
+     - path: data/processed/student_skill_features.parquet
+-      md5: 8c23a437db67bbac1ccd6f9c686ae00e
++      md5: 4bbc49b3ef35246176b7e54ba01f4141
+     - path: data/processed/attempts_features.parquet
+-      md5: e783e591f83533b85b894b5ce3efcf97
++      md5: c9115ced2cecaa9b5b0c835195d44c06
+     - path: src/models
+     - path: models/production/mastery_model.joblib
+-      md5: d3672ef8242e41ac893843977b2a7cb9
++      md5: fac9c90d671eea820124523616be1ae8
+     - path: reports/mastery_evaluation.json
+-      md5: c611758ceca11b66292e48863eda709a
++      md5: ee8fa37841ff8c556e4019f19229436d
+     - path: data/processed/mark_crops.npz
+-      md5: 639b9b5ff09aa7ab8a1a84b6a5218682
++      md5: cec39dae15f4f84e7310cf8006deca85
+     - path: data/processed/mark_crops.npz
+-      md5: 639b9b5ff09aa7ab8a1a84b6a5218682
++      md5: cec39dae15f4f84e7310cf8006deca85
+     - path: src/grading/train_marks.py
+     - path: models/production/mark_detector.joblib
+-      md5: 4df1758bc2ba753cc58d204d76675d9c
++      md5: adfc2d6e723fa3f17d86cc20a60991f4
+     - path: reports/mark_detector_evaluation.json
+-      md5: 8cb90f59c5c44c3518a1da15375e6b0b
++      md5: 768b1399124340d303ee9adb590eb5e5
+
+
+# PART 2 - fallback: the current commit 2ef963d (fresh worktree, empty DVC cache)
+# Reproducibility at the current commit (fresh worktree, empty DVC cache, remote 'mine' on DagsHub)
+$ git log --oneline -1
+2ef963d Deploy to EC2 through ECR and GitHub Actions; register models on DagsHub
+
+$ ls data/raw data/processed models/production 2>&1 | head
+ls: data/processed: No such file or directory
+ls: data/raw: No such file or directory
+models/production:
+
+$ dvc pull -r mine
+WARNING: Some of the cache files do not exist neither locally nor on remote. Missing cache files:
+md5: babcd8a5ee89dc0f8ce37103d52e1d51
+md5: c97da21904ec4a271e11e40c91d711ba
+md5: 639b9b5ff09aa7ab8a1a84b6a5218682
+A       data/processed/feast/
+A       data/processed/attempts_features.parquet
+A       data/raw/attempts_simulated.csv
+A       data/raw/attempts_training.csv
+6 files fetched and 6 files added
+ERROR: failed to pull data from the cloud - Checkout failed for following targets:
+data/processed/mark_crops.npz
+models/production/mastery_model.joblib
+models/production/mark_detector.joblib
+Is your cache up to date?
+<https://error.dvc.org/missing-files>
+
+$ dvc status
+simulate:
+	changed deps:
+		modified:           src/data/simulate.py
+ingest:
+	changed deps:
+		modified:           src/data/ingest.py
+	always changed
+validate:
+	changed deps:
+		modified:           src/data/validate.py
+feast:
+	changed outs:
+		deleted:            data/feast
+train_mastery:
+	changed deps:
+		modified:           src/models
+	changed outs:
+		not in cache:       models/production/mastery_model.joblib
+mark_data:
+	changed deps:
+		modified:           src/papers/render.py
+	changed outs:
+		not in cache:       data/processed/mark_crops.npz
+train_marks:
+	changed deps:
+		deleted:            data/processed/mark_crops.npz
+	changed outs:
+		not in cache:       models/production/mark_detector.joblib
+
+$ grep -A3 'path: data/processed/attempts_features.parquet' dvc.lock | head -4
+    - path: data/processed/attempts_features.parquet
+      hash: md5
+      md5: c9115ced2cecaa9b5b0c835195d44c06
+      size: 651976
+
+$ md5 -q data/processed/attempts_features.parquet data/raw/attempts_simulated.csv data/raw/attempts_training.csv
+c9115ced2cecaa9b5b0c835195d44c06
+d576a0aa62f6df0e31ab8eb779257c13
+d576a0aa62f6df0e31ab8eb779257c13
+
+$ grep -B0 -A2 'path: data/raw/attempts_simulated.csv\|path: data/raw/attempts_training.csv' dvc.lock | grep -E 'path|md5' | sort -u
+      hash: md5
+      md5: d576a0aa62f6df0e31ab8eb779257c13
+    - path: data/raw/attempts_simulated.csv
+    - path: data/raw/attempts_training.csv
+
+
+# PART 3 - current commit + the dvc.lock that is staged (not committed) in the main repo
+# Same worktree, but with the dvc.lock that is staged (not yet committed) in the main repo
+$ git -C "$MAINREPO" show :dvc.lock > dvc.lock && git diff --stat dvc.lock
+ dvc.lock | 40 ++++++++++++++++++++--------------------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
+
+$ dvc pull -r mine
+A       data/processed/mark_crops.npz
+A       models/production/mark_detector.joblib
+A       models/production/mastery_model.joblib
+3 files fetched and 3 files added
+
+$ dvc status
+ingest:
+	always changed
+feast:
+	changed outs:
+		deleted:            data/feast
+		modified:           reports/feature_store.json
+train_mastery:
+	changed deps:
+		modified:           src/models
+	changed outs:
+		modified:           reports/mastery_evaluation.json
+mark_data:
+	changed deps:
+		modified:           src/papers/render.py
+train_marks:
+	changed outs:
+		modified:           reports/mark_detector_evaluation.json
+
+$ grep -A3 'path: models/production/mastery_model.joblib' dvc.lock | tail -2; md5 -q models/production/mastery_model.joblib
+      md5: 7169e650cb7b4adc5f99edba3e0c55c8
+      size: 531577
+7169e650cb7b4adc5f99edba3e0c55c8
+
+$ grep -A3 'path: data/processed/attempts_features.parquet' dvc.lock | sed -n 3p; md5 -q data/processed/attempts_features.parquet
+      md5: c9115ced2cecaa9b5b0c835195d44c06
+c9115ced2cecaa9b5b0c835195d44c06
+
+$ python -c "import joblib; m=joblib.load('models/production/mastery_model.joblib'); print(m['name'], m['git_commit'], m['data_version'], m['trained_at'])"
+xgboost_tuned d9fcf8b c9115ced2cecaa9b5b0c835195d44c06 2026-11-29T04:44:48+00:00
+

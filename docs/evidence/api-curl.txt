@@ -1,0 +1,98 @@
+$ curl -s http://127.0.0.1:5080/health | python -m json.tool
+{
+    "classes": [
+        9,
+        10
+    ],
+    "curriculum_version": "PCTB-Math9-NC2023-2025-26+PECTAA-Math10-NC2023-ExpEd-2026",
+    "mark_detector": "logreg",
+    "mastery_model_loaded": true,
+    "status": "ok"
+}
+
+$ curl -s http://127.0.0.1:5080/model-info | python -m json.tool
+{
+    "bands": {
+        "min_attempts_for_evidence": 2,
+        "strong": 0.8,
+        "weak": 0.55
+    },
+    "mark_detector": {
+        "metrics": {
+            "bubble_accuracy": 0.9988888888888889,
+            "false_flags": 0,
+            "question_accuracy": 0.9955555555555555,
+            "train_seconds": 0.041092872619628906
+        },
+        "name": "logreg"
+    },
+    "mastery_model": {
+        "curriculum_version": "PCTB-Math9-NC2023-2025-26+PECTAA-Math10-NC2023-ExpEd-2026",
+        "data_version": "c9115ced2cecaa9b5b0c835195d44c06",
+        "git_commit": "d9fcf8b",
+        "metrics": {
+            "accuracy": 0.6660651370628169,
+            "auc": 0.7308717101832257,
+            "logloss": 0.6055956482887268,
+            "run_id": "02e5cab058124906beedaa0422c8e42f",
+            "train_seconds": 0.41
+        },
+        "name": "xgboost_tuned",
+        "trained_at": "2026-11-29T04:44:48+00:00"
+    }
+}
+
+$ curl -s -X POST http://127.0.0.1:5080/predict -H 'Content-Type: application/json' -d '{"skills": ["C10-U02-S05", "C10-U01-S01"], "history": [{"skill_id": "C10-U02-S05", "correct": 0, "timestamp": "2026-11-20T10:00:00"}, {"skill_id": "C10-U02-S05", "correct": 1, "timestamp": "2026-11-21T10:00:00"}]}' | python -m json.tool
+{
+    "model": "xgboost_tuned",
+    "predictions": {
+        "C10-U01-S01": 0.5859,
+        "C10-U02-S05": 0.5371
+    },
+    "source": "history"
+}
+
+$ curl -s -i -X POST http://127.0.0.1:5080/predict -H 'Content-Type: application/json' -d '{"history": "not-a-list"'
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Sun, 29 Nov 2026 10:46:04 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 1159
+Vary: Cookie
+
+{"model":"xgboost_tuned","predictions":{"C9-U01-S01":0.4891,"C9-U01-S02":0.4362,"C9-U01-S03":0.4562,"C9-U01-S04":0.4562,"C9-U02-S01":0.4904,"C9-U02-S02":0.4946,"C9-U02-S03":0.4465,"C9-U03-S01":0.5859,"C9-U03-S02":0.4904,"C9-U03-S03":0.5131,"C9-U03-S04":0.6024,"C9-U03-S05":0.5434,"C9-U03-S06":0.4895,"C9-U04-S01":0.4904,"C9-U04-S02":0.505,"C9-U04-S03":0.5434,"C9-U04-S04":0.5859,"C9-U04-S05":0.4465,"C9-U05-S01":0.3946,"C9-U05-S02":0.6024,"C9-U05-S03":0.5661,"C9-U05-S04":0.4904,"C9-U06-S01":0.4038,"C9-U06-S02":0.3946,"C9-U06-S03":0.3458,"C9-U06-S04":0.5859,"C9-U07-S01":0.4038,"C9-U07-S02":0.4562,"C9-U07-S03":0.5859,"C9-U07-S04":0.6024,"C9-U07-S05":0.3946,"C9-U07-S06":0.3575,"C9-U07-S07":0.4835,"C9-U08-S01":0.602,"C9-U08-S02":0.5434,"C9-U08-S03":0.5434,"C9-U09-S01":0.3898,"C9-U09-S02":0.3898,"C9-U09-S03":0.5219,"C9-U10-S01":0.6224,"C9-U10-S02":0.6224,"C9-U10-S03":0.4763,"C9-U10-S04":0.4904,"C9-U10-S05":0.4904,"C9-U11-S01":0.3821,"C9-U11-S02":0.5859,"C9-U11-S03":0.5859,"C9-U11-S04":0.4904,"C9-U12-S01":0.4763,"C9-U12-S02":0.3946,"C9-U12-S03":0.4925,"C9-U13-S01":0.5074,"C9-U13-S02":0.5859,"C9-U13-S03":0.4925,"C9-U13-S04":0.4891},"source":"history"}
+
+$ curl -s -i -X POST http://127.0.0.1:5080/predict -H 'Content-Type: application/json' -d '{"skills": ["NOT-A-SKILL"], "history": []}'
+HTTP/1.1 422 UNPROCESSABLE ENTITY
+Server: gunicorn
+Date: Sun, 29 Nov 2026 10:46:04 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 47
+Vary: Cookie
+
+{"error":"unknown skill ids: ['NOT-A-SKILL']"}
+
+$ curl -s -i -X POST http://127.0.0.1:5080/predict -H 'Content-Type: application/json' -d '{"class": 7, "history": []}'
+HTTP/1.1 422 UNPROCESSABLE ENTITY
+Server: gunicorn
+Date: Sun, 29 Nov 2026 10:46:16 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 41
+Vary: Cookie
+
+{"error":"class must be one of [9, 10]"}
+
+$ curl -s -i -X POST http://127.0.0.1:5080/predict -H 'Content-Type: application/json' -d '{"history": [{"correct": 1}]}'
+HTTP/1.1 422 UNPROCESSABLE ENTITY
+Server: gunicorn
+Date: Sun, 29 Nov 2026 10:46:16 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 58
+Vary: Cookie
+
+{"error":"each attempt needs skill_id and correct (0/1)"}
+

@@ -1,0 +1,27 @@
+# API served locally from the scratch copy on port 5090 (MASTERYLOOP_API_KEY set for /admin endpoints)
+# Earlier, `python -m src.models.train` promoted a freshly trained model and kept the old one as previous.joblib (see mlflow-train.txt).
+$ ls -l models/production/
+total 2104
+-rw-r--r--@ 1 mapmac  wheel    8790 Nov 29 15:42 mark_detector.joblib
+-rw-r--r--@ 1 mapmac  wheel  531577 Nov 29 15:53 mastery_model.joblib
+-rw-r--r--  1 mapmac  wheel  531577 Nov 29 15:53 previous.joblib
+
+$ curl -s http://127.0.0.1:5090/model-info | python -c "import json,sys; m=json.load(sys.stdin)['mastery_model']; print({k: m[k] for k in ('name','trained_at','git_commit','data_version')}, 'auc=%.4f' % m['metrics']['auc'])"
+{'name': 'xgboost_tuned', 'trained_at': '2026-11-29T10:53:33+00:00', 'git_commit': '2ef963d', 'data_version': 'c9115ced2cecaa9b5b0c835195d44c06'} auc=0.7309
+
+$ python -c "import joblib; [print(f, {k: joblib.load('models/production/'+f)[k] for k in ('name','trained_at','git_commit')}) for f in ('mastery_model.joblib','previous.joblib')]"
+mastery_model.joblib {'name': 'xgboost_tuned', 'trained_at': '2026-11-29T10:53:33+00:00', 'git_commit': '2ef963d'}
+previous.joblib {'name': 'xgboost_tuned', 'trained_at': '2026-11-29T04:44:48+00:00', 'git_commit': 'd9fcf8b'}
+
+$ make rollback
+python -m src.models.train --rollback
+/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+  color_warning(
+Rolled back production to xgboost_tuned from models/production/previous.joblib
+
+$ curl -s -X POST -H 'X-API-Key: demo-key' http://127.0.0.1:5090/admin/reload-models
+{"mastery_model":"xgboost_tuned","reloaded":true,"trained_at":"2026-11-29T04:44:48+00:00"}
+
+$ curl -s http://127.0.0.1:5090/model-info | python -c "import json,sys; m=json.load(sys.stdin)['mastery_model']; print({k: m[k] for k in ('name','trained_at','git_commit','data_version')}, 'auc=%.4f' % m['metrics']['auc'])"
+{'name': 'xgboost_tuned', 'trained_at': '2026-11-29T04:44:48+00:00', 'git_commit': 'd9fcf8b', 'data_version': 'c9115ced2cecaa9b5b0c835195d44c06'} auc=0.7309
+

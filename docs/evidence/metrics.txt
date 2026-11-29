@@ -1,0 +1,46 @@
+$ curl -s http://127.0.0.1:5080/metrics | grep -E '^masteryloop_(requests_total|model_info|model_loaded|drift|live_auc|monitor_live_rows|data_quality|predictions_total|rejected_requests_total)'
+masteryloop_requests_total{endpoint="/health",status="200"} 91.0
+masteryloop_requests_total{endpoint="/model-info",status="200"} 54.0
+masteryloop_requests_total{endpoint="/predict",status="200"} 358.0
+masteryloop_requests_total{endpoint="/predict",status="422"} 58.0
+masteryloop_requests_total{endpoint="/metrics",status="200"} 14.0
+masteryloop_requests_total{endpoint="unknown",status="404"} 47.0
+masteryloop_predictions_total{model="xgboost_tuned",source="history"} 1126.0
+masteryloop_rejected_requests_total{code="422",endpoint="/predict"} 58.0
+masteryloop_model_info{data_version="c9115ced2cecaa9b5b0c835195d44c06",git_commit="d9fcf8b",name="xgboost_tuned",trained_at="2026-11-29T04:44:48+00:00"} 1.0
+masteryloop_model_loaded 1.0
+masteryloop_drift_detected 1.0
+masteryloop_drift_score 3.253
+masteryloop_live_auc 0.7122
+masteryloop_monitor_live_rows 11695.0
+masteryloop_data_quality_failed 0.0
+
+$ curl -s http://127.0.0.1:5080/metrics | grep -E '^masteryloop_request_seconds_(count|sum)|^masteryloop_request_seconds_bucket\{endpoint="/predict"'
+masteryloop_request_seconds_count{endpoint="/health"} 107.0
+masteryloop_request_seconds_sum{endpoint="/health"} 0.015530586242675781
+masteryloop_request_seconds_count{endpoint="/metrics"} 19.0
+masteryloop_request_seconds_sum{endpoint="/metrics"} 0.10908317565917969
+masteryloop_request_seconds_bucket{endpoint="/predict",le="0.005"} 91.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="0.01"} 301.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="0.025"} 379.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="0.05"} 401.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="0.075"} 408.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="0.1"} 411.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="0.25"} 412.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="0.5"} 413.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="0.75"} 413.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="1.0"} 413.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="2.5"} 413.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="5.0"} 413.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="7.5"} 413.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="10.0"} 413.0
+masteryloop_request_seconds_bucket{endpoint="/predict",le="+Inf"} 413.0
+masteryloop_request_seconds_count{endpoint="/predict"} 413.0
+masteryloop_request_seconds_sum{endpoint="/predict"} 4.901700973510742
+masteryloop_request_seconds_count{endpoint="unknown"} 53.0
+masteryloop_request_seconds_sum{endpoint="unknown"} 0.012241840362548828
+masteryloop_request_seconds_count{endpoint="/model-info"} 75.0
+masteryloop_request_seconds_sum{endpoint="/model-info"} 0.023876667022705078
+masteryloop_request_seconds_count{endpoint="/hooks/alertmanager"} 1.0
+masteryloop_request_seconds_sum{endpoint="/hooks/alertmanager"} 0.08500170707702637
+

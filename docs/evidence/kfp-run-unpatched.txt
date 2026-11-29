@@ -1,0 +1,106 @@
+# Note: the scratch working directory path is shown as $SCRATCH (path shortened, output otherwise unchanged).
+$ pip show kfp | head -2
+Name: kfp
+Version: 2.18.0
+ERROR: Pipe to stdout was broken
+
+$ docker image ls masteryloop-ml:local
+IMAGE                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+masteryloop-ml:local   8352d070a9ec       2.02GB             0B        
+
+$ python pipelines/kubeflow/run_local.py
+15:55:25.325 - INFO - Running pipeline: [95m'masteryloop-training'[0m
+/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/orchestrator/task_executor.py:100: UserWarning: Task 'preprocess': settings ['display_name', 'cpu_limit', 'memory_limit'] have no effect in the current local runner and will be ignored.
+  _warn_local_only_noops(task_name, task_spec, executor_spec.container)
+--------------------------------------------------------------------------------
+15:55:25.329 - INFO - Executing task [96m'preprocess'[0m
+15:55:25.329 - INFO - Streamed logs:
+
+    Found image 'masteryloop-ml:local'
+
+    59452 attempts, 1000 students, 116 skills, accuracy 0.545 -> data/raw/attempts_simulated.csv
+    {"base_rows": 59452, "live_rows": 0, "live_used": 0, "live_dropped": 0, "training_rows": 59452}
+    59452 rows x 10 features -> data/processed/attempts_features.parquet
+15:55:29.357 - INFO - Task [96m'preprocess'[0m finished with status [92mSUCCESS[0m
+15:55:29.357 - INFO - Task [96m'preprocess'[0m has no outputs
+--------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$SCRATCH/evidence-repo/pipelines/kubeflow/run_local.py", line 18, in <module>
+    run = masteryloop_pipeline(mlflow_uri=sys.argv[1] if len(sys.argv) > 1 else "")
+  File "/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/dsl/base_component.py", line 101, in __call__
+    return pipeline_task.PipelineTask(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        component_spec=self.component_spec,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        .get_execution_caching_default(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/dsl/pipeline_task.py", line 223, in __init__
+    self._execute_locally(args=args)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/dsl/pipeline_task.py", line 233, in _execute_locally
+    self._outputs = pipeline_orchestrator.run_local_pipeline(
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pipeline_spec=self.pipeline_spec,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        arguments=args,
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/pipeline_orchestrator.py", line 44, in run_local_pipeline
+    return _run_local_pipeline_implementation(
+        pipeline_spec=pipeline_spec,
+    ...<3 lines>...
+        runner=config.LocalExecutionConfig.instance.runner,
+    )
+  File "/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/pipeline_orchestrator.py", line 116, in _run_local_pipeline_implementation
+    outputs, dag_status = enhanced_dag_orchestrator.run_enhanced_dag(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pipeline_resource_name=pipeline_resource_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        fail_stack=fail_stack,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/orchestrator/enhanced_dag_orchestrator.py", line 583, in run_enhanced_dag
+    outputs, task_status = execute_task(
+                           ~~~~~~~~~~~~^
+        task_name=task_name,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        fail_stack=fail_stack,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/orchestrator/enhanced_dag_orchestrator.py", line 755, in execute_task
+    return task_executor.execute_single_task(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        task_name=task_name,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        fail_stack=fail_stack,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/orchestrator/task_executor.py", line 94, in execute_single_task
+    task_arguments = OrchestratorUtils.make_task_arguments(
+        task_inputs_spec=task_spec.inputs,
+        io_store=io_store,
+    )
+  File "/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/orchestrator/orchestrator_utils.py", line 201, in make_task_arguments
+    task_arguments[input_name] = io_store.get_task_output(
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~^
+        input_spec.task_output_artifact.producer_task,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        input_spec.task_output_artifact.output_artifact_key,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/kfp/local/io.py", line 111, in get_task_output
+    raise ValueError(
+        f"{common_exception_string}, but task '{task_name}' not found.")
+ValueError: Tried to get output 'features' from task 'preprocess', but task 'preprocess' not found.
+

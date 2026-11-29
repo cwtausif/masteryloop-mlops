@@ -1,0 +1,36 @@
+$ MLFLOW_TRACKING_URI=http://127.0.0.1:5001 python -m src.models.train
+/Users/mapmac/Desktop/D/FAST/SEM-4-Autumn-2026/MLOPs/Project/Source Code/masteryloop1-github/.venv/lib/python3.13/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: [33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.[0m
+  color_warning(
+2026/11/29 15:53:03 INFO mlflow.tracking.fluent: Experiment with name 'masteryloop-mastery-model' does not exist. Creating a new experiment.
+2026/11/29 15:53:06 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1276.80it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1105.80it/s]
+2026/11/29 15:53:18 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+baseline  auc=0.5736 logloss=0.6840 acc=0.5591 (0.03s)
+🏃 View run baseline at: http://127.0.0.1:5001/#/experiments/1/runs/76e82e848a974b54aba886c80d80dd82
+🧪 View experiment at: http://127.0.0.1:5001/#/experiments/1
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1919.59it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1655.21it/s]
+2026/11/29 15:53:22 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+bkt       auc=0.7100 logloss=0.6201 acc=0.6502 (7.18s)
+🏃 View run bkt at: http://127.0.0.1:5001/#/experiments/1/runs/a6d03c1de6b448b7ad838e61223df60a
+🧪 View experiment at: http://127.0.0.1:5001/#/experiments/1
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 2139.95it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1861.65it/s]
+2026/11/29 15:53:26 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+pfa       auc=0.7089 logloss=0.6218 acc=0.6429 (0.19s)
+🏃 View run pfa at: http://127.0.0.1:5001/#/experiments/1/runs/955a6c8ecefa445f8042843ee684b47f
+🧪 View experiment at: http://127.0.0.1:5001/#/experiments/1
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1100.00it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1007.04it/s]
+2026/11/29 15:53:30 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+xgboost   auc=0.7302 logloss=0.6063 acc=0.6618 (0.55s)
+🏃 View run xgboost at: http://127.0.0.1:5001/#/experiments/1/runs/523753d941e54409a17f7e8a1d474977
+🧪 View experiment at: http://127.0.0.1:5001/#/experiments/1
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 679.79it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 518.71it/s]
+Successfully registered model 'masteryloop-mastery'.
+2026/11/29 15:53:34 WARNING mlflow.tracking._model_registry.fluent: Run with id 830317ca3afd428aab520458bfa99a37 has no artifacts at artifact path 'xgboost_tuned', registering model based on models:/m-9259a4860cc149f1be6446a9ef28fe70 instead
+2026/11/29 15:53:34 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: masteryloop-mastery, version 1
+Created version '1' of model 'masteryloop-mastery'.
+xgboost_tuned auc=0.7309 logloss=0.6056 acc=0.6661 (0.47s)
+🏃 View run xgboost_tuned at: http://127.0.0.1:5001/#/experiments/1/runs/830317ca3afd428aab520458bfa99a37
+🧪 View experiment at: http://127.0.0.1:5001/#/experiments/1
+Registered masteryloop-mastery v1 as 'champion'
+Promoted xgboost_tuned (AUC 0.7309, baseline 0.5736) -> models/production/mastery_model.joblib
+

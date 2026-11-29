@@ -1,0 +1,17 @@
+# Alertmanager (receiver retrain-webhook) -> API /hooks/alertmanager -> Airflow REST API -> masteryloop_retraining
+$ curl -s http://127.0.0.1:9093/api/v2/alerts | python3 -c "import json,sys; [print(a['labels']['alertname'], a['labels']['action'], [r['name'] for r in a['receivers']], a['status']['state']) for a in json.load(sys.stdin)]"
+MasteryLoopInputDrift retrain ['retrain-webhook'] active
+
+$ docker logs masteryloop-evidence-api-1 2>&1 | grep '/hooks/alertmanager'
+{"event": "request", "method": "POST", "endpoint": "/hooks/alertmanager", "status": 202, "latency_ms": 2587.9, "model": "xgboost_tuned", "model_trained_at": "2026-11-29T04:44:48+00:00"}
+{"event": "request", "method": "POST", "endpoint": "/hooks/alertmanager", "status": 202, "latency_ms": 406.4, "model": "xgboost_tuned", "model_trained_at": "2026-11-29T04:44:48+00:00"}
+
+$ cat data/live/retrain_requests.jsonl
+{"time": "2026-11-29T10:48:43+00:00", "alerts": ["MasteryLoopInputDrift"], "result": "airflow_unreachable", "detail": "URLError: <urlopen error [Errno -2] Name or service not known>"}
+{"time": "2026-11-29T11:27:30+00:00", "alerts": ["MasteryLoopInputDrift"], "result": "triggered", "dag_run_id": "alert__20261129T112728", "airflow_status": 200}
+{"time": "2026-11-29T11:33:43+00:00", "alerts": ["MasteryLoopInputDrift"], "result": "triggered", "dag_run_id": "alert__20261129T113343", "airflow_status": 200}
+
+$ curl -s -u admin:masteryloop http://127.0.0.1:8080/api/v1/dags/masteryloop_retraining/dagRuns | python3 -c "import json,sys; [print(r['dag_run_id'], r['run_type'], r['state'], r['conf']) for r in json.load(sys.stdin)['dag_runs']]"
+alert__20261129T113343 manual success {'alerts': ['MasteryLoopInputDrift'], 'reason': 'alert'}
+scheduled__2026-11-22T00:00:00+00:00 scheduled success {}
+

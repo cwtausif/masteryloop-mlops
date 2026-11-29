@@ -1,0 +1,228 @@
+be8dc82f4623
+*** Found local files:
+***   * /opt/airflow/logs/dag_id=masteryloop_retraining/run_id=scheduled__2026-11-22T00:00:00+00:00/task_id=run_dvc_pipeline/attempt=1.log
+[2026-11-29T11:28:13.136+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-29T11:28:13.143+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [queued]>
+[2026-11-29T11:28:13.147+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [queued]>
+[2026-11-29T11:28:13.147+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 3
+[2026-11-29T11:28:13.156+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): run_dvc_pipeline> on 2026-11-22 00:00:00+00:00
+[2026-11-29T11:28:13.166+0000] {standard_task_runner.py:72} INFO - Started process 187 to run task
+[2026-11-29T11:28:13.169+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'masteryloop_retraining', 'run_dvc_pipeline', 'scheduled__2026-11-22T00:00:00+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/masteryloop_dags.py', '--cfg-path', '/tmp/tmp078b_8l6']
+[2026-11-29T11:28:13.171+0000] {standard_task_runner.py:105} INFO - Job 5: Subtask run_dvc_pipeline
+[2026-11-29T11:28:13.225+0000] {task_command.py:467} INFO - Running <TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [running]> on host be8dc82f4623
+[2026-11-29T11:28:13.285+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='masteryloop' AIRFLOW_CTX_DAG_ID='masteryloop_retraining' AIRFLOW_CTX_TASK_ID='run_dvc_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2026-11-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-22T00:00:00+00:00'
+[2026-11-29T11:28:13.286+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-11-29T11:28:13.298+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-11-29T11:28:13.299+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/masteryloop && /opt/ml-venv/bin/dvc repro train_mastery']
+[2026-11-29T11:28:13.318+0000] {subprocess.py:99} INFO - Output:
+[2026-11-29T11:28:15.322+0000] {subprocess.py:106} INFO - Stage 'simulate' didn't change, skipping
+[2026-11-29T11:28:15.337+0000] {subprocess.py:106} INFO - Running stage 'ingest':
+[2026-11-29T11:28:15.338+0000] {subprocess.py:106} INFO - > python -m src.data.ingest
+[2026-11-29T11:28:17.565+0000] {subprocess.py:106} INFO - {"base_rows": 59452, "live_rows": 11695, "live_used": 11695, "live_dropped": 0, "training_rows": 71147}
+[2026-11-29T11:28:17.879+0000] {subprocess.py:106} INFO - Updating lock file 'dvc.lock'
+[2026-11-29T11:28:17.892+0000] {subprocess.py:106} INFO - 
+[2026-11-29T11:28:17.918+0000] {subprocess.py:106} INFO - Running stage 'validate':
+[2026-11-29T11:28:17.919+0000] {subprocess.py:106} INFO - > python -m src.data.validate
+[2026-11-29T11:28:19.279+0000] {subprocess.py:106} INFO - {
+[2026-11-29T11:28:19.280+0000] {subprocess.py:106} INFO -   "passed": true,
+[2026-11-29T11:28:19.280+0000] {subprocess.py:106} INFO -   "errors": [],
+[2026-11-29T11:28:19.280+0000] {subprocess.py:106} INFO -   "warnings": [],
+[2026-11-29T11:28:19.280+0000] {subprocess.py:106} INFO -   "rows": 71147,
+[2026-11-29T11:28:19.281+0000] {subprocess.py:106} INFO -   "students": 1200,
+[2026-11-29T11:28:19.281+0000] {subprocess.py:106} INFO -   "skills": 116,
+[2026-11-29T11:28:19.281+0000] {subprocess.py:106} INFO -   "accuracy": 0.5176,
+[2026-11-29T11:28:19.281+0000] {subprocess.py:106} INFO -   "attempts_per_student_median": 59.0
+[2026-11-29T11:28:19.282+0000] {subprocess.py:106} INFO - }
+[2026-11-29T11:28:19.520+0000] {subprocess.py:106} INFO - Updating lock file 'dvc.lock'
+[2026-11-29T11:28:19.534+0000] {subprocess.py:106} INFO - 
+[2026-11-29T11:28:19.556+0000] {subprocess.py:106} INFO - Running stage 'features':
+[2026-11-29T11:28:19.557+0000] {subprocess.py:106} INFO - > python -m src.features.build
+[2026-11-29T11:28:24.117+0000] {subprocess.py:106} INFO - 71147 rows x 10 features -> data/processed/attempts_features.parquet
+[2026-11-29T11:28:24.480+0000] {subprocess.py:106} INFO - Updating lock file 'dvc.lock'
+[2026-11-29T11:28:24.491+0000] {subprocess.py:106} INFO - 
+[2026-11-29T11:28:24.529+0000] {subprocess.py:106} INFO - Running stage 'tune':
+[2026-11-29T11:28:24.529+0000] {subprocess.py:106} INFO - > python -m src.models.tune
+[2026-11-29T11:28:24.676+0000] {subprocess.py:106} INFO - Traceback (most recent call last):
+[2026-11-29T11:28:24.677+0000] {subprocess.py:106} INFO -   File "<frozen runpy>", line 198, in _run_module_as_main
+[2026-11-29T11:28:24.677+0000] {subprocess.py:106} INFO -   File "<frozen runpy>", line 88, in _run_code
+[2026-11-29T11:28:24.677+0000] {subprocess.py:106} INFO -   File "/opt/masteryloop/src/models/tune.py", line 18, in <module>
+[2026-11-29T11:28:24.677+0000] {subprocess.py:106} INFO -     import mlflow
+[2026-11-29T11:28:24.677+0000] {subprocess.py:106} INFO - ModuleNotFoundError: No module named 'mlflow'
+[2026-11-29T11:28:24.685+0000] {subprocess.py:106} INFO - ERROR: failed to reproduce 'tune': failed to run: python -m src.models.tune, exited with 1
+[2026-11-29T11:28:24.914+0000] {subprocess.py:110} INFO - Command exited with return code 255
+[2026-11-29T11:28:24.936+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 762, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 417, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 255.
+[2026-11-29T11:28:24.949+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=masteryloop_retraining, task_id=run_dvc_pipeline, run_id=scheduled__2026-11-22T00:00:00+00:00, execution_date=20261122T000000, start_date=20261129T112813, end_date=20261129T112824
+[2026-11-29T11:28:24.967+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-11-29T11:28:24.968+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 5 for task run_dvc_pipeline (Bash command failed. The command returned a non-zero exit code 255.; 187)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3005, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3159, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3183, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 762, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 417, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 255.
+[2026-11-29T11:28:25.004+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-11-29T11:28:25.025+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-11-29T11:28:25.026+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+be8dc82f4623
+*** Found local files:
+***   * /opt/airflow/logs/dag_id=masteryloop_retraining/run_id=scheduled__2026-11-22T00:00:00+00:00/task_id=run_dvc_pipeline/attempt=2.log
+[2026-11-29T11:31:14.537+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-29T11:31:14.548+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [queued]>
+[2026-11-29T11:31:14.554+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [queued]>
+[2026-11-29T11:31:14.555+0000] {taskinstance.py:2866} INFO - Starting attempt 2 of 3
+[2026-11-29T11:31:14.563+0000] {taskinstance.py:2889} INFO - Executing <Task(BashOperator): run_dvc_pipeline> on 2026-11-22 00:00:00+00:00
+[2026-11-29T11:31:14.581+0000] {standard_task_runner.py:72} INFO - Started process 281 to run task
+[2026-11-29T11:31:14.585+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'masteryloop_retraining', 'run_dvc_pipeline', 'scheduled__2026-11-22T00:00:00+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/masteryloop_dags.py', '--cfg-path', '/tmp/tmpaydvbbvg']
+[2026-11-29T11:31:14.590+0000] {standard_task_runner.py:105} INFO - Job 6: Subtask run_dvc_pipeline
+[2026-11-29T11:31:14.733+0000] {task_command.py:467} INFO - Running <TaskInstance: masteryloop_retraining.run_dvc_pipeline scheduled__2026-11-22T00:00:00+00:00 [running]> on host be8dc82f4623
+[2026-11-29T11:31:14.838+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='masteryloop' AIRFLOW_CTX_DAG_ID='masteryloop_retraining' AIRFLOW_CTX_TASK_ID='run_dvc_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2026-11-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-22T00:00:00+00:00'
+[2026-11-29T11:31:14.841+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-11-29T11:31:14.884+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-11-29T11:31:14.887+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/masteryloop && /opt/ml-venv/bin/dvc repro train_mastery']
+[2026-11-29T11:31:14.900+0000] {subprocess.py:99} INFO - Output:
+[2026-11-29T11:31:16.435+0000] {subprocess.py:106} INFO - Stage 'simulate' didn't change, skipping
+[2026-11-29T11:31:16.446+0000] {subprocess.py:106} INFO - Running stage 'ingest':
+[2026-11-29T11:31:16.446+0000] {subprocess.py:106} INFO - > python -m src.data.ingest
+[2026-11-29T11:31:19.235+0000] {subprocess.py:106} INFO - {"base_rows": 59452, "live_rows": 11695, "live_used": 11695, "live_dropped": 0, "training_rows": 71147}
+[2026-11-29T11:31:19.492+0000] {subprocess.py:106} INFO - 
+[2026-11-29T11:31:19.501+0000] {subprocess.py:106} INFO - Stage 'validate' didn't change, skipping
+[2026-11-29T11:31:19.514+0000] {subprocess.py:106} INFO - Stage 'features' didn't change, skipping
+[2026-11-29T11:31:19.551+0000] {subprocess.py:106} INFO - Running stage 'tune':
+[2026-11-29T11:31:19.552+0000] {subprocess.py:106} INFO - > python -m src.models.tune
+[2026-11-29T11:31:19.657+0000] {subprocess.py:106} INFO - Traceback (most recent call last):
+[2026-11-29T11:31:19.657+0000] {subprocess.py:106} INFO -   File "<frozen runpy>", line 198, in _run_module_as_main
+[2026-11-29T11:31:19.657+0000] {subprocess.py:106} INFO -   File "<frozen runpy>", line 88, in _run_code
+[2026-11-29T11:31:19.657+0000] {subprocess.py:106} INFO -   File "/opt/masteryloop/src/models/tune.py", line 18, in <module>
+[2026-11-29T11:31:19.657+0000] {subprocess.py:106} INFO -     import mlflow
+[2026-11-29T11:31:19.658+0000] {subprocess.py:106} INFO - ModuleNotFoundError: No module named 'mlflow'
+[2026-11-29T11:31:19.665+0000] {subprocess.py:106} INFO - ERROR: failed to reproduce 'tune': failed to run: python -m src.models.tune, exited with 1
+[2026-11-29T11:31:19.839+0000] {subprocess.py:110} INFO - Command exited with return code 255
+[2026-11-29T11:31:19.883+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 762, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 417, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 255.
+[2026-11-29T11:31:19.902+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=masteryloop_retraining, task_id=run_dvc_pipeline, run_id=scheduled__2026-11-22T00:00:00+00:00, execution_date=20261122T000000, start_date=20261129T113114, end_date=20261129T113119
+[2026-11-29T11:31:19.917+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-11-29T11:31:19.917+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 6 for task run_dvc_pipeline (Bash command failed. The command returned a non-zero exit code 255.; 281)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3005, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3159, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3183, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 762, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 417, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 255.
+[2026-11-29T11:31:19.960+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-11-29T11:31:19.975+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-11-29T11:31:19.975+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

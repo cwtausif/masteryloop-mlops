@@ -1,0 +1,45 @@
+# Note: the scratch working directory path is shown as $SCRATCH (path shortened, output otherwise unchanged).
+$ python pipelines/kubeflow/pipeline_definition.py
+compiled -> $SCRATCH/evidence-repo/pipelines/kubeflow/compiled_pipeline.yaml
+
+$ git diff --stat -- pipelines/kubeflow/compiled_pipeline.yaml && echo '(no diff: recompiled YAML matches the committed one)'
+(no diff: recompiled YAML matches the committed one)
+
+$ python $SCRATCH/kfpwrap/describe_pipeline.py pipelines/kubeflow/compiled_pipeline.yaml
+pipeline: masteryloop-training  (sdk kfp-2.18.0)
+description: Ingest and validate data, tune, train and gate the mastery model, publish if promoted
+
+  [condition-1]  display='candidate-promoted'  (sub-DAG)
+      after: train-and-evaluate
+      input artifact pipelinechannel--train-and-evaluate-evaluation <- train-and-evaluate.evaluation
+      input artifact pipelinechannel--train-and-evaluate-model <- train-and-evaluate.model
+      input param    pipelinechannel--train-and-evaluate-promoted <- {'outputParameterKey': 'promoted', 'producerTask': 'train-and-evaluate'}
+      CONDITION: inputs.parameter_values['pipelinechannel--train-and-evaluate-promoted'] == 'true'
+      contains:
+        [publish-model]  display='D. Publish model'  image=masteryloop-ml:local
+            input artifact evaluation <- pipelinechannel--train-and-evaluate-evaluation
+            input artifact model <- pipelinechannel--train-and-evaluate-model
+  [preprocess]  display='A. Ingest, validate, features'  image=masteryloop-ml:local
+      outputs: features, quality_report
+  [train-and-evaluate]  display='C. Train, evaluate, gate'  image=masteryloop-ml:local
+      after: preprocess, tune
+      input artifact features <- preprocess.features
+      input artifact tuned_params <- tune.tuned_params
+      input param    mlflow_uri <- mlflow_uri
+      retry: max 2
+      outputs: evaluation, model, promoted
+  [tune]  display='B. Tune (Optuna)'  image=masteryloop-ml:local
+      after: preprocess
+      input artifact features <- preprocess.features
+      input param    mlflow_uri <- mlflow_uri
+      retry: max 2
+      outputs: tuned_params
+
+$ grep -n -B2 -A3 'triggerPolicy' pipelines/kubeflow/compiled_pipeline.yaml
+211-        taskInfo:
+212-          name: candidate-promoted
+213:        triggerPolicy:
+214-          condition: inputs.parameter_values['pipelinechannel--train-and-evaluate-promoted']
+215-            == 'true'
+216-      preprocess:
+

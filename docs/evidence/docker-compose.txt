@@ -1,0 +1,16 @@
+$ docker compose -p masteryloop-evidence ps --format 'table {{.Service}}	{{.Image}}	{{.Status}}	{{.Ports}}'
+SERVICE        IMAGE                          STATUS                    PORTS
+alertmanager   prom/alertmanager:v0.27.0      Up 19 seconds             0.0.0.0:9093->9093/tcp, [::]:9093->9093/tcp
+api            masteryloop-api:local          Up 18 seconds (healthy)   0.0.0.0:5080->5000/tcp, [::]:5080->5000/tcp
+grafana        grafana/grafana:11.3.0         Up 18 seconds             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+mlflow         ghcr.io/mlflow/mlflow:v3.1.0   Up 19 seconds             0.0.0.0:5001->5001/tcp, [::]:5001->5001/tcp
+prometheus     prom/prometheus:v2.55.1        Up 18 seconds             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+
+$ docker compose -p masteryloop-evidence ps --format 'table {{.Name}}	{{.State}}	{{.Health}}'
+NAME                                  STATE     <no value>
+masteryloop-evidence-alertmanager-1   running   
+masteryloop-evidence-api-1            running   healthy
+masteryloop-evidence-grafana-1        running   
+masteryloop-evidence-mlflow-1         running   
+masteryloop-evidence-prometheus-1     running   
+

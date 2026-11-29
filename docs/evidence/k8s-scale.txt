@@ -1,0 +1,21 @@
+$ kubectl -n masteryloop scale deployment masteryloop-api --replicas=5
+deployment.apps/masteryloop-api scaled
+
+$ kubectl -n masteryloop rollout status deployment/masteryloop-api --timeout=300s
+Waiting for deployment "masteryloop-api" rollout to finish: 3 out of 5 new replicas have been updated...
+Waiting for deployment "masteryloop-api" rollout to finish: 3 of 5 updated replicas are available...
+Waiting for deployment "masteryloop-api" rollout to finish: 4 of 5 updated replicas are available...
+deployment "masteryloop-api" successfully rolled out
+
+$ kubectl -n masteryloop get deployment masteryloop-api
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+masteryloop-api   5/5     5            5           54s
+
+$ kubectl -n masteryloop get pods -l app=masteryloop-api -o wide
+NAME                               READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+masteryloop-api-75fc8c55cb-pppqn   1/1     Running   0          12s   10.244.0.11   minikube   <none>           <none>
+masteryloop-api-75fc8c55cb-qtcf5   1/1     Running   0          54s   10.244.0.9    minikube   <none>           <none>
+masteryloop-api-75fc8c55cb-rtpbk   1/1     Running   0          54s   10.244.0.10   minikube   <none>           <none>
+masteryloop-api-75fc8c55cb-xxxfv   1/1     Running   0          12s   10.244.0.12   minikube   <none>           <none>
+masteryloop-api-75fc8c55cb-zbptd   1/1     Running   0          54s   10.244.0.8    minikube   <none>           <none>
+
