@@ -3,7 +3,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
-.env
 
 # MLflow local tracking
 mlflow.db
@@ -173,7 +172,6 @@ activemq-data/
 *.sage.py
 
 # Environments
-.env
 .envrc
 .venv
 env/
@@ -247,4 +245,4 @@ node_modules
 
 # Editor settings stay local. Never commit .vscode/tasks.json: VS Code can run tasks
 # automatically when a folder is opened, which malware uses to spread.
-.vscode/
+config.bat
