@@ -1,15 +1,15 @@
 {
   "model": "xgboost",
   "best_params": {
-    "n_estimators": 577,
-    "max_depth": 2,
-    "learning_rate": 0.02000934583513921,
-    "subsample": 0.9072521812572589,
-    "min_child_weight": 7.490006732729793,
-    "reg_lambda": 0.6214435689631289
+    "n_estimators": 202,
+    "max_depth": 4,
+    "learning_rate": 0.030512911599410747,
+    "subsample": 0.7909604619406353,
+    "min_child_weight": 2.992501432857377,
+    "reg_lambda": 4.74062921511504
   },
-  "best_val_auc": 0.72096,
-  "default_val_auc": 0.71944,
+  "best_val_auc": 0.72707,
+  "default_val_auc": 0.72588,
   "n_trials": 25,
-  "mlflow_parent_run": "ba98d38e63d24632a977db80449e539a"
+  "mlflow_parent_run": "014114801bcb424291c0691976383295"
 }

@@ -1,52 +1,52 @@
 {
   "selected": "xgboost_tuned",
-  "promoted": true,
+  "promoted": false,
   "checks": {
     "min_auc": true,
     "beats_baseline": true,
-    "not_worse_than_production": true
+    "not_worse_than_production": false
   },
-  "candidate_auc": 0.7307022384550033,
-  "baseline_auc": 0.5735696935778112,
-  "production_auc_before": 0.7307022384550033,
+  "candidate_auc": 0.72953115080151,
+  "baseline_auc": 0.578308734326218,
+  "production_auc_before": 0.7337523422947505,
   "results": {
     "baseline": {
-      "auc": 0.5735696935778112,
-      "logloss": 0.6840033910278014,
-      "accuracy": 0.5590788003781043,
-      "train_seconds": 0.02,
-      "run_id": "16659463e56842b28975627dd1642eae"
+      "auc": 0.578308734326218,
+      "logloss": 0.6791833129118974,
+      "accuracy": 0.5698238447791677,
+      "train_seconds": 0.01,
+      "run_id": "aa447be20ac44a8b9d647d57001837dc"
     },
     "bkt": {
-      "auc": 0.7100017831643682,
-      "logloss": 0.6200641956511489,
-      "accuracy": 0.6501675689610724,
-      "train_seconds": 47.63,
-      "run_id": "c02d760cd7bf430c8b059badfc8d5e73"
+      "auc": 0.7120645519963253,
+      "logloss": 0.614498396402869,
+      "accuracy": 0.6504127308314186,
+      "train_seconds": 6.02,
+      "run_id": "102bf84d6e194f2eaf95dc52d0a6c02d"
     },
     "pfa": {
-      "auc": 0.7089382551040339,
-      "logloss": 0.6218028537608588,
-      "accuracy": 0.642863280914325,
-      "train_seconds": 0.83,
-      "run_id": "b5ae3f74914846a2b6a922239d72668f"
+      "auc": 0.7125641810848425,
+      "logloss": 0.6143627099465988,
+      "accuracy": 0.650582929112416,
+      "train_seconds": 0.12,
+      "run_id": "fdf5578658914f4f910a51fce76a591b"
     },
     "xgboost": {
-      "auc": 0.7303259901806844,
-      "logloss": 0.6062774062156677,
-      "accuracy": 0.6631434218441179,
-      "train_seconds": 3.2,
-      "run_id": "5dc847c370bf42a68b9aa129ee0c32a0"
+      "auc": 0.7291309706904746,
+      "logloss": 0.6030325293540955,
+      "accuracy": 0.664454089013701,
+      "train_seconds": 0.45,
+      "run_id": "cb36a7357db1495f8ac8b2d6be4c6de4"
     },
     "xgboost_tuned": {
-      "auc": 0.7307022384550033,
-      "logloss": 0.6056774854660034,
-      "accuracy": 0.6647761450545673,
-      "train_seconds": 4.63,
-      "run_id": "037b2289987040a38b2834d497fd9922"
+      "auc": 0.72953115080151,
+      "logloss": 0.6028221845626831,
+      "accuracy": 0.6643689898732023,
+      "train_seconds": 0.32,
+      "run_id": "7ed08302b4f2466cb914ae198dafeffc"
     }
   },
-  "data_version": "c9115ced2cecaa9b5b0c835195d44c06",
-  "git_commit": "562fce8",
-  "evaluated_at": "2026-11-16T02:06:34+00:00"
+  "data_version": "9a7c60015dafdbdb438448cd7f77bace",
+  "git_commit": "86c6b9a",
+  "evaluated_at": "2026-12-08T04:12:28+00:00"
 }

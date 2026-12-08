@@ -8,19 +8,19 @@
       "bubble_accuracy": 0.9977777777777778,
       "question_accuracy": 0.99,
       "false_flags": 0,
-      "train_seconds": 0.04178881645202637
+      "train_seconds": 0.011426925659179688
     },
     "logreg": {
-      "bubble_accuracy": 0.9986111111111111,
-      "question_accuracy": 0.9944444444444445,
+      "bubble_accuracy": 0.9988888888888889,
+      "question_accuracy": 0.9955555555555555,
       "false_flags": 0,
-      "train_seconds": 0.125244140625
+      "train_seconds": 0.04653620719909668
     },
     "mlp": {
-      "bubble_accuracy": 0.9975,
-      "question_accuracy": 0.99,
-      "false_flags": 4,
-      "train_seconds": 1.1059846878051758
+      "bubble_accuracy": 0.9966666666666667,
+      "question_accuracy": 0.9877777777777778,
+      "false_flags": 3,
+      "train_seconds": 0.3144259452819824
     }
   }
 }
